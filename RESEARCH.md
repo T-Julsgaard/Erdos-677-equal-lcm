@@ -34,6 +34,93 @@ For each prime power $p^e$ in $A$, write $v=v_p(T)$. Choose indices $i,j\in\{1,\
 
 Consequently, each compatible defect ratio and pair of start residues has witnesses to $M_k(n)\equiv M_k(m)\pmod A$ for every fixed $A$. These witnesses also solve the reduced product equation modulo $A$, since $P_k(n)=D_k(n)M_k(n)$. A sieve based on such congruences can reject individual candidates, while ruling out a whole defect class requires an additional restriction.
 
+## Every entry needs two distinct prime-power links
+
+For lengths $5\le k\le12$, any collision would have a common LCM with **at least $2k$ distinct prime bases**. This bound holds even after discarding full prime powers at most the following cutoffs:
+
+| Block length | Discard prime powers at most | Minimum distinct primes retained |
+| ---: | ---: | ---: |
+| 5 | 150 | 10 |
+| 6 | 120 | 12 |
+| 7 | 100 | 14 |
+| 8 | 78 | 16 |
+| 9 | 66 | 18 |
+| 10 | 52 | 20 |
+| 11 | 42 | 22 |
+| 12 | 31 | 24 |
+
+More precisely, assign each retained full prime power to a pair of entries that it divides, one in each block. For every such assignment, the bipartite graph on the $2k$ entries is connected and has no bridge, meaning that deleting a single edge keeps the graph connected. In particular, every entry has at least two distinct neighbors. The edge construction uses the transport matrix of Danesh and Bianchetti. The calculations below are reproduced by `python verify_677_owner_graph.py` and use the earlier-start certificate through $10^{370}$. [Transport matrix and residual budget, Proposition 4](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
+### Product ratios across a cut
+
+For cutoff $C$, take the weight $W_{ij}$ of an edge to be the product of all retained maximal prime powers assigned to that pair. Then $W_{ij}\mid d+j-i$ and the nonunit weights are pairwise coprime. Factoring them out of each entry leaves integer residuals whose product on either side is its defect times the product of the discarded prime powers. The latter divides $\operatorname{lcm}(1,\ldots,C)$.
+
+Consider a nonempty proper set of vertices, with earlier positions $I$ and later positions $J$, and at most one crossing edge. If it has one, take the side of the cut containing that edge's earlier endpoint, and write $W$ for the weight of the edge and $\delta$ for its shift. If there is no crossing edge, use $W=1$ and $\delta=0$. Canceling the internal edge factors gives
+
+$$R=\frac{\prod_{j\in J}(m+j)}{\prod_{i\in I}(n+i)}=\frac{y}{xW},$$
+
+where $x,y$ are products of the selected residuals. Write $D_{\max}=\max_n D_k(n)$ and $B=D_{\max}\operatorname{lcm}(1,\ldots,C)$, so $1\le x,y\le B$. Also $D_{\max}\le(k-1)!$. For each prime, after removing a term of maximal valuation at position $i$, the remaining valuations sum to at most the valuation of $(i-1)!(k-i)!$, by taking differences from that position.
+
+Put $r=|I|$, $s=|J|$, $X=2n+k+1$, $Y=2m+k+1$, $t=1/X$, $w=Y/X$, $\alpha=(b/a)^{1/k}$, and $e_i=2i-k-1$. The period tables verify $1<\alpha<3$ and the irrationality of both $\alpha$ and $\alpha^2$. Set $U_I=\prod_{i\in I}(1+e_i t)$ and $V_J=\prod_{j\in J}(w+e_jt)$. Then $R=(X/2)^{s-r} V_J/U_I$.
+
+The centered bound gives $0<\alpha-w<2200t^2$ because $H=\sum_{e_i>0}e_i^2\le726$. For $X>10^4$, telescoping the factors gives $|U_I-1|<3\cdot10^5t$ and $|V_J-\alpha^s|<10^9t$. Also $1/2<U_I<2$, with each factor in $V_J$ between $1/2$ and $4$. In particular,
+
+$$10^{-5}< V_J/U_I<10^8,\qquad |V_J/U_I-\alpha^s|<10^{12}t.$$
+
+For $r<s$ this gives $R>B$ at $X/2>10^{370}$, contrary to $R=y/(xW)$. For $r\ge s+2$, it gives $R<10^8/(X/2)^2$, whereas $W\le d+k-1<3X/2$ gives $R>1/(3B(X/2))$. Both comparisons use $3\cdot10^8 B\le10^{370}$.
+
+If $r=s+1$, then $z=(d+\delta)/W$ is an integer. With $\lambda=x/y$ it satisfies
+
+$$z=\lambda(w-1+2\delta t)V_J/U_I,
+\qquad |z/\lambda-(\alpha-1)\alpha^s|<10^{13}t.$$
+
+Take the resultant of $a v^k-b$ and $yZ-x(v-1)v^s$ with respect to $v$. It has leading coefficient $a^{s+1}y^k$ in $Z$ and roots $\lambda(\alpha\xi-1)(\alpha\xi)^s$ for $\xi^k=1$. Each root is irrational by the two-circle argument below: if $v^k$ and $(v-1)v^s$ are rational, conjugates of $v$ have fixed distances from $0$ and $1$, and a nonreal conjugate pair would force $\alpha^2$ to be rational. Therefore the resultant at the integer $z$ has absolute value at least one. Its factor at the real root has size less than $\lambda 10^{13}t$ and every other factor has size less than $\lambda 10^7$, since $s\le11$. This gives an upper bound $a^{s+1}x^k10^{13+7(k-1)}/X$, less than one for the certified $C$.
+
+### Equal-size cuts require matching first and second moments
+
+The remaining sizes satisfy $r=s\in\{1,\ldots,k-1\}$. Disjointness gives $R>1$, so $xW<y\le B$. Write $R=p/q$ in reduced form with $q\le B$. From $|R-\alpha^r|<10^{12}/X$, the mean-value theorem gives
+
+$$|a^r R^k-b^r|
+< a^r k(3^{k-1}+1)^{k-1}10^{12}/X.$$
+
+Any nonzero value has absolute value at least $B^{-k}$. The cutoff ensures that the displayed upper bound is smaller, so $R=\alpha^r$. In particular, $\alpha^r$ is rational.
+
+Let $T_I=\sum_{i\in I}e_i$ and $S_I=\sum_{i<i'\in I}e_ie_{i'}$, with $T_J,S_J$ defined in the same way. The centered product identity gives
+
+$$\big|w-\alpha+c t^2\big|<10^{22}t^4,
+\qquad c=\frac Hk(\alpha-\alpha^{-1}).$$
+
+Indeed, if $F(t)=\prod_{e_i>0}(1-e_i^2t^2)$, the identity is $w^kF(t/w)=\alpha^k F(t)$. The terms of $F$ after $1-Ht^2$ are bounded in absolute value by $10^{13}t^4$ using $(1+121)^6<10^{13}$. Expanding $w^k$ and $w^{k-2}$ at $\alpha$ with $|w-\alpha|<2200t^2$ bounds the total error in
+$k\alpha^{k-1}(w-\alpha)=H(\alpha^{k-2}-\alpha^k)t^2+\text{error}$ by $10^{22}t^4$. Division by $k\alpha^{k-1}>1$ gives the estimate.
+
+Thus $V_J-\alpha^r U_I=0$ gives
+
+$$0=\alpha^{r-1}(T_J-\alpha T_I)t
++\alpha^{r-2}(S_J-\alpha^2 S_I-r\alpha c)t^2
++\varepsilon,\qquad |\varepsilon|<10^{40}t^3.$$
+
+For the error bound, expand each factor of $V_J$ as $\alpha+e_j t+(w-\alpha)$. Its perturbation is at most $12t$ for $t<10^{-4}$. The linear terms use the estimate for $w-\alpha$, the error in each quadratic product after removing $e_i e_jt^2$ is at most $5\cdot10^4t^3$, and the higher products together are bounded by $15^{12}t^3$. The same bound on the higher products covers $\alpha^r U_I$ after including a factor $3^r$, with ample room below the stated $10^{40}$ coefficient.
+
+If $T_J-\alpha T_I\ne0$, the integer $aT_J^k-bT_I^k$ is nonzero. Bounding its other $k-1$ factors by $528$ gives $|T_J-\alpha T_I|>10^{-40}$, since $a\le(k-1)!<10^8$. This contradicts the expansion for $X>10^{370}$, as the second coefficient has absolute value below $10^{20}$. Thus $T_I=T_J=0$ by irrationality. The remaining coefficient, after removing the factor $\alpha^{r-2}/k$, equals
+
+$$ (k S_J+rH)-\alpha^2(k S_I+rH). $$
+
+The two integers in parentheses have absolute value below $10^6$. Factoring $a^2 U^k-b^2 V^k$ for those integers $U,V$ bounds any nonzero coefficient before removal by more than $10^{-96}$, because all other factors have size below $10^7$. The remainder forces the coefficient to vanish. Irrationality of $\alpha^2$ then gives $k S_I=k S_J=-rH$.
+
+The two subsets must therefore have offset sum zero and mean squared offset $2H/k$, the mean for the full block. For all 392 ratios the verifier checks the possible proper sizes $r$ using prime exponents of $b/a$. Only sizes three and six at length nine and size five at length ten can have rational $\alpha^r$. Enumerating those subsets finds none with the required moments. This rules out every nonempty proper cut with at most one edge. The graph is connected and has no bridge, so every vertex has degree at least two and there are at least $2k$ edges. Each edge contains a different retained prime base.
+
+### The remaining weight across a cut grows with the start
+
+The same argument gives a quantitative restriction on the full graph before discarding any prime powers. For any nonempty proper cut, remove its largest crossing weight $W$ and let $S$ be the product of the other crossing weights. In the ratio across the cut, absorb those other weights into $x$ or $y$ according to their orientation. This leaves $R=y/(xW)$ with $x,y\le D_{\max}S$.
+
+Let $a_{\max}$ be the largest reduced coefficient $a$ at length $k$. The verifier's coefficient is
+
+$$A_k=\max\left\{6\cdot10^8,\,
+a_{\max}^{k-1} k(3^{k-1}+1)^{k-1}10^{12},\,
+a_{\max}^{k}10^{13+7(k-1)}\right\}.$$
+
+If $A_k(D_{\max}S)^k<X$, all the cut contradictions above still apply. Thus $S\ge D_{\max}^{-1}(X/A_k)^{1/k}$ for every proper cut of a hypothetical collision. In particular, for each entry the product of the weights linking it to the opposite block must satisfy this lower bound even after removing its largest such weight.
+
 ## A common LCM needs at least k + 3 distinct primes
 
 For $5\le k\le12$, a collision would need at least $k+1$ distinct shifts between the positions that carry each maximal prime power of the common LCM. At least three distinct prime bases are forced to use shift zero. Consequently the common LCM would need at least $k+3$ distinct prime factors. These exclusions apply at every starting position.
