@@ -121,6 +121,31 @@ a_{\max}^{k}10^{13+7(k-1)}\right\}.$$
 
 If $A_k(D_{\max}S)^k<X$, all the cut contradictions above still apply. Thus $S\ge D_{\max}^{-1}(X/A_k)^{1/k}$ for every proper cut of a hypothetical collision. In particular, for each entry the product of the weights linking it to the opposite block must satisfy this lower bound even after removing its largest such weight.
 
+### Effective extension to any fixed length
+
+For every $k\ge5$ and fixed cutoff $C$, the graph obtained by discarding full prime powers at most $C$ is connected and has no bridge for any collision with sufficiently large earlier start. There is an explicit bound independent of the two defects and of the cut. Put
+
+$$B=(k-1)!\operatorname{lcm}(1,\ldots,C),\qquad M=(4k)^{2k},\qquad D=4kM,$$
+
+using the empty LCM $1$ if $C=0$. It suffices that the earlier start $n$ exceed the maximum of
+
+$$
+2k^4,\quad 2^{k+2}B,\quad 4Bk(k+1)^k,\quad
+D(4k^k)^{k-1}B^{2k},\quad
+B^{2k} k(k^{k-1}+1)^{k-1}M,\quad
+1+(2k)!\bigl[2B(k+1)^k\bigr]^{2k}.
+$$
+
+For any $k\ge5$, the defect valuations give $1<\alpha<k$ and irrationality of $\alpha^2$. Indeed, the absolute value of a nonzero prime exponent in $b/a$ is at most $\lfloor\log_2(k-1)\rfloor<k/2$. The centered bound now gives $|\alpha-w|<k^4/X^2$. With $X>2k^4$, the same telescoping estimate gives $2^{-k-1}<V_J/U_I<2(k+1)^k$ and $|V_J/U_I-\alpha^s|<M/X$. The latter follows from $|U_I-1|\le k^2 2^k/X$, $U_I>1/2$, and $|V_J-\alpha^s|\le 2k^2(k+1)^{k-1}/X$. The second and third bounds in the maximum then handle $r<s$ and $r\ge s+2$, using $W<kX/2$. For $r=s+1$, $|z/\lambda-(\alpha-1)\alpha^s|<D/X$ and each other factor of the resultant is bounded by $\lambda 4k^k$ once $X>D$. This gives the fourth bound. For $r=s$, the mean-value argument gives $R=\alpha^r$ under the fifth bound, as $a^r q^k\le B^{2k}$ for the reduced denominator $q$.
+
+It remains to handle a proper equal-size cut with $R=p/q=\alpha^r$ rational. With $P_I(n)=\prod_{i\in I}(n+i)$, the cut and the full collision satisfy
+
+$$qP_J(m)-pP_I(n)=0,\qquad aP_k(m)-bP_k(n)=0.$$
+
+The full polynomial is irreducible over $\mathbb C$ by Rakaczki's Theorem 4, applied after shifting the variables to falling factorials. The degrees are equal, $k\ge5$, the product ratio is positive and different from one, and the additive constant is zero. The cut polynomial has total degree $r<k$ and is nonzero. Thus the two polynomials have no common factor, and their resultant eliminating $m$ is a nonzero integer polynomial in $n$. [Rakaczki, Acta Arithmetica 110 (2003), Theorem 4](https://www.impan.pl/shop/en/publication/transaction/download/product/83210)
+
+Both $p,q$ are at most $B$, since $R>1$ and $R=y/(xW)$. Every entry of the Sylvester matrix, viewed as a polynomial in $n$, has coefficient sum in absolute value at most $2B(k+1)^k$. The determinant has size $k+r<2k$, so its coefficient sum is at most $(2k)![2B(k+1)^k]^{2k}$. An integer polynomial with this bound has every root of absolute value at most one plus that bound, by the Cauchy root bound. This bounds a common solution's $n$. Above the threshold every proper cut has at least two edges, and the common LCM contains at least $2k$ distinct primes whose maximal powers exceed $C$. Run `python verify_677_owner_graph.py --bound K C` to calculate the stated threshold.
+
 ## A common LCM needs at least k + 3 distinct primes
 
 For $5\le k\le12$, a collision would need at least $k+1$ distinct shifts between the positions that carry each maximal prime power of the common LCM. At least three distinct prime bases are forced to use shift zero. Consequently the common LCM would need at least $k+3$ distinct prime factors. These exclusions apply at every starting position.

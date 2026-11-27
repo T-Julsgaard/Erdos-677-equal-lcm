@@ -1,7 +1,9 @@
-"""Check the owner-graph exclusions for lengths five through twelve."""
+"""Check the owner-graph exclusions or compute a general earlier-start bound."""
 
+import argparse
+from decimal import Decimal
 from itertools import combinations
-from math import gcd, lcm
+from math import factorial, gcd, lcm
 
 from search_677 import defect
 from search_677_centered import defect_ratios
@@ -65,7 +67,33 @@ def check(length):
     return sorted(possible_sizes), cutoff
 
 
+def general_start_bound(length, cutoff):
+    residual = factorial(length - 1) * lcm(*range(1, cutoff + 1))
+    error = (4 * length)**(2 * length)
+    return max(
+        2 * length**4,
+        2**(length + 2) * residual,
+        4 * residual * length * (length + 1)**length,
+        4 * length * error * (4 * length**length)**(length - 1) * residual**(2 * length),
+        residual**(2 * length) * length * (length**(length - 1) + 1)**(length - 1) * error,
+        1 + factorial(2 * length) * (2 * residual * (length + 1)**length)**(2 * length),
+    )
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--bound", nargs=2, type=int, metavar=("LENGTH", "CUTOFF"),
+        help="compute the general earlier-start threshold for a fixed length and cutoff",
+    )
+    args = parser.parse_args()
+    if args.bound is not None:
+        length, cutoff = args.bound
+        if length < 5 or cutoff < 0:
+            parser.error("length must be at least five and cutoff must be nonnegative")
+        print(Decimal(general_start_bound(length, cutoff)))
+        return
+
     print("Length | Proper sizes with rational leading ratio | Discard powers at most | Minimum owner pairs")
     for length in range(5, 13):
         sizes, cutoff = check(length)
