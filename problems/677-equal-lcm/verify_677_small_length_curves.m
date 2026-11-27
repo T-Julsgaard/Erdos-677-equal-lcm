@@ -65,17 +65,22 @@ end function;
 P<u,v,w> := ProjectiveSpace(Rationals(),2);
 R<t> := PolynomialRing(Rationals());
 models := [
-    <1,2,[[13,-38],[-4,21],[-1,-18]]>,
-    <2,5,[[-7,210],[23,-90],[839/25,16338/125]]>,
-    <1,5,[[12,-60],[-18,-90],[-3,-90]]>,
-    <1,10,[[-13,342],[14,279],[-37,-330]]>
+    <1,2,[-1,-65,261],[[13,-38],[-4,21],[-1,-18]],
+        [6,12,17],[-60,-60,-90]>,
+    <2,5,[1,-1633,32963],[[-7,210],[23,-90],[839/25,16338/125]],
+        [24,60,83],[-600,-600,-1050]>,
+    <1,5,[-1,-408,6912],[[12,-60],[-18,-90],[-3,-90]],
+        [6,30,42],[-150,-150,-450]>,
+    <1,10,[1,-1633,97763],[[-13,342],[14,279],[-37,-330]],
+        [6,60,83],[-300,-300,-1650]>
 ];
 for model in models do
-    a, b, coordinates := Explode(model);
+    a, b, invariants, coordinates, infinity_x, infinity_y := Explode(model);
     C := Curve(P,a*v*(v+4*w)*(v+6*w) - b*u*(u+4*w)*(u+6*w));
     assert IsNonsingular(C);
     E0, phi := EllipticCurve(C,C![0,0,1]);
     E, mu := MinimalModel(E0);
+    assert aInvariants(E) eq [0,invariants[1],0,invariants[2],invariants[3]];
     cubic_map := phi*mu;
     G, image, rank_certified, group_certified := MordellWeilGroup(E);
     assert rank_certified and group_certified;
@@ -123,7 +128,11 @@ for model in models do
     print DefiningPolynomials(inverse_map);
     K<root> := NumberField(t^3-b/a);
     EK := BaseChange(E,K);
-    printf "INFINITY %o\n",EK![Evaluate(g,[K!1,root,K!0]) : g in DefiningPolynomials(cubic_map)];
+    infinity := EK![Evaluate(g,[K!1,root,K!0]) : g in DefiningPolynomials(cubic_map)];
+    assert infinity[3] eq 1;
+    assert infinity[1] eq &+[infinity_x[j]*root^(3-j) : j in [1..3]];
+    assert infinity[2] eq &+[infinity_y[j]*root^(3-j) : j in [1..3]];
+    printf "INFINITY %o\n",infinity;
 
     // Compare invariant differentials at (-4,-6), where dV/dU = -2b/(3a).
     pols := DefiningPolynomials(cubic_map);

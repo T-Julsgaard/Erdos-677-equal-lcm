@@ -1,6 +1,6 @@
 # Erdős Problem #677 · Equal least common multiples
 
-Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The catalogue lists the general question as open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The proof below rules out all collisions at length six. The general question remains open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
 
 ## Arithmetic of the curves at lengths five and six
 
@@ -32,6 +32,10 @@ The [Magma verifier](verify_677_small_length_curves.m) certifies that each Jacob
 
 ### Length six
 
+**Theorem.** Two disjoint blocks of six consecutive positive integers have different least common multiples.
+
+Run `magma verify_677_small_length_curves.m` to certify the four curve models, Mordell–Weil bases, and height estimates. Then run `python verify_677_length_six.py` to certify the lattice inequalities and search the remaining range. The latter uses Python 3.9 or later and the included [lattice certificate](length_six_dual_vectors.json).
+
 Pair the outer, middle, and inner factors in each block. With $U=(n+1)(n+6)$ and $V=(m+1)(m+6)$, the three paired factors are $U,U+4,U+6$ and $V,V+4,V+6$. A collision therefore gives an integral point on
 
 $$aV(V+4)(V+6)=bU(U+4)(U+6).$$
@@ -45,7 +49,7 @@ The four projective cubics are smooth and each has the rational point $[0:0:1]$.
 | $5$ | $[0,-1,0,-408,6912]$ | $(12,-60), (-18,-90), (-3,-90)$ |
 | $10$ | $[0,1,0,-1633,97763]$ | $(-13,342), (14,279), (-37,-330)$ |
 
-For integral points on the original cubic, recover the starts using $4U+25=(2n+7)^2$ and $4V+25=(2m+7)^2$. Require $n\ge0$, $m\ge n+6$, and check the LCMs. In Weierstrass coordinates the cubic integrality condition involves the denominators of the inverse map. The verifier also computes the image of the unique real point $[1:\sqrt[3]{b/a}:0]$ at infinity, which is the point approached by the positive branch as $U\to\infty$. The general cubic elliptic logarithm method uses this image and a Mordell–Weil basis to bound the coefficients of integral points. No such global coefficient bound has been certified for these four cubics yet. [Stroeker and de Weger, Acta Arithmetica 87 (1999)](https://deweger.net/papers/%5B29%5DStdW-EllCubic-ActaArith%5B1999%5D.pdf)
+For integral points on the original cubic, recover the starts using $4U+25=(2n+7)^2$ and $4V+25=(2m+7)^2$. Require $n\ge0$, $m\ge n+6$, and check the LCMs. In Weierstrass coordinates the cubic integrality condition involves the denominators of the inverse map. The verifier also computes the image of the unique real point $[1:\sqrt[3]{b/a}:0]$ at infinity, which is the point approached by the positive branch as $U\to\infty$. The general cubic elliptic logarithm method uses this image and a Mordell–Weil basis to bound the coefficients of integral points. [Stroeker and de Weger, Acta Arithmetica 87 (1999)](https://deweger.net/papers/%5B29%5DStdW-EllCubic-ActaArith%5B1999%5D.pdf)
 
 #### An upper bound on the elliptic logarithm
 
@@ -71,7 +75,47 @@ For $P=\sum_{i=1}^3 m_i P_i$, this proves $h_x(P)\ge(\sum_i m_i^2/100-q/3)\log2$
 
 $$0<L(P)<2^{18-\sum_i m_i^2/200}.$$
 
-The remaining calculation needs a lower bound for this nonzero linear form in elliptic logarithms and certified reduction of the resulting coefficient bound.
+#### Applying David's lower bound
+
+The real period $\omega$ is $\int_e^\infty dx/\sqrt{f(x)}$, where $e$ is the unique real root of $f(x)=x^3+a_2x^2+a_4x+a_6$. Write the other roots as $r\pm is$, with $s>0$. The [Python verifier](verify_677_length_six.py) certifies $e<100$, $|e-r|<200$, and $s>1$. Substituting $x=e+t^2$ gives
+
+$$\omega=2\int_0^\infty\frac{dt}{\sqrt{(t^2+e-r)^2+s^2}}.$$
+
+On $[0,20]$ the integrand including the factor 2 is at most 2, and for $t\ge20$ it is at most $4/t^2$. Thus $\omega<41$. For $x\ge100$, $f(x)<2x^3$, giving $\omega>\sqrt2/10$. In particular, $0<L(P)<1/9<\omega$. Choose real logarithms $\lambda_\infty,\lambda_1,\lambda_2,\lambda_3$ in $[-\omega/2,\omega/2]$ for $Q_\infty$ and the three basis points. Then $L(P)=\lambda_\infty-\sum_i m_i\lambda_i-m_0\omega$ for an integer $m_0$. With $M=\max_i |m_i|$ we have $|m_0|\le 4M+2$.
+
+Use the model $y'^2=4x'^3-g_2x'-g_3$ of David's Theorem 2.1, with $x'=x+a_2/3$ and $y'=2y$. The invariant differential is unchanged. Apply the theorem with five terms, each logarithm divided by $128$, including the term $\omega/128$. The algebraic points for the divided logarithms are preimages under multiplication by $128$. Over the cubic field of $Q_\infty$, each preimage has degree at most $128^2$, because the fiber has $128^2$ points. Their common field therefore has degree $D\le3\cdot128^{10}<10^{22}$. The coefficient of the additive term is zero, and the five remaining coefficients are $1,-m_1,-m_2,-m_3,-m_0$. [David, Théorème 2.1](https://smf.emath.fr/system/files/filepdf/MSMF_1995_2_62__1_0.pdf)
+
+Take $E=\exp(1)$ in that theorem, $\log V_i=300$ for all five terms, and $\log B=\max(300,\log(4M+2))$. The necessary height and period estimates are as follows.
+
+- The verifier checks $|j|<5000$ and the rational heights of the short model. In particular $h=\max(1,h(j),h(1,g_2,g_3))<100$. For a reduced period basis $(\omega_1,\omega_2)$, with $\tau=\omega_2/\omega_1$ in the standard fundamental domain, the estimate $\Im\tau\le\log(|j|+1193)/(2\pi)$ used by David gives $\Im\tau<2$. Hence $|\tau|<3$ and $\sqrt{\Im\tau}>3/4$. At least one basis period has nonzero real part. Adding it to its conjugate produces a nonzero real period, so $\omega\le6|\omega_1|$. Each divided logarithm $u_i$ therefore satisfies $|u_i|\le\omega/128<1$ and $|\omega_1|\sqrt{\Im\tau}/(\sqrt{3\pi}|u_i|)>4$. These bounds give both the analytic term in condition (3) and the restrictions on $E$ in condition (4). [David, §6.5](https://smf.emath.fr/system/files/filepdf/MSMF_1995_2_62__1_0.pdf)
+- For the algebraic height, the duplication bound with $q\le60$ extends to the absolute logarithmic height over number fields. At each archimedean place the degree-seven identities give a lower factor $d/A$, where $A$ is the maximum coefficient sum for the two integral multiplier lists. At each nonarchimedean place they give the lower factor $|d|_v$. After summing the local logarithms the product formula cancels the $d$ terms. The upper factor is the coefficient sum bound at the archimedean places and 1 elsewhere. Thus again $h_\infty\le h_x+(q/3)\log2$. For each basis point $h_x<\log1000$. The same holds for $Q_\infty$, since its $x$ coordinate is integral over $\mathbb Z$ and its conjugates have absolute value below 1000. The verifier checks this from the polynomial in $\rho=\sqrt[3]{b/a}$ using $|\rho|<3$ and the algebraic integer $a\rho$. On the model of David's theorem, $h(1,x',y')\le (5/2)h_x+O(1)$ by $x'=x+a_2/3$ and the cubic equation for $y'^2$. Taking the quadratic limit gives David's canonical height at most $(5/2)h_\infty<68$ for each undivided point. The height decreases by a factor $128^2$ on taking the preimages, and the point for $\omega/128$ is torsion.
+
+These estimates satisfy all four conditions of Theorem 2.1. Its constant $C$ for five terms is less than $10^{160}$. Also $\log(DE)<53$. The theorem applied to the nonzero form $L(P)/128$ gives
+
+$$-\log|L(P)/128|<
+10^{439}(\log B+53)(\log\log B+153)^6.$$
+
+Here $D^{12}<10^{264}$ and $\prod_i\log V_i<10^{15}$. If $M\ge10^{250}$, put $t=\log M$. Then $\log B+53<2t$ and $\log\log B+153<t$. The upper bound already obtained for $L(P)$ would force $M^2/500<2\cdot10^{439}t^7$. This inequality fails at $M=10^{250}$, using $t<1000$ there, and $e^{2t}/t^7$ is increasing for $t>7/2$. Thus every candidate has $M<10^{250}$.
+
+#### Exact lattice separation and exhaustive search
+
+Set $S=10^{1020}$ and use the normalized logarithms $\ell_i=\lambda_i/\omega$ and $\ell_\infty=\lambda_\infty/\omega$. The Python verifier computes the floors $A_i=\lfloor S\ell_i\rfloor$ and $A_\infty=\lfloor S\ell_\infty\rfloor$ with outward-rounded dyadic intervals. For the numerical formula, put $d=e-r$, $R=\sqrt{d^2+s^2}$, and $\mu=(1-d/R)/2$. In the period integral substitute $t/\sqrt R=\tan(\theta/2)$. It follows that the normalized logarithm of a point of coordinate $x$ is the sign of $-y$ times
+
+$$\frac{1}{4K(\sqrt\mu)}\int_\theta^\pi (1-\mu\sin^2 u)^{-1/2}\,du,
+\qquad \tan^2(\theta/2)=\frac{x-e}{R}.$$
+
+The complete integral is $R_F(0,1-\mu,1)$. The incomplete integral from zero to $\theta$ for $\theta<\pi/2$, or from zero to $\pi-\theta$ for $\theta>\pi/2$, is $\sin\theta\,R_F(\cos^2\theta,1-\mu\sin^2\theta,1)$. The verifier encloses $R_F$ by repeated duplication and then bounds it between the inverse square roots of the largest and smallest arguments, by monotonicity and the equal-argument formula. Square roots and all rounding use integer arithmetic. [NIST DLMF, §19.25(i)](https://dlmf.nist.gov/19.25.i) · [NIST DLMF, duplication formula 19.26.18](https://dlmf.nist.gov/19.26.E18)
+
+Consider the lattice in $\mathbb Z^4$ consisting of vectors $(m_1,m_2,m_3,\sum_i m_i A_i+m_0 S)$, with target $T=(0,0,0,A_\infty)$. The included certificate gives a multiplier $k$ for each ratio. Form a vector $\mathbf d$ whose last coordinate is $k$ and whose first three coordinates are the least absolute residues of $-k A_i$ modulo $S$. Its dot product with every lattice vector is a multiple of $S$. The verifier proves
+
+$$\operatorname{dist}(k A_\infty,S\mathbb Z)^2>
+(6\cdot10^{250})^2\|\mathbf d\|^2.$$
+
+By Cauchy–Schwarz this puts the target at distance greater than $6\cdot10^{250}$ from the lattice. Magma's LLL algorithm was used to find the multipliers. Only the displayed integer inequality is needed to check them.
+
+If $0<L(P)/\omega\le1/S$, rounding each normalized logarithm down gives a lattice vector with first three coordinates of absolute value at most $10^{250}$ and last coordinate within $2+3\cdot10^{250}\le5\cdot10^{250}$ of $A_\infty$. Its distance to $T$ would be less than $6\cdot10^{250}$. Therefore $L(P)>\omega/S$. Together with $L(P)<2/(3aU)$ and $\omega>1/10$, this gives $U<7S$, so $n<3\cdot10^{510}$.
+
+The Python verifier checks the defect ratios and runs the exact continued-fraction search described below with earlier start $n\le 3\cdot10^{510}$ and unrestricted later start. It finds no collision. This completes the proof for length six.
 
 ## Continued-fraction search for lengths five through twelve
 
@@ -416,7 +460,7 @@ Combined with $n+1<\theta d$, this bounds the earlier start by $\theta D(k-1)VW(
 
 The search on 27 November 2026 checked all disjoint gaps through $10{,}000{,}000$, for every possible start. It also ruled out collisions at any gap $d=m-n$ with a divisor $q$ dividing some earlier entry and $d/q\le 50{,}000$. This second check excludes every prime-power gap at both lengths, and every gap $d=s p^e$ with $s\le 50{,}000$, $p\ge 13$ prime, and $e\ge 1$.
 
-Run `python search_677.py --max-gap 10000000 --max-cofactor 50000` with Python 3.9 or later to reproduce both checks. The default run uses limits of $1{,}000{,}000$ and $10{,}000$, respectively. The computation uses exact integers and checks candidate LCMs directly. The general problem and the unrestricted cases $k=5,6$ remain open.
+Run `python search_677.py --max-gap 10000000 --max-cofactor 50000` with Python 3.9 or later to reproduce both checks. The default run uses limits of $1{,}000{,}000$ and $10{,}000$, respectively. The computation uses exact integers and checks candidate LCMs directly.
 
 ### Bounding the starts at a fixed gap
 
