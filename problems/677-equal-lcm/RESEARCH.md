@@ -2,6 +2,77 @@
 
 Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The catalogue lists the general question as open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
 
+## Arithmetic of the curves at lengths five and six
+
+### Length five
+
+Use centers $X=n+3$ and $Y=m+3$. The block product is $F(X)=X(X^2-1)(X^2-4)$. For an LCM collision the ratio $F(Y)/F(X)=b/a$ is the reduced ratio of the later defect to the earlier defect. With $t=Y/X$ and $U=X^2$, the product equation becomes
+
+$$(at^5-b)U^2-5(at^3-b)U+4(at-b)=0.$$
+
+Consequently the seven ratios give genus-two models
+
+$$z^2=25(at^3-b)^2-16(at^5-b)(at-b).$$
+
+At a rational affine point, set $U=(5(at^3-b)+z)/(2(at^5-b))$. The denominator is nonzero for rational $t$ because none of these ratios is a rational fifth power. A collision requires $U=X^2$ for an integer $X\ge3$, $Y=tX$ integral with $Y\ge X+5$, and equality of the LCMs at starts $X-3,Y-3$. For weighted projective coordinates $(T:Z:W)$ with $W\ne0$, take $t=T/W$ and $z=Z/W^3$.
+
+Magma 2.29-10 returned a height bound of $20{,}000$ and a false completeness flag for each call to `PointsGenus2` with `Fast := true`. Lifting the returned points gave six pairs of nonnegative integer starts with $Y>X$. All six overlapped. [Magma handbook, rational points on genus-two curves](https://magma.maths.usyd.edu.au/magma/handbook/text/1613)
+
+The [Magma verifier](verify_677_small_length_curves.m) certifies that each Jacobian has rational rank at least two. For each ratio, $P_\infty=(1:3a:0)$ gives a base point and a bounded search supplies rational classes $P-P_\infty$. At a good odd prime where the Jacobian has odd order, injectivity of reduction on rational 2-primary torsion rules out that torsion. At each good prime where the order is $2\bmod 4$, multiplying reduced classes by half the order projects onto a group of order two. Record one row over $\mathbb F_2$ by assigning 0 to the identity and 1 to the other element. These homomorphisms factor through $J(\mathbb Q)/2J(\mathbb Q)$. In all seven cases the matrix has rank at least two, so the classical Chabauty condition $\operatorname{rank}J(\mathbb Q)<2$ fails. The rank certificate only needs the rational points used as columns. [Magma handbook, Chabauty](https://docs.magma-maths.org/ArithmeticGeometry/HyperellipticCurves/chabauty-method.html)
+
+| $b/a$ | Good prime with odd Jacobian order | Good primes used for the matrix |
+| ---: | ---: | --- |
+| $2$ | 67 | 29, 71 |
+| $3$ | 67 | 23, 31, 71 |
+| $4$ | 11 | 19, 23 |
+| $6$ | 41 | 23, 43 |
+| $12$ | 59 | 53, 61 |
+| $3/2$ | 73 | 59, 83 |
+| $4/3$ | 23 | 19, 31 |
+
+### Length six
+
+Pair the outer, middle, and inner factors in each block. With $U=(n+1)(n+6)$ and $V=(m+1)(m+6)$, the three paired factors are $U,U+4,U+6$ and $V,V+4,V+6$. A collision therefore gives an integral point on
+
+$$aV(V+4)(V+6)=bU(U+4)(U+6).$$
+
+The four projective cubics are smooth and each has the rational point $[0:0:1]$. Taking it as the origin, the verifier computes a minimal Weierstrass equation, certifies the full Mordell–Weil group as $\mathbb Z^3$, and prints both directions of the map. It checks that each basis below differs from the returned basis by an integer matrix of determinant $\pm1$. The invariants are listed in the order $[a_1,a_2,a_3,a_4,a_6]$. [Magma documentation, Mordell–Weil certification flags](https://magma.maths.usyd.edu.au/magma/releasenotes/2/21/)
+
+| $b/a$ | Minimal Weierstrass invariants | Basis |
+| ---: | --- | --- |
+| $2$ | $[0,-1,0,-65,261]$ | $(13,-38), (-4,21), (-1,-18)$ |
+| $5/2$ | $[0,1,0,-1633,32963]$ | $(-7,210), (23,-90), (839/25,16338/125)$ |
+| $5$ | $[0,-1,0,-408,6912]$ | $(12,-60), (-18,-90), (-3,-90)$ |
+| $10$ | $[0,1,0,-1633,97763]$ | $(-13,342), (14,279), (-37,-330)$ |
+
+For integral points on the original cubic, recover the starts using $4U+25=(2n+7)^2$ and $4V+25=(2m+7)^2$. Require $n\ge0$, $m\ge n+6$, and check the LCMs. In Weierstrass coordinates the cubic integrality condition involves the denominators of the inverse map. The verifier also computes the image of the unique real point $[1:\sqrt[3]{b/a}:0]$ at infinity, which is the point approached by the positive branch as $U\to\infty$. The general cubic elliptic logarithm method uses this image and a Mordell–Weil basis to bound the coefficients of integral points. No such global coefficient bound has been certified for these four cubics yet. [Stroeker and de Weger, Acta Arithmetica 87 (1999)](https://deweger.net/papers/%5B29%5DStdW-EllCubic-ActaArith%5B1999%5D.pdf)
+
+#### An upper bound on the elliptic logarithm
+
+Write $F(s)=s(s+4)(s+6)$ and let $\varphi$ be the map to the minimal Weierstrass equation. The invariant differential $dx/(2y)$ pulls back to $2\,dU/(a F'(V))$ in all four models. Both are regular differentials on a smooth genus-one curve, so the constant ratio can be evaluated at one point, here $(U,V)=(-4,-6)$ where $dV/dU=-2b/(3a)$. The verifier checks this ratio in exact arithmetic. It also verifies negative discriminant, so each real Weierstrass curve is connected.
+
+Let $Q_\infty=\varphi([1:\sqrt[3]{b/a}:0])$ and $P=\varphi([U:V:1])$ with $V>U\ge6$. Integrating along the positive branch gives a real lift $L(P)$ of the elliptic logarithm difference from $P$ to $Q_\infty$. Along the branch, $F'(V)=3V^2+20V+24>3U^2$, so
+
+$$0<L(P)=\int_U^\infty\frac{2\,ds}{a F'(V(s))}<\frac{2}{3aU}.$$
+
+We have $V<4U$, since $V^3<F(V)=(b/a)F(U)\le10(10/3)U^3$. For integer $U,V$, the two homogeneous quadratic coordinates giving $x(P)$ can be scaled by a common denominator to have integer coefficients. Their values at $(U,V,1)$ have absolute value at most $H U^2$, where $H$ is the larger of their sums of absolute coefficients weighted by $4^{\deg_V}$ term by term. The resulting $H$ values for $b/a=2,5/2,5,10$ are $510,18417,5436,90618$, respectively. The forward map denominator is nonzero here since $F(V)/F(U)>V/U$. With $h_x$ the logarithmic rational height of $x(P)$, this gives
+
+$$h_x(P)\le 2\log U+\log H,\qquad 0<L(P)<\frac{2\sqrt H}{3a}\exp(-h_x(P)/2).$$
+
+#### Relating the upper bound to the group coefficients
+
+For a nontorsion rational point with $x=A/B$ in lowest terms, use the homogeneous duplication polynomials $f_h(A,B),g_h(A,B)$ of degree four. They are obtained from $f(t)=t^4-b_4t^2-2b_6t-b_8$ and $g(t)=4t^3+b_2t^2+2b_4t+b_6$, where $b_i$ are the usual Weierstrass invariants. The verifier expresses $1,t^7$ in the basis $t^i f,t^i g$ for $0\le i\le3$ by rational matrix inversion. Clearing a common denominator $d$ gives identities expressing $dB^7,dA^7$ as combinations of $f_h,g_h$ with integral cubic coefficients.
+
+Let $M=\max(|A|,|B|)$. The identities imply that the common gcd of the two duplication coordinates divides $d$. They also give a lower bound on the larger of their absolute values by comparing the identity for the larger of $|A|,|B|$ against the sums of absolute coefficients of the cubic multipliers. After dividing by the gcd, the resulting height lies between $M^4/2^q$ and $2^q M^4$. The upper bound uses the sums of absolute coefficients of $f_h,g_h$. The verifier obtains $q=33,56,48,60$ in the order of the table.
+
+Thus $|h_x(2P)-4h_x(P)|\le q\log 2$. Define $h_\infty(P)=\lim_{j\to\infty}4^{-j}h_x(2^jP)$, twice the canonical height in the convention used here. Telescoping gives $|h_x(P)-h_\infty(P)|\le(q/3)\log 2$. At $j=5$ we estimate $h_\infty(P)/\log2$ using the binary length of the largest absolute reduced coordinate of $x(2^j P)$. The error is at most $\epsilon=(1+q/3)/4^j$. Apply this to the three basis points and their pairwise sums. The diagonal errors of the resulting rational height pairing matrix are at most $\epsilon$ and the off-diagonal errors are at most $3\epsilon/2$, so the operator norm of the error is at most $4\epsilon$. The verifier checks that subtracting $(4\epsilon+1/100)I$ from the estimated matrix leaves a positive definite matrix. It does so by testing the leading principal minors with rational arithmetic.
+
+For $P=\sum_{i=1}^3 m_i P_i$, this proves $h_x(P)\ge(\sum_i m_i^2/100-q/3)\log2$. The preceding logarithm estimate therefore gives, uniformly for the four cubics,
+
+$$0<L(P)<2^{18-\sum_i m_i^2/200}.$$
+
+The remaining calculation needs a lower bound for this nonzero linear form in elliptic logarithms and certified reduction of the resulting coefficient bound.
+
 ## Continued-fraction search for lengths five through twelve
 
 An exact search found no collision for $5\le k\le12$ with earlier block $n+1,\ldots,n+k$ and $n\le10^{250}$. The later start is unrestricted. This also excludes every gap $d\le10^{247}$ at these lengths. The period tables give $kb/(b-a)\le396$ for every admissible product ratio $b/a$. With $\alpha=(b/a)^{1/k}$, the inequality $1-\alpha^{-k}<k(\alpha-1)$ and the fixed-gap bound below give $n+1<396d$.
