@@ -34,6 +34,56 @@ For each prime power $p^e$ in $A$, write $v=v_p(T)$. Choose indices $i,j\in\{1,\
 
 Consequently, each compatible defect ratio and pair of start residues has witnesses to $M_k(n)\equiv M_k(m)\pmod A$ for every fixed $A$. These witnesses also solve the reduced product equation modulo $A$, since $P_k(n)=D_k(n)M_k(n)$. A sieve based on such congruences can reject individual candidates, while ruling out a whole defect class requires an additional restriction.
 
+## Gaps supported on two prime powers and a bounded cofactor
+
+For every block length from five through twelve, a collision is impossible at gaps of the form $d=s p^u q^v$ for the cofactors in the table. The exponents $u,v$ may be arbitrarily large, and either may be zero. The second column applies to arbitrary prime bases. The third applies when both bases are at least the block length.
+
+| Block length | Largest certified $s$, all prime bases | Largest certified $s$, both bases at least $k$ |
+| ---: | ---: | ---: |
+| 5 | 32,902,182,727,463,065,545,236 | 161,187,118,212,197,259,263,927 |
+| 6 | 1,937,963,390,508,946,070 | 12,256,756,672,061,218,340 |
+| 7 | 197,707,398,885,154 | 2,372,488,786,621,849 |
+| 8 | 667,321,697,641 | 8,007,860,371,693 |
+| 9 | 1,654,078,732 | 56,141,293,842 |
+| 10 | 24,718,029 | 2,516,873,225 |
+| 11 | 132,626 | 19,098,163 |
+| 12 | 16,388 | 2,359,888 |
+
+Run `python verify_677_two_prime.py` to reproduce the cutoffs from the certified earlier-start limit $10^{250}$. The argument uses the progression and two-site separation of Danesh and Bianchetti. Retaining a cofactor in the gap and bounding the separation by an integer polynomial gives a single formula for all cofactors in each range. [Danesh and Bianchetti, Proposition 11 and Theorem 14](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
+### Putting two prime powers into two terms
+
+Suppose $k\ge3$ and a collision has reduced product ratio $b/a>1$. Put $D=b-a$, $h=\gcd(D,d)$, $D_0=D/h$, $d_0=d/h$, and $\mu_i=D_0(n+i)-a d_0$. The $\mu_i$ are positive because each factor $1+d/(n+i)$ is less than their product $b/a$. The identities $\mu_i+a d_0=D_0(n+i)$ and $\mu_i+b d_0=D_0(m+i)$ give
+
+$$a\prod_i(\mu_i+b d_0)=b\prod_i(\mu_i+a d_0).$$
+
+The constant term in $d_0$ is $-D\prod_i\mu_i$. The linear term cancels, and the coefficient at degree $j\ge2$ contains $abD$ because $a b^j-b a^j=ab(b^{j-1}-a^{j-1})$. Thus $ab d_0^2\mid\prod_i\mu_i$.
+
+Let $r$ be the part of $d_0$ supported on the two chosen primes, and set $s_0=d_0/r$, which divides $s$. For each prime $\ell$ of $r$, choose a term $\mu_i$ with highest $\ell$-adic valuation. Since $\ell\nmid D_0$, any other term satisfies $v_\ell(\mu_j)\le v_\ell(j-i)$. The sum of the valuations outside the chosen term is at most $v_\ell((k-1)!)$. Taking $i,j$ to include the chosen terms and $C$ to be the part of $(k-1)!$ supported on the primes of $r$ gives $r^2\mid C\mu_i\mu_j$. In particular,
+
+$$C s_0^2 w\in\mathbb Z,\qquad w=\frac{\mu_i\mu_j}{d_0^2}.$$
+
+The charge $C$ is bounded by the product of the two largest prime-power factors of $(k-1)!$. It equals one when both chosen primes are at least $k$.
+
+### Bounding the separation from an algebraic root
+
+Set $\alpha=(b/a)^{1/k}$, $\theta=1/(\alpha-1)$, and $\zeta=D\theta-a$. The product-ratio bounds give $n+1<\theta d<n+k$, so $\zeta$ and $\sqrt w$ both lie in the interval spanned by the $\mu_i/d_0$. For disjoint blocks, $d\ge k$ and this gives
+
+$$|\sqrt w-\zeta|<\frac{D(k-1)}d,\qquad 0<\zeta,\sqrt w<D(\theta+1)-a.$$
+
+Write $F(x)=a(x+b)^k-b(x+a)^k$ and $G(x^2)=F(x)F(-x)$, where $G$ is an integer polynomial of degree $k$. The ratio $b/a$ has a nonzero prime exponent of absolute value less than $k$. Indeed, in the defect formula the number of multiples of each prime power in a block varies by at most one, and only powers below $k$ contribute. Thus $\alpha$ is irrational. The real roots of $F$ are $\zeta$ and, for even $k$, $-(b+a\alpha)/(1+\alpha)$. Neither is rational because $\alpha$ is recovered from the root by a rational fractional linear map, up to sign. The roots are also never opposites, since equality of their absolute values would give $b=a\alpha^2$, whereas $b=a\alpha^k$ and $k>2$. An irrational real number with rational square has its negative as its algebraic conjugate. Hence $F$ has no real root with rational square, and $G(w)\ne0$.
+
+Take an integer $Z\ge D(\theta+1)-a$, and set
+
+$$V=k\bigl[a(Z+b)^{k-1}+b(Z+a)^{k-1}\bigr],\qquad
+W=a\max(Z,b)^k+b\max(Z,a)^k.$$
+
+On $[0,Z]$, these bound $|F'(x)|$ and $|F(-x)|$, respectively. The mean-value theorem applied at $\zeta$ gives
+
+$$(C s_0^2)^{-k}\le |G(w)|\le V W|\sqrt w-\zeta|<\frac{D(k-1)VW}{d}.$$
+
+Combined with $n+1<\theta d$, this bounds the earlier start by $\theta D(k-1)VW(C s^2)^k$. The verifier uses rational upper bounds for $\theta$, takes the maximum coefficient over the complete ratio list for each length, and compares the resulting expression with $10^{250}$.
+
 ## Exact exclusions for lengths five and six
 
 The search on 27 November 2026 checked all disjoint gaps through $10{,}000{,}000$, for every possible start. It also ruled out collisions at any gap $d=m-n$ with a divisor $q$ dividing some earlier entry and $d/q\le 50{,}000$. This second check excludes every prime-power gap at both lengths, and every gap $d=s p^e$ with $s\le 50{,}000$, $p\ge 13$ prime, and $e\ge 1$.
