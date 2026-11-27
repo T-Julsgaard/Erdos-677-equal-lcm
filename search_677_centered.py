@@ -53,12 +53,15 @@ def centered_candidates(length, a, b, max_center):
     error_constant = (root // scale + 1) * square_sum
     fractions = iter(convergents(root, scale))
     p, q = next(fractions)
+    previous_q, inverse_sign = 0, -1
     following = next(fractions, None)
 
     lower = 1
     while lower <= max_center:
         upper = min(2 * lower - 1, max_center)
         while following is not None and following[1] <= lower:
+            previous_q = q
+            inverse_sign = -inverse_sign
             p, q = following
             following = next(fractions, None)
 
@@ -79,11 +82,16 @@ def centered_candidates(length, a, b, max_center):
             (upper_error * endpoint**2 + q * bound * scale - 1) // (scale * endpoint)
             for endpoint in (first, upper)
         )
-        inverse = pow(p, -1, q)
+        # Adjacent convergents have determinant alternating between -1 and 1.
+        inverse = inverse_sign * previous_q
         for cross in range(cross_min, cross_max + 1):
             x0 = first + (inverse * cross - first) % q
+            if x0 > upper:
+                continue
+            y = (p * x0 - cross) // q
             for x in range(x0, upper + 1, q):
-                yield x, (p * x - cross) // q
+                yield x, y
+                y += p
 
 
 def collisions(length, max_start, min_gap=None):
