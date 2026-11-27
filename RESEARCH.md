@@ -1,3 +1,33 @@
+# Erdős Problem #677 · Equal least common multiples
+
+Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The catalogue lists the general question as open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
+## Exact exclusions for lengths five and six
+
+The search on 27 November 2026 checked all disjoint gaps through $10{,}000{,}000$, for every possible start. It also ruled out collisions at any gap $d=m-n$ with a divisor $q$ dividing some earlier entry and $d/q\le 50{,}000$. This second check excludes every prime-power gap at both lengths, and every gap $d=s p^e$ with $s\le 50{,}000$, $p\ge 13$ prime, and $e\ge 1$.
+
+Run `python search_677.py --max-gap 10000000 --max-cofactor 50000` with Python 3.9 or later to reproduce both checks. The default run uses limits of $1{,}000{,}000$ and $10{,}000$, respectively. The computation uses exact integers and checks candidate LCMs directly. The general problem and the unrestricted cases $k=5,6$ remain open.
+
+### Bounding the starts at a fixed gap
+
+Write $P_k(n)=\prod_{i=1}^k(n+i)$ and $D_k(n)=P_k(n)/M_k(n)$. For each prime power $p^j$, let $c_j$ count its multiples in the block. Its contribution to the exponent of $p$ in $D_k(n)$ is $\max(c_j-1,0)$. Only powers $p^j<k$ can have more than one multiple, and their counts depend only on $n\bmod p^j$. Thus $D_k(n)$ is periodic modulo $T=\operatorname{lcm}(1,\ldots,k-1)$, and the program computes it for one period by direct arithmetic.
+
+At a collision the ratio $D_k(n+d)/D_k(n)=P_k(n+d)/P_k(n)$ is a reduced fraction $b/a>1$. The period table gives every possible ratio and its compatible residues. Define $\theta=((b/a)^{1/k}-1)^{-1}$. Because the factors $1+d/(n+i)$ are strictly decreasing in $i$, their geometric mean lies strictly between the first and last factors. This yields
+
+$$d\theta-k<n<d\theta-1.$$
+
+The program encloses $\theta$ between $t/S$ and $(t+1)/S$, using $S=10^{30}$ and integer comparisons of $a(t+S)^k$ with $bt^k$. The resulting interval contains every candidate start. The underlying product-ratio bounds are in §3 of Danesh and Bianchetti. [2026 paper](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
+### Turning a cofactor bound into a finite check
+
+Suppose $d=rq$ and an earlier entry $n+i=hq$ is a multiple of $q$. The interval above gives $|hq-d\theta|<k-1$. Writing $\|x\|$ for the distance from $x$ to the nearest integer, this implies
+
+$$q\|r\theta\|<k-1.$$
+
+For each tested $r$ and each possible ratio, the enclosure for $\theta$ gives a positive rational lower bound for $\|r\theta\|$. The program uses it to bound $q$, enumerates the remaining gaps, and checks the compatible starts for both the multiple of $q$ and equal LCMs. The finite range of $r$ therefore gives an exclusion for arbitrarily large gaps in this class.
+
+To see why this covers the stated prime-power families, use $aP_k(n+d)=bP_k(n)$ and $P_k(n+d)\equiv P_k(n)\pmod d$. This gives $d\mid (b-a)P_k(n)$, the divisibility behind §3, equation (38), in Danesh and Bianchetti. For $p^e\mid d$ put $C=(b-a)D_k(n)$ and $q=p^e/\gcd(p^e,C)$. Then $q\mid M_k(n)$, so some earlier entry is a multiple of $q$, since $q$ is a prime power or $1$. The period table gives $C\le 22$ at length five and $C\le 108$ at length six. If $d=p^e$, the cofactor $d/q$ is at most $C$. Every prime factor of $C$ is at most 11 in these tables, so for $p\ge13$ and $d=s p^e$, the cofactor is exactly $s$. [2026 paper](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
 # Erdős’s two-colour divisor-sum minimum
 
 ## Exact value

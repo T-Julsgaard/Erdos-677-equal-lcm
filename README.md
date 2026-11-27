@@ -1,6 +1,6 @@
 # Erdős problems
 
-The active target is **Erdős Problem #677**. Can two disjoint blocks of consecutive positive integers of the same length have the same least common multiple? [Candidate queue](CANDIDATES.md) · [Erdős Problems #677](https://www.erdosproblems.com/677)
+The active target is **Erdős Problem #677**. Can two disjoint blocks of consecutive positive integers of the same length have the same least common multiple? [Research notes](RESEARCH.md#erdős-problem-677--equal-least-common-multiples) · [Candidate queue](CANDIDATES.md) · [Erdős Problems #677](https://www.erdosproblems.com/677)
 
 ## Completed · Erdős's two-colour divisor-sum problem
 
@@ -12,7 +12,7 @@ Croot proved the existence of a finite interval of denominators in which every t
 
 **$n_2 = 332{,}640$.** Every smaller positive integer admits an avoiding colouring. At 332,640, a decision tree covers all red-blue colourings and proves that each contains a monochromatic sum even if divisor 1 is omitted.
 
-Run `python verify_minimum.py` with Python 3.9 or later to check the full proof locally. The program verifies the colourings for all smaller integers and checks every branch of the [arithmetic certificate](332640-proof.tree.gz). [Proof and research notes](RESEARCH.md)
+Run `python verify_minimum.py` with Python 3.9 or later to check the full proof locally. The program verifies the colourings for all smaller integers and checks every branch of the [arithmetic certificate](332640-proof.tree.gz). [Proof and research notes](RESEARCH.md#erdőss-two-colour-divisor-sum-minimum)
 
 ### Earlier lower-bound scan
 
