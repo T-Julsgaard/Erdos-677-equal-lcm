@@ -19,17 +19,18 @@ def defect_ratios(defects):
 
 def scaled_root(length, a, b, scale):
     """Compute floor(scale * (b/a)**(1/length)) by integer comparisons."""
-    target = b * scale**length
-    lower, upper = scale, 2 * scale
-    while a * upper**length <= target:
-        upper *= 2
-    while upper - lower > 1:
-        middle = (lower + upper) // 2
-        if a * middle**length <= target:
-            lower = middle
-        else:
-            upper = middle
-    return lower
+    target = b * scale**length // a
+    if not target:
+        return 0
+
+    # Integer Newton iteration starts above the root and cannot go below
+    # its floor. It decreases until the current value is that floor.
+    root = 1 << ((target.bit_length() + length - 1) // length)
+    while True:
+        updated = ((length - 1) * root + target // root**(length - 1)) // length
+        if updated >= root:
+            return root
+        root = updated
 
 
 def convergents(numerator, denominator):
