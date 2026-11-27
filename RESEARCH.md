@@ -2,6 +2,38 @@
 
 Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The catalogue lists the general question as open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
 
+## Continued-fraction search for lengths five through twelve
+
+An exact search found no collision for $5\le k\le12$ with earlier block $n+1,\ldots,n+k$ and $n\le10^{250}$. The later start is unrestricted. This also excludes every gap $d\le10^{247}$ at these lengths. The period tables give $kb/(b-a)\le396$ for every admissible product ratio $b/a$. With $\alpha=(b/a)^{1/k}$, the inequality $1-\alpha^{-k}<k(\alpha-1)$ and the fixed-gap bound below give $n+1<396d$.
+
+Run [the centered search](search_677_centered.py) with Python 3.9 or later. The default checks through $10^{100}$. For the full run, pass `--max-start` followed by the decimal integer $10^{250}$. A separate direct LCM enumeration with $n\le50{,}000$ reproduced the check and matched all 96 overlapping equal-LCM pairs when overlaps were allowed as controls.
+
+### Bounding the difference between the centers
+
+Write $X=2n+k+1$, $Y=2m+k+1$, and let $J=\{k-1,k-3,\ldots\}\cap\mathbb Z_{>0}$. The centered block product satisfies
+
+$$2^k P_k(n)=X^kG(X),\qquad G(X)=\prod_{j\in J}(1-j^2/X^2).$$
+
+Here $P_k(n)=\prod_{i=1}^k(n+i)$. At a collision with reduced product ratio $b/a$, set $u=Y/(\alpha X)$. The function $G$ increases and stays below $1$ on $X\ge k+1$. Thus $u^k=G(X)/G(Y)<1$ and $u^k\ge G(X)\ge 1-H/X^2$, where $H=\sum_{j\in J}j^2$. Since $1-u\le1-u^k$, we have $0<\alpha X-Y\le\alpha H/X$. For $X^2\ge 2H$ the bound improves to $2\alpha H/(kX)$ because $1+u+\cdots+u^{k-1}\ge k/2$.
+
+### Enumerating all candidates in each interval
+
+The program obtains rational bounds $t/S\le\alpha<(t+1)/S$ by comparing integer powers. For each dyadic interval $L\le X\le U$, it chooses a continued-fraction convergent $p/q$ to $t/S$ with $q\le L$. If $C$ is an integer with $\alpha X-Y<C/X$ throughout the interval, then the integer $z=pX-qY$ satisfies
+
+$$\left(p-q\frac{t+1}{S}\right)X<z<\left(p-q\frac{t}{S}\right)X+\frac{qC}{X}.$$
+
+The left bound is linear in $X$ and the right bound is convex. Evaluating both at the endpoints bounds every possible $z$. Since $p,q$ are coprime, $pX\equiv z\pmod q$ gives a single residue class to enumerate for each $z$. The program reconstructs $Y$, checks that the centers give disjoint blocks with the required defect ratio, and compares their LCMs directly. The endpoint inequalities certify coverage using exact rational arithmetic even when a convergent gives poor bounds.
+
+For each fixed $k\ge5$, Rakaczki’s Theorem 2 gives finiteness even for rational solutions of each reduced block-product equation. The theorem gives no explicit height bound that would make this search exhaustive beyond its stated range. [Rakaczki, Acta Arithmetica 110 (2003)](https://www.impan.pl/shop/en/publication/transaction/download/product/83210)
+
+## Every defect class survives a fixed-modulus test
+
+Fix a length $k\ge2$, a modulus $A$, and any two start residues $n_0,m_0$ modulo the defect period $T=\operatorname{lcm}(1,\ldots,k-1)$. There are disjoint blocks in these classes whose LCMs are both multiples of $A$.
+
+For each prime power $p^e$ in $A$, write $v=v_p(T)$. Choose indices $i,j\in\{1,\ldots,k\}$ with $n_0+i\equiv m_0+j\equiv0\pmod{p^{\min(e,v)}}$. They exist because $p^{\min(e,v)}\le k$. Impose the congruences $n\equiv-i$ and $m\equiv-j$ modulo $p^e$. These are compatible with the two prescribed classes modulo $T$. The Chinese remainder theorem combines the constraints, and translating within the resulting classes makes both starts nonnegative and the blocks disjoint. For every $p^e$ in $A$, each block then contains a multiple of $p^e$.
+
+Consequently, each compatible defect ratio and pair of start residues has witnesses to $M_k(n)\equiv M_k(m)\pmod A$ for every fixed $A$. These witnesses also solve the reduced product equation modulo $A$, since $P_k(n)=D_k(n)M_k(n)$. A sieve based on such congruences can reject individual candidates, while ruling out a whole defect class requires an additional restriction.
+
 ## Exact exclusions for lengths five and six
 
 The search on 27 November 2026 checked all disjoint gaps through $10{,}000{,}000$, for every possible start. It also ruled out collisions at any gap $d=m-n$ with a divisor $q$ dividing some earlier entry and $d/q\le 50{,}000$. This second check excludes every prime-power gap at both lengths, and every gap $d=s p^e$ with $s\le 50{,}000$, $p\ge 13$ prime, and $e\ge 1$.
