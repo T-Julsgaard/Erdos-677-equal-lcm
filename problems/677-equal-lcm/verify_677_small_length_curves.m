@@ -12,6 +12,9 @@ certificates := [
 for certificate in certificates do
     a, b, torsion_prime, reduction_primes := Explode(certificate);
     f := 25*(a*t^3-b)^2 - 16*(a*t^5-b)*(a*t-b);
+    expected_order := a eq 3 and b eq 4 select 72 else 720;
+    assert IsIrreducible(f);
+    assert Order(GaloisGroup(f)) eq expected_order;
     C := HyperellipticCurve(f);
     pts := Points(C : Bound := 200);
     rows := [];
@@ -36,6 +39,89 @@ for certificate in certificates do
     assert rank ge 2;
     printf "FINITE-FIELD LOWER %o %o %o\n",a,b,rank;
 end for;
+
+// The exceptional sextic gives eight quartic twists over a degree-six field.
+// A quartic norm kills the rational scalar ambiguity in the fake Selmer set.
+f := 25*(3*t^3-4)^2 - 16*(3*t^5-4)*(3*t-4);
+L<s> := NumberField(t^2+5);
+S<x> := PolynomialRing(L);
+g := x^3 + (32-20*s)/27*x^2 + (-56+8*s)/27*x + (-4+16*s)/27;
+g_conjugate := x^3 + (32+20*s)/27*x^2 + (-56-8*s)/27*x + (-4-16*s)/27;
+assert 81*g*g_conjugate eq S!f;
+
+K<root> := NumberField(f);
+S<x> := PolynomialRing(K);
+factors := Factorization(S!f);
+assert Sort([Degree(item[1]) : item in factors]) eq [1,2,3];
+quartic := &*[item[1] : item in factors | Degree(item[1]) ne 2];
+assert Evaluate(quartic,root) eq 0;
+selmer, selmer_map := TwoCoverDescent(HyperellipticCurve(f) : PrimeBound := 30);
+A<theta> := Domain(selmer_map);
+Q<xi> := quo<S | quartic>;
+projection := hom<A -> Q | xi>;
+twists := [];
+for class in selmer do
+    lift := class @@ selmer_map;
+    assert selmer_map(lift) eq class;
+    gamma := K!Norm(projection(lift));
+    if not &or[IsSquare(gamma/existing) : existing in twists] then
+        Append(~twists,gamma);
+    end if;
+end for;
+assert #selmer eq 8 and #twists eq 8;
+for gamma in twists do
+    curve := HyperellipticCurve(gamma*quartic);
+    E := EllipticCurve(curve,curve![root,0,1]);
+    assert Discriminant(E) ne 0;
+end for;
+print "VERIFIED EIGHT LENGTH-FIVE ELLIPTIC COVERS FOR RATIO 4/3";
+
+// The defect ratio forces t = (m+3)/(n+3) to be 6 mod 12.
+// On a residue disk, a sufficiently small Taylor remainder preserves square class.
+defects := [];
+for n in [0..11] do
+    entries := [n+i : i in [1..5]];
+    Append(~defects,(&*entries) div LCM(entries));
+end for;
+assert {<n,m> : n,m in [0..11] | 3*defects[m+1] eq 4*defects[n+1]} eq
+    {<2,3>,<4,3>,<8,3>,<10,3>};
+O := MaximalOrder(K);
+for p in [2,3] do
+    primes := [item[1] : item in Decomposition(O,p)];
+    residue := p eq 2 select 2 else 0;
+    step := p eq 2 select 4 else 3;
+    modulus := p eq 2 select 2^8 else 3^5;
+    remaining := [];
+    for gamma in twists do
+        for t0 in [residue..modulus-1 by step] do
+            expansion := Evaluate(quartic,t0+modulus*x);
+            value := Coefficient(expansion,0);
+            assert value ne 0;
+            blocked := false;
+            for prime in primes do
+                threshold := Valuation(value,prime)+2*Valuation(K!2,prime);
+                stable := &and[
+                    Coefficient(expansion,j) eq 0 or
+                    Valuation(Coefficient(expansion,j),prime) gt threshold
+                    : j in [1..4]
+                ];
+                if stable and not IsLocalSquare(gamma*value,prime) then
+                    blocked := true;
+                    break;
+                end if;
+            end for;
+            if not blocked then
+                Append(~remaining,gamma);
+                break;
+            end if;
+        end for;
+    end for;
+    twists := remaining;
+    assert #twists eq (p eq 2 select 3 else 1);
+end for;
+assert IsSquare(Evaluate(f,18/17));
+assert IsSquare(twists[1]/Evaluate(quartic,18/17));
+print "VERIFIED ONE LENGTH-FIVE COVER SURVIVES THE STARTING RESIDUES";
 
 // Certify the full Mordell-Weil groups and compute the original cubic maps.
 // The real branch at infinity has V/U equal to the positive cube root of b/a.
