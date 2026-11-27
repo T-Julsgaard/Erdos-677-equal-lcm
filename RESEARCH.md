@@ -34,6 +34,76 @@ For each prime power $p^e$ in $A$, write $v=v_p(T)$. Choose indices $i,j\in\{1,\
 
 Consequently, each compatible defect ratio and pair of start residues has witnesses to $M_k(n)\equiv M_k(m)\pmod A$ for every fixed $A$. These witnesses also solve the reduced product equation modulo $A$, since $P_k(n)=D_k(n)M_k(n)$. A sieve based on such congruences can reject individual candidates, while ruling out a whole defect class requires an additional restriction.
 
+## Bounds on the number of low-degree entries
+
+Any counterexample at length $5\le k\le12$ would need the following numbers of distinct prime bases in its common LCM, even after discarding small maximal prime powers. Here the degree of an entry counts how many distinct entries in the opposite block are linked to it by retained powers.
+
+| Block length | Discard maximal powers at most | Minimum distinct primes retained |
+| ---: | ---: | ---: |
+| 5 | 150 | 16 |
+| 6 | 120 | 20 |
+| 7 | 100 | 25 |
+| 8 | 78 | 30 |
+| 9 | 66 | 35 |
+| 10 | 52 | 40 |
+| 11 | 42 | 45 |
+| 12 | 31 | 50 |
+
+On either side there can be at most one entry of degree at most two, three of degree at most three, and six of degree at most four. Together with the minimum degree two proved below, these caps give the table by summing the degrees on one side and filling lower degrees first. For instance at length twelve the minimum is $2+2\cdot3+3\cdot4+6\cdot5=50$. The exact constants are reproduced by `python verify_677_degree_bounds.py`. The finite start check uses [the centered search](search_677_centered.py) with `--max-start` equal to the decimal integer $10^{700}$.
+
+### Canceling the growing terms in the entry quotients
+
+Fix one side, whose start is $b_0=n$ or $m$, and write $Z=2b_0+k+1$ and $e_i=2i-k-1$. Suppose that $v=1+\binom h2$ distinct positions on this side have degree at most $h$, where $2\le h<k$. If position $i$ has degree $h_i$, give its numerator degree $h$ by setting
+
+$$A_i(d)=d^{h-h_i}\prod_{\delta\text{ on an edge at }i}(d+\delta)
+=\sum_{\ell=0}^{h} a_{i,\ell}d^{h-\ell}.$$
+
+Each edge weight divides its factor $d+\delta$. If $x_i$ is the residual factor of entry $b_0+i$ after removing the retained edge weights, then $A_i(d)/(b_0+i)$ is a rational with denominator dividing $x_i$. As in the graph proof below, the product of all residual factors on one side is at most $B=D_{\max}\operatorname{lcm}(1,\ldots,C)$ for cutoff $C$.
+
+There are $\binom h2$ constraints
+
+$$\sum_i \lambda_i a_{i,\ell}(-e_i)^q=0
+\qquad (\ell,q\ge0,\ \ell+q\le h-2).$$
+
+They admit a nonzero integer vector $(\lambda_i)$. Take a maximal independent set of rows and use alternating minors on a set of columns of size one more than the rank. Expansion of those minors, using $|a_{i,\ell}(-e_i)^q|\le\binom h\ell(k-1)^{\ell+q}$, bounds $\sum_i |\lambda_i|$ by
+
+$$S=v\left(\binom h2\right)!\prod_{\ell+q\le h-2}\binom h\ell(k-1)^{\ell+q}.$$
+
+The rational $R=\sum_i \lambda_i A_i(d)/(b_0+i)$ has denominator at most $B$. Since $b_0+i=(Z+e_i)/2$, expand $(Z+e_i)^{-1}$ as a geometric series in $-e_i/Z$. With $u=d/Z$, all terms of degree $d^{h-1-\ell-q}$ for $\ell+q\le h-2$ cancel identically, before approximating $u$. The constant term in this expansion is
+
+$$F(u)=2\sum_{\ell+q=h-1}\left(\sum_i\lambda_i a_{i,\ell}(-e_i)^q\right)u^{q+1}.$$
+
+For the earlier side set $u_0=(\alpha-1)/2$, and for the later side set $u_0=(1-\alpha^{-1})/2$, where $\alpha=(b/a)^{1/k}$. The centered identity gives $|u-u_0|<1100/d^2$ at the tested lengths. In fact $\alpha X-Y$ is at most $\alpha H/X$, with $H=\sum_{e_i>0}e_i^2\le726$ and $d<X<Y$ for $\alpha<3$. The differences $u_0-u$ on the earlier and later sides are $(\alpha X-Y)/(2X)$ and $(\alpha X-Y)/(2\alpha Y)$, respectively.
+
+All conjugates of $u_0$ have absolute value at most two. Thus $|F(u_0)|$, and the absolute value at every conjugate, are at most $L=2S(k-1)^{h-1}3^h$. The tail with $\ell+q\ge h$ is bounded by $2^{h+2}S(k-1)^h/d$ for $d\ge2k$, by summing the geometric series starting at $q=h-\ell$ for each $\ell$ and using $|u|<1$. On $|u|\le1$, the derivative of $F$ is bounded by $hL$. Thus for $d\ge1100h$,
+
+$$|R-F(u_0)|\le G/d,\qquad G=2^{h+2}S(k-1)^h+L.$$
+
+### Forcing equality and eliminating the gap variable
+
+Write $R=p/q$ in reduced form. Take $a_0=a$ on the earlier side, and $a_0=b$ on the later side. Then $2a_0 u_0$ is an algebraic integer, since $a\alpha$ and $b/\alpha$ have integral $k$th powers. Hence $q(2a_0)^h(R-F(u_0))$ is an algebraic integer in a field of degree at most $k$. For $d>G$, the other conjugate differences are bounded by $3L$. A nonzero norm gives
+
+$$|R-F(u_0)|\ge [B(2b)^h]^{-k}(3L)^{1-k}.$$
+
+Beyond $G[B(2b)^h]^k(3L)^{k-1}$ this forces exact equality, including when $F(u_0)$ is rational. In the equality case $|p|\le BL$, $q\le B$, and clearing the entry denominators gives the polynomial relation
+
+$$q\sum_i\lambda_i A_i(d)\prod_{j\ne i}(b_0+j)
+-p\prod_i(b_0+i)=0.$$
+
+It is nonzero as a polynomial in $(b_0,d)$, since substituting $b_0=-i$ leaves a nonzero polynomial whenever $\lambda_i\ne0$. Its degree in $d$ is at most $h$. The full product equation, after the invertible change to $(b_0,d)$, is absolutely irreducible by Rakaczki's Theorem 4 and has degree $k$ in $d$. Thus the two polynomials are coprime and their resultant eliminating $d$ is nonzero. [Rakaczki, Acta Arithmetica 110 (2003), Theorem 4](https://www.impan.pl/shop/en/publication/transaction/download/product/83210)
+
+The sums of absolute coefficients of the full and partial polynomials are at most
+
+$$U=2b(k+2)^k,\qquad V=B\big[S k^h(k+1)^{v-1}+L(k+1)^v\big].$$
+
+The Sylvester determinant then has coefficient sum at most $(k+h)!U^h V^k$. Its integer roots satisfy $|b_0|\le1+(k+h)!U^h V^k$ by the Cauchy bound. The verifier checks both this bound and the start implied by the gap threshold using $n+1<\theta d$ and $\theta<kb/(b-a)$. All the exclusions for $h=2,3,4$ at lengths five through twelve fit inside the earlier-start check through $10^{700}$.
+
+### Consequence for general lengths
+
+For every fixed $k\ge5$ and cutoff $C$, the same argument is effective beyond a computable earlier start for all $2\le h<k$. One can use $1<\alpha<k$, $|u|$ and all conjugates of $u_0$ bounded by $k$, and $|u-u_0|\le k^6/d^2$ in the expansion. For example, with $L=2S(k-1)^{h-1}(k+1)^h$, the tail is bounded by $2^{h+2}S(k-1)^h k^{h+1}/d$ for $d\ge2k(k-1)$. For $d\ge h k^6$ the difference between the two constant terms again contributes at most $L/d$. The norm and elimination then apply with these modified constants. If $\binom h2\ge k$, the degree cap already holds by counting vertices. Run `python verify_677_degree_bounds.py --bound K C` to obtain a common threshold for all degree caps, including the earlier graph bound which gives minimum degree two.
+
+For such starts, at most $\binom h2$ entries on one side have degree at most $h$, also using the minimum degree two below for $h=0,1$. Summing the counts of entries with degree greater than $h$ for $0\le h<H$ gives at least $Hk-\binom H3$ edges, for $H=\lfloor\sqrt{2k}\rfloor$. Thus the number of distinct retained prime bases is at least $\bigl(2\sqrt2/3-o(1)\bigr)k^{3/2}$ along any sequence of hypothetical collisions with $k\to\infty$ whose starts exceed these computable bounds.
+
 ## Every entry needs two distinct prime-power links
 
 For lengths $5\le k\le12$, any collision would have a common LCM with **at least $2k$ distinct prime bases**. This bound holds even after discarding full prime powers at most the following cutoffs:
