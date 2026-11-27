@@ -34,6 +34,81 @@ For each prime power $p^e$ in $A$, write $v=v_p(T)$. Choose indices $i,j\in\{1,\
 
 Consequently, each compatible defect ratio and pair of start residues has witnesses to $M_k(n)\equiv M_k(m)\pmod A$ for every fixed $A$. These witnesses also solve the reduced product equation modulo $A$, since $P_k(n)=D_k(n)M_k(n)$. A sieve based on such congruences can reject individual candidates, while ruling out a whole defect class requires an additional restriction.
 
+## A common LCM needs at least k + 3 distinct primes
+
+For $5\le k\le12$, a collision would need at least $k+1$ distinct shifts between the positions that carry each maximal prime power of the common LCM. At least three distinct prime bases are forced to use shift zero. Consequently the common LCM would need at least $k+3$ distinct prime factors. These exclusions apply at every starting position.
+
+Run `python verify_677_transport.py` to reproduce the constants. The computation uses the extended [centered search](search_677_centered.py) with `--max-start` set to the decimal integer $10^{370}$. The transport factorization is due to Danesh and Bianchetti. [Proposition 3 and Proposition 24](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+
+### An integer quotient limits coverage by k shifts
+
+Let $L$ be the common LCM. Assign the full prime power $p^{v_p(L)}$ to a shift $\delta=j-i$, where $n+i$ and $m+j$ are multiples of that prime power. The product $Q_\delta$ of the powers assigned to one shift divides $d+\delta$, where $d=m-n$. The $Q_\delta$ are pairwise coprime and have product $L$. Thus a set of at most $k$ occupied shifts would imply $L\mid\prod_{\delta\in S}(d+\delta)$ for some set $S$ of exactly $k$ shifts, padding with unused shifts as needed.
+
+More generally, suppose $L\mid s\prod_{\delta\in S}(d+\delta)$ for a positive integer $s$. Write $E=D_k(n)$ and let $b/a=D_k(m)/E$ be reduced. Put $\alpha=(b/a)^{1/k}$, $u=\alpha-1$, and $\beta=E u^k$. The quotient divided by $s$ is a positive rational $x$ of denominator dividing $s$, and
+
+$$x=\beta\prod_{i=1}^k\frac{d+\delta_i}{u(n+i)}.$$
+
+Choose an integer $U\ge\max(1,u)$ and put $H=U(k-1)$. The fixed-gap bound gives $|u(n+i)-d|<H$, and $|\delta_i|\le H$. When $d\ge8kH$, each factor differs from $1$ by at most $3H/d$. The product differs from $1$ by at most $(1-3kH/d)^{-1}-1<5kH/d$, using $\binom{k}{j}\le k^j$. Hence $|x-\beta|<5kH E U^k/d$ and $0<x<2 E U^k$.
+
+The resultant of $a z^k-b$ and $X-E(z-1)^k$ is an integer polynomial $J(X)$ with leading coefficient $a^k$ and roots $E(\alpha\xi-1)^k$ for $\xi^k=1$. All these roots are irrational. In fact, if $w^k=b/a$ and $(w-1)^k$ are both rational, the conjugates of $w$ lie at the intersection of two circles centered at $0$ and $1$. A real $w$ makes this intersection a single point and forces $w$ to be rational. A nonreal $w$ would have degree two and rational norm $w\bar w=\alpha^2$. But $\alpha^2$ is irrational because every nonzero prime exponent of $b/a$ has absolute value at most $\lfloor\log_2(k-1)\rfloor<k/2$ for $k\ge5$.
+
+Thus $|J(x)|\ge s^{-k}$. The factor for the real root $\beta$ is bounded by $5kH E U^k/d$, and each other factor by $E(2U^k+(U+2)^k)$. Their product gives the bound
+
+$$d<5kH(aE)^k U^k\bigl(2U^k+(U+2)^k\bigr)^{k-1}s^k.$$
+
+Accounting also for $d<8kH$ and using $n+1<\theta d$ gives the bounds checked by the verifier. In particular $s=1$ is excluded for every tested length. The largest powers of ten certified for $s$ at lengths $5,6,\ldots,12$ are $10^{70},10^{56},10^{46},10^{38},10^{32},10^{26},10^{21},10^{17}$. If a collision uses precisely $k+1$ shifts, each packet must exceed the corresponding cutoff, since omitting any one packet would give a cover by $k$ shifts with $s$ equal to that packet.
+
+### Three prime bases must use shift zero
+
+Let $g=D_k(n)/a$, $d_0=d/\gcd(d,b-a)$, and $T=\operatorname{lcm}(1,\ldots,k-1)$. The product difference equals $(b-a)gL$ and is divisible by $d$. Thus $d_0\mid gL$. If a maximal prime power in $d_0/\gcd(d_0,g)$ is at least $k$, its prime divides $L$ and any choice of owners of the corresponding full power in $L$ has $i=j$. Indeed, $i-j$ is divisible by the power in the quotient and has absolute value at most $k-1$.
+
+If this forces at most two prime bases onto shift zero, remove their full powers from $d_0$. The remaining factor $s_0$ divides $gT$, since for every prime left over the exponent in $d_0/\gcd(d_0,g)$ is at most its exponent in $T$. The two-term bound below, in its form for $s_0$, then puts $n$ inside the checked range for every possible pair of defects. The verifier checks this implication for all eight lengths. Thus shift zero carries at least three distinct primes, and the other $k$ or more shifts contribute at least one apiece.
+
+### Length nine and product ratio eight require eleven shifts
+
+Suppose $k=9$ and $b/a=8$. The defect-period calculation gives $E\in\{144,720,1008,5040\}$. The preceding bound already forces at least ten shifts. If precisely ten are used, let $S$ be their set and put
+
+$$Q=\frac{\prod_{\delta\in S}(d+\delta)}L\in\mathbb Z,\qquad
+\sigma=\sum_{\delta\in S}\delta,\qquad
+\tau=\sum_{\delta<\delta'\in S}\delta\delta'.$$
+
+Write $\alpha=\sqrt[3]{2}$, $\theta=(\alpha-1)^{-1}$, $N=n+5$, $\beta=E(\alpha-1)^9$, $\eta=\tfrac{10}3(\alpha-\alpha^{-1})$, and $J=30(\alpha-1)^2/\alpha$. For $d\ge10^{20}$, the following estimates hold:
+
+$$|N-\theta d-\eta/d|<10^{18}/d^3,\qquad
+|Q-\beta(d+\sigma)-\beta(\tau-J)/d|<10^{35}/d^2.$$
+
+To obtain the estimates, set $y=N/d$, $t=1/d$, and
+
+$$P(z,t)=z^9-30z^7t^2+273z^5t^4-820z^3t^6+576zt^8.$$
+
+Then $P(y+1,t)-8P(y,t)=0$. The centered bound with $X=2N$ and $H=120$ gives $0<y-\theta<80t^2$, using $3<\theta<4$ and $\alpha<2$. On $[3,6]$, the second derivative of the constant coefficient in $t$, the first derivative of the $t^2$ coefficient, and each higher coefficient of $P(y+1,t)-8P(y,t)$ have absolute value below $10^{14}$. At $y=\theta$ the constant coefficient vanishes, its derivative has absolute value above one, and the negative ratio of the $t^2$ coefficient to that derivative is $\eta$. Taylor's theorem gives $|y-\theta-\eta t^2|<10^{18}t^4$.
+
+Substitution in $P(y,t)/\theta^9$ gives $1+Jt^2$ with error below $10^{27}t^4$. Indeed the linear term from $y^9$ is $9\eta t^2/\theta$, the term from $-30y^7t^2$ is $-30t^2/\theta^2$, and $9\theta^8\cdot10^{18}+36\cdot6^7\cdot80^2$ bounds the error coefficient from $y^9$ before dividing by $\theta^9$. The errors from the other terms together contribute less than $10^{14}t^4$. Inverting gives $1-Jt^2$ with error below $10^{28}t^4$, by $|J|<30$ and $(1+v)^{-1}=1-v+v^2/(1+v)$. Also $\prod_{\delta\in S}(1+\delta t)$ equals $1+\sigma t+\tau t^2$ with error below $10^{15}t^3$, since $|\delta|\le8$. Multiplying these estimates and using $\beta<10^6$, $|\sigma|\le80$, and $|\tau|\le2880$ gives the stated error for $Q$.
+
+Let $\alpha_0=\alpha$, with $\alpha_1,\alpha_2$ its nonreal conjugates. Set $\beta_i=E(\alpha_i-1)^9$ and define
+
+$$Z_{ij}= E(99+180\alpha_i)N+(1-\alpha_i)(Q-\sigma\beta_j)
+         +Ed(62-341\alpha_i+279\alpha_i^2),\qquad i\ne j.$$
+
+Their product is an integer norm. The splitting field of $x^3-2$ has degree six, because adjoining a nonreal cube root of unity to $\mathbb Q(\alpha)$ doubles its degree. Its automorphisms therefore permute the ordered pairs of distinct roots transitively. Each $Z_{ij}$ is an algebraic integer.
+
+Use $\theta=1+\alpha+\alpha^2$ and $w=(\alpha-1)^9=-161-99\alpha+180\alpha^2$. The order-$d$ term of $Z_{ij}$ is $279 E d(\alpha^2+\alpha\alpha_i+\alpha_i^2)$, which vanishes for $i\ne0$. Normalize the six factors by dividing the two with $i=0$ by $d$, multiplying the two with $j=0$ by $d$, and keeping the two with $i,j\ne0$ as they are. Their product remains the integer norm. The respective limits of the normalized factors are
+
+$$837 E\alpha^2,\qquad
+E(99+180\alpha_i)\eta+(1-\alpha_i)\beta(\tau-J),\qquad
+\sigma(\beta-\beta_j)(1-\alpha_i).$$
+
+For $d\ge10^{60}$ each factor is within $10^{40}/d$ of its limit by the two estimates above and $|\beta_i|<10^8$, $|\alpha_i|<2$, and $|\eta|<10$. Each limit has absolute value below $10^{15}$. Telescoping the six factors bounds the distance from the integer norm to the product $K$ of their limits by $10^{121}/d$.
+
+If $\sigma=0$, then $K=0$ and the norm is nonzero. Each $Z_{ij}$ is then a rational quadratic polynomial in $\alpha_i$ with nonzero leading coefficient $279Ed$. For $\sigma\ne0$, put $A=99(3\eta)+3w(\tau-J)$ and $B=180(3\eta)-3w(\tau-J)$. Multiplying the conjugate factors gives
+
+$$K=\frac43\,837^2 E^6\sigma^2\theta
+ (9801-17820\alpha+32400\alpha^2)(A^2-\alpha AB+\alpha^2 B^2).$$
+
+This uses $(1-\alpha_1)(1-\alpha_2)=\theta$ and $(w-w_1)(w-w_2)=3\alpha^2(9801-17820\alpha+32400\alpha^2)$, where $w_i=(\alpha_i-1)^9$. The coefficient of $\alpha^2$ in the expression after the rational scalar $\tfrac43\,837^2 E^6\sigma^2$ is $6+5\tau^2$ modulo seven. The verifier checks this by multiplication in $\mathbb F_7[\alpha]/(\alpha^3-2)$. It is nonzero because three is a quadratic nonresidue modulo seven. Hence $K$ is an irrational algebraic integer. Its three conjugates have absolute value below $10^{70}$ by the displayed formula and $|\alpha_i|<2$. If an integer $z$ is within one of $K$, the nonzero integer norm of $K-z$ gives $|K-z|\ge(3\cdot10^{70})^{-2}>10^{-142}$.
+
+For $d\ge10^{300}$ the error $10^{121}/d$ contradicts integrality in both cases. For smaller $d$, $n+1<\theta d<4d$ puts the start in the verified range. Thus ratio eight requires at least eleven shifts. The common LCM would have at least thirteen distinct prime factors after counting the primes forced to shift zero.
+
 ## Gaps supported on two prime powers and a bounded cofactor
 
 For every block length from five through twelve, a collision is impossible at gaps of the form $d=s p^u q^v$ for the cofactors in the table. The exponents $u,v$ may be arbitrarily large, and either may be zero. The second column applies to arbitrary prime bases. The third applies when both bases are at least the block length.
