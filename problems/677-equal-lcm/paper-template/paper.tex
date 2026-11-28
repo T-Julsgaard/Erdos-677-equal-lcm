@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage{erdos-paper}
+
+\title{On equal least common multiples of disjoint consecutive blocks}
+\author{[Author names]}
+\papercontext{Erd\H{o}s Problem \#677}
+\runningtitle{Equal least common multiples}
+\runningauthor{[Author surnames]}
+
+\DeclareMathOperator{\lcm}{lcm}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+[State the question, the exact range or hypotheses covered by the main
+result, and the method of proof in one paragraph.]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For positive integers \(a\) and \(k\), write
+\begin{equation}\label{eq:block-lcm}
+  L_k(a) = \lcm(a,a+1,\ldots,a+k-1).
+\end{equation}
+Erd\H{o}s Problem~\#677 asks whether \(L_k(a)=L_k(b)\) can hold for
+two disjoint blocks of the same length \cite{erdos677}.
+
+\begin{theorem}[Main result]\label{thm:main}
+[State the result with its complete hypotheses and conclusion.]
+\end{theorem}
+
+\subsection*{History and relation to earlier work}
+
+[Identify the formulation of the problem and cite the prior results
+needed to place Theorem~\ref{thm:main} in context.]
+
+\subsection*{Proof strategy}
+
+[Explain the main reduction and how the remaining cases are settled.
+Point the reader to Sections~\ref{sec:reductions} and~\ref{sec:proof}.]
+
+\section{Notation and preliminary reductions}\label{sec:reductions}
+
+\subsection{Disjoint blocks}
+
+After ordering the starting points, the disjointness condition is
+\(a+k\leq b\).
+
+\begin{lemma}\label{lem:reduction}
+[State the first reduction, using the notation in \eqref{eq:block-lcm}.]
+\end{lemma}
+
+\begin{proof}
+{[Prove the reduction.]}
+\end{proof}
+
+\section{Proof of the main result}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+[Combine the reductions with the arguments that cover the remaining
+cases. When a step depends on a certificate, state exactly what the
+certificate verifies and point to Appendix~\ref{app:verification}.]
+\end{proof}
+
+\appendix
+\section{Verification details}\label{app:verification}
+
+[For each computational claim used in the proof, give the repository
+path, command, relevant bound or certificate, and expected outcome.]
+
+\begin{thebibliography}{9}
+
+\bibitem{erdos677}
+Erd\H{o}s Problems, \emph{Problem \#677}.
+\url{https://www.erdosproblems.com/677}.
+
+\end{thebibliography}
+\end{document}
