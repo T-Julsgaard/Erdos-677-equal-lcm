@@ -1,11 +1,11 @@
-# Erdős Problem 677 paper template
+# Erdős paper template
 
-Give the next agent this folder. It contains the editable [manuscript starter](paper.tex) and its sibling [LaTeX style](erdos-paper.sty). The starter is typesettable as supplied, with bracketed fields for the paper's content and authorship.
+Give the next agent this folder. It contains the editable [manuscript starter](paper.tex) and its sibling [LaTeX style](erdos-paper.sty). The starter uses Erdős Problem #677 as its example and includes bracketed fields for the paper's content and authorship.
 
 ## Instructions for the writing agent
 
 1. Copy both LaTeX files together into the manuscript directory and edit the copy of `paper.tex`. Set the title, byline, first-page context line, and short running heads in the preamble. Keep the running heads to one line.
-2. Use the [research notes](../RESEARCH.md) and [problem overview](../README.md) for the mathematical claims. State the exact hypotheses and proved ranges, distinguish open cases, and verify authorship and citations before circulation.
+2. Use the relevant problem folder's research notes and overview for the mathematical claims. For #677, see the [research notes](../problems/677-equal-lcm/RESEARCH.md) and [problem overview](../problems/677-equal-lcm/README.md). State the exact hypotheses and proved ranges, distinguish open cases, and verify authorship and citations before circulation.
 3. Put the main theorem near the start of the introduction. Follow it with unnumbered headings for earlier work and proof strategy where useful. Name later sections for their mathematical content and use sentence case. Use numbered subsections where the argument needs them.
 4. Use the provided theorem and proof environments, `\label`, `\ref`, `\eqref`, and `\cite`. Add a verification appendix if the proof relies on computations. Record the exact commands, bounds, certificates, and expected outcomes for the claims used.
 5. Replace all bracketed prompts and remove unused sections. Build the PDF and check the first-page title and byline, running heads, equation and theorem numbering, links, and references.
