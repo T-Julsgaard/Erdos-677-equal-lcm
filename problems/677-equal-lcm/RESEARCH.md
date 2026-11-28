@@ -246,6 +246,26 @@ If $0<L(P)/\omega\le1/S$, rounding each normalized logarithm down gives a lattic
 
 The Python verifier checks the defect ratios and runs the exact continued-fraction search described below with earlier start $n\le 3\cdot10^{510}$ and unrestricted later start. It finds no collision. This completes the proof for length six.
 
+## Product ratios that are perfect powers
+
+Fix $k\ge5$. If the reduced product ratio is $b/a=(u/v)^e$ for $e>1$ dividing $k$, an explicit bound on the earlier start reduces the entire ratio case to a finite search. The [verifier](verify_677_power_ratios.py) rules out all 54 eligible length and ratio pairs through length thirty. In particular it excludes ratio $8$ at length nine and ratios $4,9,36,9/4$ at length ten. These exclusions hold for the product equation itself with disjoint blocks.
+
+Write $x=n+1$, $y=m+1$, $d=k/e$, and $F(x)=x(x+1)\cdots(x+k-1)$. Let $G$ be the polynomial part of the expansion of $F(x)^{d/k}$ at positive infinity. It is monic of degree $d$ with rational coefficients, since $F(x)=x^kf(1/x)$ for an integer polynomial $f$ with $f(0)=1$. The verifier computes the coefficients through degree $d$ of $f(z)^{d/k}$ from the differential equation $kf\Phi'=df'\Phi$. Let $A=DG$ with $D$ a positive common denominator of the coefficients of $G$.
+
+For the error bound, take $B=2(k-1)$ and write $f(z)^{d/k}=\prod_{j=1}^{k-1}(1+jz)^{d/k}=\sum_{i\ge0}c_i z^i$. Each generalized binomial coefficient in these factors has absolute value at most one because $0<d/k<1$. At $z=1/B$, the sum of the absolute terms of each factor is bounded by the geometric series $1/(1-j/B)\le2$. Thus $|c_i|\le 2^{k-1}B^i$. Summing the tail from $i=d+1$ for $x\ge2B$ gives
+
+$$|DF(x)^{d/k}-A(x)|\le \frac{D\,2^k B^{d+1}}{x}.$$
+
+Put $C=D\,2^k B^{d+1}$. Since $F(y)^{d/k}=(u/v)F(x)^{d/k}$ at a solution, the integer $vA(y)-uA(x)$ has absolute value at most $(u+v)C/x$. It must vanish once $x>(u+v)C$. Comparing the lower coefficients of $A$ with its leading term also gives an explicit bound beyond which $A(x)\ge Dx^d/2$.
+
+If it vanishes, then $F(y)^d/A(y)^k=F(x)^d/A(x)^k$. The derivative of this ratio, where $F$ and $A$ are positive, has the sign of $dF'A-kFA'$. This polynomial is nonzero. There is a simple root of $F$ that is not a root of $A$, because $d<k$. Evaluating there leaves the nonzero term $dF'A$. For $x\ge1$ beyond the sum of the absolute values of the lower coefficients divided by the absolute leading coefficient, the derivative has constant nonzero sign. The ratio is then strictly monotone for both $x$ and $y$. Since $y>x$, this contradicts equality and finishes the bound.
+
+The verifier lists every possible perfect-power ratio using the defect exponents. For each prime $p<k$, the $p$-adic exponent of the defect at start $n$ is
+
+$$\sum_{p^j<k}\left(\left\lfloor\frac{n+k}{p^j}\right\rfloor-\left\lfloor\frac{n}{p^j}\right\rfloor-1\right).$$
+
+Each term counts the multiples in the block after subtracting the one copy already in the LCM. Powers at least $k$ contribute zero. This exponent depends only on $n$ modulo the largest power $p^j<k$. These moduli are pairwise coprime, so all local choices for the two starts can be combined by the Chinese remainder theorem. A ratio is an $e$th power exactly when $e$ divides every exponent difference. For each listed ratio, the verifier uses the [centered continued-fraction search](#continued-fraction-search-for-lengths-five-through-twelve) through the computed bound and tests the product equation exactly. Run `python verify_677_power_ratios.py` or pass `--max-length` to check a different range.
+
 ## Continued-fraction search for lengths five through twelve
 
 An exact search found no collision for $5\le k\le12$ with earlier block $n+1,\ldots,n+k$ and $n\le10^{250}$. The later start is unrestricted. This also excludes every gap $d\le10^{247}$ at these lengths. The period tables give $kb/(b-a)\le396$ for every admissible product ratio $b/a$. With $\alpha=(b/a)^{1/k}$, the inequality $1-\alpha^{-k}<k(\alpha-1)$ and the fixed-gap bound below give $n+1<396d$.
@@ -546,9 +566,9 @@ Let $g=D_k(n)/a$, $d_0=d/\gcd(d,b-a)$, and $T=\operatorname{lcm}(1,\ldots,k-1)$.
 
 If this forces at most two prime bases onto shift zero, remove their full powers from $d_0$. The remaining factor $s_0$ divides $gT$, since for every prime left over the exponent in $d_0/\gcd(d_0,g)$ is at most its exponent in $T$. The two-term bound below, in its form for $s_0$, then puts $n$ inside the checked range for every possible pair of defects. The verifier checks this implication for all eight lengths. Thus shift zero carries at least three distinct primes, and the other $k$ or more shifts contribute at least one apiece.
 
-### Length nine and product ratio eight require eleven shifts
+### A transport bound for length nine and ratio eight
 
-Suppose $k=9$ and $b/a=8$. The defect-period calculation gives $E\in\{144,720,1008,5040\}$. The preceding bound already forces at least ten shifts. If precisely ten are used, let $S$ be their set and put
+The [perfect-power argument](#product-ratios-that-are-perfect-powers) excludes this ratio. The earlier transport calculation below gives a separate restriction that can be used when seeking analogous norm bounds for other ratios. Suppose $k=9$ and $b/a=8$. The defect-period calculation gives $E\in\{144,720,1008,5040\}$. The preceding bound already forces at least ten shifts. If precisely ten are used, let $S$ be their set and put
 
 $$Q=\frac{\prod_{\delta\in S}(d+\delta)}L\in\mathbb Z,\qquad
 \sigma=\sum_{\delta\in S}\delta,\qquad
