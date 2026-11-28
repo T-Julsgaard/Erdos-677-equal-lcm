@@ -10,6 +10,8 @@ Croot proved the existence of a finite interval of denominators in which every t
 
 **$n_2 = 332{,}640$.** Every smaller positive integer admits an avoiding colouring. At 332,640, a decision tree covers all red-blue colourings and proves that each contains a monochromatic sum even if divisor 1 is omitted.
 
+Read the [paper](paper/paper.pdf) or build it with `tectonic paper.tex` from the `paper/` directory. The [LaTeX source](paper/paper.tex) and style are in that directory.
+
 Run `python verify_minimum.py` with Python 3.9 or later to check the full proof locally. The program verifies the colourings for all smaller integers and checks every branch of the [arithmetic certificate](332640-proof.tree.gz). [Proof and research notes](RESEARCH.md)
 
 ### Earlier lower-bound scan
