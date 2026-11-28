@@ -141,6 +141,24 @@ Local minimisation of the first and third binary quartics followed by lattice re
 
 Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` to verify the points and the rank.
 
+#### Exclusion of product ratio $4/3$ at length five
+
+The [Chabauty verifier](verify_677_cover_chabauty.gp) shows that $18/17$ and $6$ are the only rational coordinates on the surviving cover with $t\equiv2\pmod4$. Neither lifts to disjoint blocks. Together with the exclusion of the other seven twists above, this rules out a length-five collision at ratio $4/3$.
+
+Compute the formal logarithms of the four generators on the integral model at 2. The verifier doubles each generator until its formal parameter has valuation $m\ge10$, then rounds the parameter modulo $\mathfrak p^{m+78}$. This preserves the logarithm to that precision: the coefficients of the formal differential are integral, so the $k$-th logarithm coefficient has valuation at least $-6v_2(k)$, and the difference of the $k$-th powers of two such parameters has valuation at least that of their difference plus $(k-1)m$. Keeping degrees through 24 and dividing the logarithm by $2^{\lfloor m/6\rfloor}$ gives the scaled logarithm modulo $2^{12}\mathcal O_{K_{\mathfrak p}}$. Indeed the omitted terms have valuation after scaling at least $25(m-6)-6\lfloor m/6\rfloor\ge90$. Since 2 has one prime above it in $K$, a global integral basis is a $\mathbb Z_2$-basis of this local ring.
+
+Write the four scaled logarithms in that basis as a six-row matrix. The four points generate a finite-index subgroup, so the logarithm of every global point lies in the $\mathbb Q_2$-span of these columns. Appending such a logarithm as a fifth column makes all five-row determinants vanish. The verifier computes the cofactor of each entry of the fifth column modulo $2^{12}$. Thus each determinant is a linear test on the integral coordinates of any integral scalar multiple of a candidate logarithm.
+
+Use the centers $c=18/17$ and $c=6$ and the branch $D_c(u)$ defined above. Write $f_c(u)=g_4(c+u)/g_4(c)$ and $f_c(u)^{-1/2}=\sum_{n\ge0}b_nu^n$, with $b_0=1$. For $u=2^j s$ with odd $s\in\mathbb Z_2$ and $j\ge3$, test the scaled logarithm
+
+$$\frac{8\log D_c(u)}{u}=(8\lambda_c)\sum_{n\ge0}\frac{b_n2^{jn}}{n+1}s^n.$$
+
+The valuations of the branch denominators give the lower bound $16+n(6j-17)-6v_2(n+1)$ for the coefficient of $s^n$ when $n>0$. This is at least 5 for $j\ge3$: if $k=v_2(n+1)$, then $n\ge2^k-1$ and $16+2^k-1-6k\ge5$. For $n\ge129$ one has $v_2(n+1)\le n/16$, so terms after degree 128 vanish modulo $2^{12}$. The verifier computes the coefficients by comparing powers in $2 f_c B'+f_c'B=0$ for $B=f_c^{-1/2}$. It applies all six determinant tests to every odd residue of $s$ modulo $2^{12}$ for $j=3,4$, lifting residues one bit at a time. Both shells are empty at both centers.
+
+For $j\ge5$ every nonconstant coefficient has valuation at least $6j-7$ by the same bound and $v_2(n+1)\le n$. The candidate therefore agrees with the tangent $8\lambda_c$ modulo $2^3\mathcal O_{K_{\mathfrak p}}$. The least 2-adic valuation of the determinant tests on either tangent is 2. This excludes all deeper shells. The remaining centers have the lifts computed above, and the verifier checks the two quadratic factorizations and the overlap in the only integral lift.
+
+Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_dyadic_halves.gp verify_677_cover_rank.gp verify_677_cover_chabauty.gp` from this directory.
+
 ### Length six
 
 **Theorem.** Two disjoint blocks of six consecutive positive integers have different least common multiples.

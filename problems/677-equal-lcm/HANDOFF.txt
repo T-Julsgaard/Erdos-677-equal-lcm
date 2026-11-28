@@ -1,0 +1,40 @@
+Continue researching Erdős Problem #677 until it is solved. Monitor the
+five-hour Codex usage window. At 5% used, verify and commit the current
+checkpoint and update this handoff for the next agent.
+
+Work in C:\Users\T_J\Documents\GitHub\Erdos and follow AGENTS.md. Keep
+unrelated changes intact. Make local commits with the Codex co-author
+trailer after verification. The user handles pushing.
+
+The full problem remains open. Disjoint collisions at lengths up to four
+are known to be impossible. Commit 6af786b rules out length six. At
+length five, the proof accompanying this handoff rules out product ratio
+4/3. Six length-five ratios remain: 2, 3, 4, 6, 12, and 3/2. The general
+case for lengths seven and higher remains unresolved.
+
+Start with RESEARCH.md. It records the prime-power graph restrictions at
+lengths five, seven, and eight and the reduction from each length-five
+ratio to a genus-two curve. The 4/3 sextic has a split cubic factorization.
+The surviving elliptic cover has rank four and four independent points
+generating an odd-index subgroup, certified in 9d13985. The dyadic
+Chabauty calculation exhausts the two possible rational-coordinate disks.
+Their only integral lift yields starts 14 and 15, which overlap.
+
+Replay the exclusion from problems/677-equal-lcm with PARI/GP:
+
+  gp -q verify_677_cover_local_descent.gp verify_677_cover_dyadic_halves.gp verify_677_cover_rank.gp verify_677_cover_chabauty.gp
+
+The final message should confirm that length-five disjoint collisions
+cannot have product ratio 4/3. The four scripts were checked locally with
+PARI/GP 2.19.1 via its official WebAssembly build. The JS and WASM files
+were cached at C:\Users\T_J\AppData\Local\Temp\erdos-677-pari-e8cf82d9608f4a3a807206f3d6b64c8c.
+
+Next, examine the six remaining length-five ratios. Their sextics have
+Galois group S6, Néron–Severi rank one over Q, and Jacobian rank at least
+two. The rank and factorization arguments used at 4/3 do not transfer.
+Use the equations in RESEARCH.md and verify_677_small_length_curves.m.
+One direction is to impose exact local constraints from the collision
+before choosing a descent field. Another is to descend using the quartic
+complement to a pair of roots over the degree-15 pair field. Both are
+open lines of investigation. The prime-power graph search is a separate
+route at higher lengths. There is no verified length-nine certificate.
