@@ -125,6 +125,16 @@ For any global point in the disk, reduction to the dyadic Selmer image is inject
 
 It follows that proving rank two, or excluding the terminal class from the global Mordell–Weil image, would eliminate the $4/3$ collision case. At $t=18/17$ the two possible values of $X^2$ are $289$ and $578/383$. The first gives the overlapping starts $14,15$ and the second is nonintegral. At $t=6$ the two values are $2/17$ and $1/49$, neither of which is an integer.
 
+#### Cassels–Tate pairing on the surviving cover
+
+The four-dimensional space computed above is the 2-Selmer group. The checks at the primes in the support impose the full local images. Away from the support the division algebra is unramified and the elliptic curve has good reduction in odd residue characteristic. If there are $m$ local factors, the unramified unit square classes have dimension $m$ and their norm has dimension one, since the norm of each finite residue-field unit group is surjective. Thus the unramified norm kernel has dimension $m-1$ and equals the local Kummer image by the dimension calculation above. The infinite completions are complex.
+
+The [pairing verifier](verify_677_cover_pairing.gp) tests Fisher's formula on the terminal dyadic class and a complementary class. The [certificate data](length_five_cassels_tate_data.gp) give three binary quartics of the same invariants and the local parameters used for the evaluation. The verifier checks their cubic invariants in the division field, identifies the first two classes in the 2-Selmer group, and verifies that the third class is their sum. Together with the classes of $P$ and $R$, the first two quartics give a basis. One way to construct the quartics is to solve the conic obtained by setting the $\beta^2$ coefficient of $(\beta-r)d Z^2$ to zero for a Selmer representative $d$. Writing the product as $A+B\beta$ after parametrizing the conic gives the binary quartic $-(A+rB)/x_{\rm scale}$. The verifier checks the resulting quartics by exact invariants and square classes. [Fisher, On binary quartics and the Cassels–Tate pairing, Theorem 3.1](https://arxiv.org/abs/2208.14977)
+
+The local Hilbert symbols multiply to $+1$. In this choice of models, the negative symbols occur at a prime over 5 and a prime over 109. All primes outside the verified support satisfy the good reduction criterion in Fisher's Remark 3.3. The classes from $P$ and $R$ lie in the radical, so the pairing vanishes on the entire 2-Selmer group. In particular the image of the 4-Selmer group in the 2-Selmer group still contains the terminal class. Its membership in the Mordell–Weil image remains undetermined.
+
+To replay the pairing with PARI/GP 2.19.1, run `gp -q verify_677_cover_local_descent.gp verify_677_cover_dyadic_halves.gp length_five_cassels_tate_data.gp verify_677_cover_pairing.gp` from this directory.
+
 ### Length six
 
 **Theorem.** Two disjoint blocks of six consecutive positive integers have different least common multiples.
