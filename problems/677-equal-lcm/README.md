@@ -6,7 +6,7 @@ The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disj
 
 At length five, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). Run `python verify_677_all_edges.py` to reproduce that exclusion.
 
-At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of rank between two and four. Run `gp -q verify_677_cover_local_descent.gp` with PARI/GP 2.17.4 or later to replay the calculation.
+At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of [rank four](RESEARCH.md#exact-rank-of-the-surviving-cover). Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` with PARI/GP 2.17.4 or later to replay the calculation.
 
 The [dyadic halving calculation](RESEARCH.md#any-new-rational-coordinate-requires-rank-at-least-three) shows that a collision at this ratio would require rank at least three. Append `verify_677_cover_dyadic_halves.gp` to the same command to replay it.
 

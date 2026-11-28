@@ -123,7 +123,7 @@ For both samples $D_c(16)$ the first halves have classes zero and outside the dy
 
 For any global point in the disk, reduction to the dyadic Selmer image is injective modulo 2. A zero local class therefore allows division by 2 globally. When $j\ge4$, the comparison with $2^{j-4}D_c(16)$ makes these divisions automatic through depth $j-3$: the other choices at each depth can only differ by the local 2-torsion point, whose class is outside the image. At depth $j-2$ the sole class in the image is the terminal class. The comparison with $D_c(8)$ gives the same conclusion directly if $j=3$. This yields an independent third class in $E(K)/2E(K)$ unless the original point has $t=c$.
 
-It follows that proving rank two, or excluding the terminal class from the global Mordell–Weil image, would eliminate the $4/3$ collision case. At $t=18/17$ the two possible values of $X^2$ are $289$ and $578/383$. The first gives the overlapping starts $14,15$ and the second is nonintegral. At $t=6$ the two values are $2/17$ and $1/49$, neither of which is an integer.
+This identifies the additional class a collision would require. At $t=18/17$ the two possible values of $X^2$ are $289$ and $578/383$. The first gives the overlapping starts $14,15$ and the second is nonintegral. At $t=6$ the two values are $2/17$ and $1/49$, neither of which is an integer.
 
 #### Cassels–Tate pairing on the surviving cover
 
@@ -131,9 +131,15 @@ The four-dimensional space computed above is the 2-Selmer group. The checks at t
 
 The [pairing verifier](verify_677_cover_pairing.gp) tests Fisher's formula on the terminal dyadic class and a complementary class. The [certificate data](length_five_cassels_tate_data.gp) give three binary quartics of the same invariants and the local parameters used for the evaluation. The verifier checks their cubic invariants in the division field, identifies the first two classes in the 2-Selmer group, and verifies that the third class is their sum. Together with the classes of $P$ and $R$, the first two quartics give a basis. One way to construct the quartics is to solve the conic obtained by setting the $\beta^2$ coefficient of $(\beta-r)d Z^2$ to zero for a Selmer representative $d$. Writing the product as $A+B\beta$ after parametrizing the conic gives the binary quartic $-(A+rB)/x_{\rm scale}$. The verifier checks the resulting quartics by exact invariants and square classes. [Fisher, On binary quartics and the Cassels–Tate pairing, Theorem 3.1](https://arxiv.org/abs/2208.14977)
 
-The local Hilbert symbols multiply to $+1$. In this choice of models, the negative symbols occur at a prime over 5 and a prime over 109. All primes outside the verified support satisfy the good reduction criterion in Fisher's Remark 3.3. The classes from $P$ and $R$ lie in the radical, so the pairing vanishes on the entire 2-Selmer group. In particular the image of the 4-Selmer group in the 2-Selmer group still contains the terminal class. Its membership in the Mordell–Weil image remains undetermined.
+The local Hilbert symbols multiply to $+1$. In this choice of models, the negative symbols occur at a prime over 5 and a prime over 109. All primes outside the verified support satisfy the good reduction criterion in Fisher's Remark 3.3. The classes from $P$ and $R$ lie in the radical, so the pairing vanishes on the entire 2-Selmer group. In particular the image of the 4-Selmer group in the 2-Selmer group contains the terminal class.
 
 To replay the pairing with PARI/GP 2.19.1, run `gp -q verify_677_cover_local_descent.gp verify_677_cover_dyadic_halves.gp length_five_cassels_tate_data.gp verify_677_cover_pairing.gp` from this directory.
+
+#### Exact rank of the surviving cover
+
+Local minimisation of the first and third binary quartics followed by lattice reduction yielded $K$-points on both. Lifting through their conic parametrisations gave two more points on $E$. The [rank verifier](verify_677_cover_rank.gp) checks their exact Weierstrass coordinates and the dyadic Kummer classes of these points together with $P$ and $R$. The four classes are independent. The rank upper bound from the local descent therefore gives $\operatorname{rank}E(K)=4$. The four points generate a subgroup of finite odd index because they span $E(K)/2E(K)$. Their $2$-adic logarithms span the logarithms of $E(K)$. [Cremona, Fisher, and Stoll, Minimisation and reduction of 2-, 3- and 4-coverings of elliptic curves](https://msp.org/ant/2010/4-6/ant-v4-n6-p05-s.pdf)
+
+Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` to verify the points and the rank.
 
 ### Length six
 
