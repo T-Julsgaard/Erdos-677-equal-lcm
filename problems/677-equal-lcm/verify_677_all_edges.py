@@ -1,7 +1,9 @@
 """Bound missing edges in the prime-power graph of an equal-LCM pair."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from itertools import repeat
 from math import gcd, lcm
 
 from search_677 import defect
@@ -169,29 +171,35 @@ def exceptional_start_bound(a, b, f, g, columns, order, decay):
     return 1 + max((abs(c) // leading + 1 for c in coefficients[:-1]), default=0)
 
 
-def all_edges_threshold(length, cutoff, decay):
+def edge_threshold(case, length, period, budget, decay):
+    a, b, f, g = case
+    alpha_ceiling = 1 + scaled_root(length, a, b, 1)
+    columns, order = auxiliary_polynomial(f, g, Fraction(b, a), decay)
+    size = sum(sum(map(abs, column)) * (length*alpha_ceiling)**j
+               for j, column in enumerate(columns))
+    local_base = a * g[1]**2 * period
+    denominator_bound = (budget*local_base)**order
+    height_bound = scaled_root(decay, 1, size*denominator_bound, 1)
+    exceptional = exceptional_start_bound(a, b, f, g, columns, order, decay)
+    return max(height_bound, exceptional)
+
+
+def all_edges_threshold(length, cutoff, decay, workers=1):
     period = lcm(*range(1, length))
     defects = [defect(n, length) for n in range(period)]
     budget = max(defects) * lcm(*range(1, cutoff + 1))
     entries = [entry_product(length, i) for i in range(1, length + 1)]
     first_half = entries[:(length + 1)//2]
     later_entries = entries if length % 2 else first_half
-    bound = 0
-    for a, b in defect_ratios(defects):
-        alpha_ceiling = 1 + scaled_root(length, a, b, 1)
-        # Both slots may be reflected simultaneously. At even lengths they
-        # may also be reflected independently because the sign is positive.
-        for f in first_half:
-            for g in later_entries:
-                columns, order = auxiliary_polynomial(f, g, Fraction(b, a), decay)
-                size = sum(sum(map(abs, column)) * (length*alpha_ceiling)**j
-                           for j, column in enumerate(columns))
-                local_base = a * g[1]**2 * period
-                denominator_bound = (budget*local_base)**order
-                height_bound = scaled_root(decay, 1, size*denominator_bound, 1)
-                exceptional = exceptional_start_bound(a, b, f, g, columns, order, decay)
-                bound = max(bound, height_bound, exceptional)
-    return bound
+    # Both slots may be reflected simultaneously. At even lengths they
+    # may also be reflected independently because the sign is positive.
+    cases = ((a, b, f, g) for a, b in defect_ratios(defects)
+             for f in first_half for g in later_entries)
+    if workers == 1:
+        return max(edge_threshold(case, length, period, budget, decay) for case in cases)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        return max(pool.map(edge_threshold, cases, repeat(length), repeat(period),
+                            repeat(budget), repeat(decay)))
 
 
 def main():
@@ -199,10 +207,13 @@ def main():
     parser.add_argument("--length", type=int, default=5)
     parser.add_argument("--cutoff", type=int, default=150)
     parser.add_argument("--decay", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=1, help="processes for the edge bounds")
     args = parser.parse_args()
     if args.length < 5 or args.cutoff < args.length - 1 or args.decay < 1:
         parser.error("require length >= 5, cutoff >= length - 1 and decay >= 1")
-    bound = all_edges_threshold(args.length, args.cutoff, args.decay)
+    if args.workers < 1:
+        parser.error("require workers >= 1")
+    bound = all_edges_threshold(args.length, args.cutoff, args.decay, args.workers)
     print(f"A missing retained edge requires n below 2^{bound.bit_length()}.", flush=True)
     witness = next(collisions(args.length, bound), None)
     if witness is not None:

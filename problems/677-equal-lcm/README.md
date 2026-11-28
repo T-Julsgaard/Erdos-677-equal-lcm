@@ -4,7 +4,7 @@ Can two disjoint blocks of consecutive positive integers of the same length shar
 
 The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disjoint blocks of six. From this folder, run `magma verify_677_small_length_curves.m` and `python verify_677_length_six.py` to reproduce its certificates and exhaustive search.
 
-At length five, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). Run `python verify_677_all_edges.py` to reproduce that exclusion.
+At lengths five, seven, eight and nine, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). At length nine, this requires at least 81 distinct prime bases whose maximal powers exceed 100. Run `python verify_677_all_edges.py --length 9 --cutoff 100 --decay 1` to reproduce the length-nine calculation.
 
 At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of [rank four](RESEARCH.md#exact-rank-of-the-surviving-cover). Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` with PARI/GP 2.17.4 or later to replay the calculation.
 

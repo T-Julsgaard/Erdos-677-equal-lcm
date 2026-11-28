@@ -2,6 +2,16 @@
 
 Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The proof below rules out all collisions at length six. The general question remains open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
 
+## A uniform lower bound on the earlier start
+
+For sufficiently large $k$, a collision can occur only at $n\ge(e^{-1}-o(1))k^{40/21}$. To see this, let $P_k(v)=\prod_{i=1}^k(v+i)$, $D_k(v)=P_k(v)/M_k(v)$, and $T=\operatorname{lcm}(1,\ldots,k-1)$. For each prime $p$, the defect valuation is the sum over powers $p^j$ of the number of multiples in the block in excess of the first multiple. Powers at least $k$ contribute zero, and for each smaller power the number of multiples varies by at most one between blocks. Hence the numerator $b$ of the reduced ratio $b/a=D_k(m)/D_k(n)$ divides $T$. At a collision the ratio also equals $P_k(m)/P_k(n)$, and the smallest of its $k$ individual factors is $(m+k)/(n+k)$. Therefore
+
+$$m+k\le (b/a)^{1/k}(n+k)\le T^{1/k}(n+k)=(e+o(1))(n+k),$$
+
+by the prime number theorem in the form $\log T=\psi(k-1)\sim k$. The later block contains no prime. Every such prime would exceed $n+k$ and so could not divide the earlier LCM. If $k>(m+k)^{21/40}$, the prime guaranteed by Baker, Harman and Pintz in $[m+k-(m+k)^{21/40},m+k]$ would lie in that block. Thus $m+k\ge k^{40/21}$, which proves the bound. [Baker, Harman and Pintz, Theorem 1](https://doi.org/10.1112/plms/83.3.532)
+
+The same proof gives the exponent $1/\theta$ with any theorem guaranteeing a prime in $[x-x^\theta,x]$ for all sufficiently large $x$. Li's 2025 preprint gives $\theta=0.52$, yielding $25/13$ using that result. His November 2026 preprint states a further improvement to $\theta=0.52-c$ for an unspecified computable $c>0$. [Li, Theorem 1](https://arxiv.org/html/2308.04458v8) · [Li, Theorem 3](https://arxiv.org/html/2610.18923v2)
+
 ## Arithmetic of the curves at lengths five and six
 
 ### Length five
@@ -390,15 +400,18 @@ Consequently, each compatible defect ratio and pair of start residues has witnes
 
 ## Every pair of entries needs a prime-power link
 
-At lengths five, seven and eight, any collision requires a retained edge at every pair of positions at the cutoffs below. Thus the number of distinct prime bases with maximal powers above the cutoff is at least the number of pairs. The method extends to any fixed $k\ge5$ and cutoff $C\ge k-1$, with a computable start bound for the exclusions.
+At lengths five, seven, eight and nine, any collision requires a retained edge at every pair of positions at the cutoffs below. Thus the number of distinct prime bases with maximal powers above the cutoff is at least the number of pairs. The method extends to any fixed $k\ge5$ and cutoff $C\ge k-1$, with a computable start bound for the exclusions.
 
 | Length | Cutoff $C$ | Order parameter $s$ | Start bound for a missing edge | Required edges |
 | ---: | ---: | ---: | ---: | ---: |
 | 5 | 150 | 3 | $2^{1862}$ | 25 |
 | 7 | 100 | 1 | $2^{5424}$ | 49 |
 | 8 | 78 | 1 | $2^{8218}$ | 64 |
+| 9 | 100 | 1 | $2^{14832}$ | 81 |
 
-Run `python verify_677_all_edges.py` for length five. Pass `--length 7 --cutoff 100 --decay 1` or `--length 8 --cutoff 78 --decay 1` for the other two cases.
+Run `python verify_677_all_edges.py` for length five. Pass `--length 7 --cutoff 100 --decay 1`, `--length 8 --cutoff 78 --decay 1`, or `--length 9 --cutoff 100 --decay 1` for the other cases. The optional `--workers` flag parallelizes the auxiliary polynomial and resultant calculations.
+
+In particular, a length-nine collision would use every shift from $-8$ to $8$. Each of the nine equal-position pairs needs its own prime base, and all nine corresponding powers divide the gap $m-n$.
 
 As in the graph construction below, assign every maximal prime power of the common LCM exceeding $C$ to its unique pair of entries. The retained factors are pairwise coprime. Their products at each entry divide that entry, and the product of the residual factors on either side divides $D_k(n)\operatorname{lcm}(1,\ldots,C)$ on the earlier side and $D_k(m)\operatorname{lcm}(1,\ldots,C)$ on the later side. Write $B=\max D_k\cdot\operatorname{lcm}(1,\ldots,C)$ and $T=\operatorname{lcm}(1,\ldots,k-1)$.
 
@@ -443,6 +456,20 @@ $$c_1(n+1)^{1/k-\epsilon}\le W\le c_2(n+1)^{1/k+\epsilon}.$$
 In fact $s/N$ tends to $1/k$ from below. The lower bound follows from $z^s\le A(BSW)^N$ above the exceptional threshold. The product of the $k$ edge weights in a row divides $n+i$, so applying the lower estimate to the other $k-1$ entries in the row gives the upper bound after choosing $s$ large enough.
 
 For odd $k$ the centers $X=n+(k+1)/2$ and $Y=m+(k+1)/2$ are entries of the blocks. Their gcd is at least the retained product in the central cell. Consequently the reduced denominator $q$ of $Y/X$ is at most a constant times $X^{1-1/k+\epsilon}$. The centered estimate above gives $0<(b/a)^{1/k}-Y/X\ll X^{-2}$. Together these give effective bounds $0<(b/a)^{1/k}-Y/X\ll q^{-\eta}$ for any $\eta<2k/(k-1)$, above a computable start threshold. At length five this permits any exponent below $5/2$. An explicit lower approximation bound with a smaller exponent for one of the seven fifth roots would give an upper bound for the start in that ratio class.
+
+### Approximation from two symmetric positions at Pell lengths
+
+Suppose $k\ge5$ and $k^2-3u^2=1$ for an integer $u>0$. The first such lengths are $7,26,97$. For a collision with product ratio $b/a$, set $X=2n+k+1$, $Y=2m+k+1$, and $\alpha=(b/a)^{1/k}$. The product of the doubled entries is
+
+$$P_k(Z)=\prod_{j=1}^k(Z+2j-k-1)=Z^k-\frac{k(k^2-1)}6 Z^{k-2}+O_k(Z^{k-4}).$$
+
+Its $2/k$ power satisfies $P_k(Z)^{2/k}=Z^2-u^2+O_k(Z^{-2})$ by Taylor expansion. Write $S=k(k^2-1)/6$. For $Z^2\ge4S$, the terms of degree two and above in $1/Z^2$ in $P_k(Z)/Z^k$ have total absolute value at most $2S^2/Z^4$. Also $3/4\le P_k(Z)/Z^k\le1$, so the second derivative of $w^{2/k}$ on that interval has absolute value below $2$. These bounds give $|P_k(Z)^{2/k}-(Z^2-u^2)|\le3S^2/Z^2$. Since $P_k(Y)=\alpha^k P_k(X)$, the resulting rational approximation satisfies
+
+$$\left|\alpha^2-\frac{Y^2-u^2}{X^2-u^2}\right|\ll_k X^{-4},$$
+
+where the implied constant can be computed by bounding the Taylor remainder and using the finite list of ratios at length $k$.
+
+The Pell equation gives $u\le k-1$ and $u\equiv k-1\pmod 2$, so $X-u$ and $X+u$ are twice two entries of the earlier block. The same two positions give $Y-u$ and $Y+u$ in the later block. The four edge products between these positions are pairwise coprime and their product divides both $X^2-u^2$ and $Y^2-u^2$. The edge lower bounds above therefore give $q\ll_{k,\epsilon}X^{2-4/k+4\epsilon}$ for the reduced denominator. In terms of $q$, the approximation error is $O_{k,\eta}(q^{-\eta})$ for any $\eta<2k/(k-2)$, with effective constants. At length seven this permits every exponent below $14/5$. To turn the estimate into a start bound for an individual ratio, it suffices to have an effective lower bound for rational approximations to $(b/a)^{2/k}$ with an exponent below $2k/(k-2)$.
 
 ## Bounds on the number of low-degree entries
 
