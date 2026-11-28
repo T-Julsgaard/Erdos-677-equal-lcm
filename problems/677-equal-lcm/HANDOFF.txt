@@ -8,9 +8,10 @@ trailer after verification. The user handles pushing.
 
 The full problem remains open. Disjoint collisions at lengths up to four
 are known to be impossible. Commit 6af786b rules out length six. At
-length five, commit 59dc741 rules out product ratio
-4/3. Six length-five ratios remain: 2, 3, 4, 6, 12, and 3/2. The general
-case for lengths seven and higher remains unresolved.
+length five, commit 59dc741 rules out product ratio 4/3 and the local
+modulo-four proof in RESEARCH.md rules out ratio 3. The five remaining
+length-five ratios are 2, 4, 6, 12, and 3/2. The general case for lengths
+seven and higher remains unresolved.
 
 Start with RESEARCH.md. It records the prime-power graph restrictions at
 lengths five, seven, and eight and the reduction from each length-five
@@ -29,22 +30,30 @@ cannot have product ratio 4/3. The four scripts were checked locally with
 PARI/GP 2.19.1 via its official WebAssembly build. The JS and WASM files
 were cached at C:\Users\T_J\AppData\Local\Temp\erdos-677-pari-e8cf82d9608f4a3a807206f3d6b64c8c.
 
-The remaining length-five ratios 2, 3, 4, 6, 12, and 3/2 have Jacobian
-ranks 4, 4, 5, 6, 6, and 5, certified by verify_677_genus2_ranks.gp.
-The punctured genus-two model given by X^2, XY, Y^2 has one degree-five
-boundary point and two pairs of complex cusps. Ratios 2 and 3 meet the
-unconditional affine quadratic Chabauty finiteness criterion of
-Leonhardt, Lüdtke and Müller. The Coleman functions and their zeros
-still need to be computed. For descent, another option is the quartic
-complement to a pair of roots over the degree-15 pair field.
+The ratios 2, 3, 4, 6, 12, and 3/2 have Jacobian ranks 4, 4, 5, 6, 6,
+and 5 respectively (c445de8). The first descent images for collisions
+are restricted by e21e1c4. These rank and collision certificates provide
+bases and residue masks for each ratio.
 
-The length-five collision verifier restricts the fake descent masks at
-2 and 3. Ratio 3 has a single permitted mask, 4, using the third rational
-point in the rank verifier. Its model has rank four, so a Mordell–Weil
-sieve can start with that mask and the two choices in the kernel of fake
-descent. Verify the restriction with:
+The ratio-three proof restricts the coefficients to (0,0,odd,arbitrary)
+modulo four at 3, and restricts t to eleven dyadic disks on each sign
+branch at 2. All 88 necessary differences fail four-divisibility over
+Q2(zeta_12). The code finds one certified half of each difference. Its
+Kummer class lies outside the image of local 2-torsion, so none of the
+halves can be a double. Reproduce the complete exclusion with:
 
-  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_local.gp verify_677_ratio_three_dyadic.gp
+
+Next, adapt the local modulo-four method to the five open ratios. Start
+with the defect residues and the masks in RESEARCH.md. At ratio 4 the
+allowed masks are 2, 4, and 13. The centered product-equation search
+found no pair of nonnegative starts through earlier start 10^50. Ratio 2
+has a genuine overlap at starts 4 and 5, so a sieve may leave that point
+and require a separate isolation argument. The rank-four ratio 2 also
+meets the affine quadratic Chabauty finiteness criterion on the
+punctured genus-two model given by X^2, XY, Y^2. The Coleman functions
+and their zeros still need to be computed. The quartic complement to a
+pair of roots over a degree-15 field is another descent route.
 
 For higher lengths, read the prime-power graph and transport sections of
 RESEARCH.md together. For lengths 5 through 12, the maximal prime powers

@@ -8,9 +8,9 @@ At length five, any collision would need a [prime-power link at every pair of po
 
 At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of [rank four](RESEARCH.md#exact-rank-of-the-surviving-cover). Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` with PARI/GP 2.17.4 or later to replay the calculation.
 
-The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision. The other six length-five ratios remain open.
+The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision.
 
-The [genus-two rank certificate](RESEARCH.md#exact-ranks-of-the-six-remaining-jacobians) determines all six remaining Jacobian ranks. At ratios $2$ and $3$, the rank and the [integral model](RESEARCH.md#integral-model-and-affine-chabauty-conditions) meet the affine quadratic Chabauty criterion. Run `gp -q verify_677_genus2_ranks.gp` to verify the ranks.
+The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2,4,6,12,3/2$ remain open at length five.
 
 The [perfect-power argument](RESEARCH.md#product-ratios-that-are-perfect-powers) rules out ratio $8$ at length nine, four ratios at length ten, and all other eligible perfect-power cases through length thirty. Run `python verify_677_power_ratios.py` to reproduce these exclusions.
 

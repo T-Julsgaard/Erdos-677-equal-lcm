@@ -46,7 +46,7 @@ Endomorphisms over $\mathbb Q$ specialize injectively into the endomorphisms ove
 | $3/2$ | $11,\ 53$ | $19,\ 33$ |
 | $4/3$ | $19,\ 6$ | $29,\ 89$ |
 
-#### Exact ranks of the six remaining Jacobians
+#### Exact ranks for the six S6 sextics
 
 The [PARI/GP verifier](verify_677_genus2_ranks.gp) gives the following ranks. It uses 2-descent for the upper bounds and independent square classes from rational points for the lower bounds. Run `gp -q verify_677_genus2_ranks.gp` from this directory. [Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, §5](https://www.impan.pl/shop/publication/transaction/download/product/83397)
 
@@ -87,6 +87,46 @@ In the disk defined by a residue pair, normalize $sB-\theta A$ by the unit $A$ o
 For $d\ge8$, the defects are those of centers congruent to zero locally. When those exponents agree with the required difference, use $aB-bA\equiv0\pmod{p^{2d-v_p(4)}}$, obtained from $aG_d(B)=bG_d(A)$. If $a$ is a unit, $A$ must also be a unit, so $B/A$ lies in the disk of $b/a$. Otherwise $b$ and $B$ are units, and $A/B$ lies in the disk of $a/b$. The same stability test checks the full square class at that precision for every $d\ge8$.
 
 For example, at ratio $3$ the surviving mask is the class of $-7-\theta$ in the monic model. This corresponds to $t=-7/3$. A collision may have a different rational slope with the same square class. Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp` to reproduce the restrictions.
+
+#### Local restrictions modulo four at ratio $3$
+
+Let $G_i=[P_i-\infty_+]$ for the three rational points used in the rank certificate, with original abscissae $-29/5,-5,-7/3$, and let $G_4=[\infty_--\infty_+]$. The first three classes span the fake descent image. The Kummer class of $G_4$ is the cocycle $\sigma\mapsto[\sigma W-W]$ for a Weierstrass point $W$, because $2[W-\infty_+]=G_4$. This is the nonzero canonical class for the $S_6$ sextic, which generates the kernel of fake descent. Thus the four points generate a subgroup of odd index, and mask 4 gives coefficients congruent to $(0,0,1,*)$ modulo 2. The local conditions below strengthen this to $(0,0,\text{odd},*)$ modulo 4. [Fisher and Yan, Computing the Cassels–Tate pairing on the 2-Selmer group of a genus 2 Jacobian, §2.3](https://www.dpmms.cam.ac.uk/~taf1000/papers/genus2ctp.pdf)
+
+At 3 the defect difference forces $3\mid X$ and $3\nmid Y$. Use $w=X/(3Y)=1/(3t)$ and $v=z/(3t^3)$. The resulting chart has equation
+
+$$v^2=H(w)=1+16w-450w^3+1296w^5+6561w^6.$$
+
+The chart is smooth over $\mathbb Z_3$, since $H'(w)\equiv1\pmod3$, and its three residue points are $(0,1),(0,-1),(2,0)$. Use the two points at infinity of the original sextic and the point $P_*$ with $v=3$ and $w\equiv2\pmod3$ as representatives. The latter exists by Hensel's lemma. The map from this smooth chart to the Néron model of the Jacobian takes points with the same reduction to the same reduction. The difference lies in the formal subgroup, where doubling is bijective at 3. Thus each residue disk has a constant image modulo $4J(\mathbb Q_3)$.
+
+The [local verifier](verify_677_ratio_three_local.gp) certifies that the differences of $P_3$ with each of the three representatives are in $4J(\mathbb Q_3)$. It also checks that $J(\mathbb Q_3)[2]\subseteq2J(\mathbb Q_3)$ and that the images of $G_1,G_2$ in $J(\mathbb Q_3)/2J(\mathbb Q_3)$ are independent. Therefore all three disk representatives, $G_3$ and $G_4$ vanish modulo four. If $2D$ is divisible by four, then $D\in2J+J[2]=2J$ over $\mathbb Q_3$. Combining this fact with the parity mask gives the two asserted coefficient restrictions. The origin branch $(t,z)=(3,-120)$ fails the restriction modulo four.
+
+For the calculation, a local root of the sextic in $3\mathbb Z_3$ gives an odd-degree model, which is scaled to a monic quintic $h$. The verifier certifies a factorization of degrees $1,2,2$. It checks the Hensel bound by comparing the product error with twice the valuation of the product of pairwise resultants. These resultants give the determinant of the derivative of the map multiplying the factors. Both quadratic factors are ramified. For $a+b\sqrt{D}$ in a ramified quadratic factor, the two summands have different valuations. If the second dominates, the valuation is odd and the element is nonsquare. Otherwise the square class is that of $a$. Dividing $a$ by a suitable power of $D/3^{v_3(D)-1}$ gives its unit part, and that unit must be a square modulo 3. The code checks that every valuation used in these decisions is below the available precision.
+
+In the monic model, the Kummer class of a divisor $(U,V)$ of degree two away from the branch points is $U(\theta)$. To certify a half, combine chosen local square roots of $U(\theta)$ into a polynomial $w$ modulo $h$. Find a monic quadratic $A$ such that $B=w A\bmod h$ is a monic cubic. This imposes two linear equations on the lower coefficients of $A$. Then $B^2-A^2U=c h$ because the polynomial has degree at most five and vanishes modulo $h$. When $c^{-1}$ is a square, take $T=B/\sqrt c$. The ratio $T/V$ modulo $U$ has square 1. The resultant quotient $\operatorname{Res}(U,T)/\operatorname{Res}(U,V)$ is its norm. Since $U$ has distinct roots, norm 1 means that the two signs agree. Choose the sign of $T$ so that $T\equiv -V\pmod U$. The divisor of $y-T$ then shows that $(A,T\bmod A)$ is a half of $(U,V)$. A second square-class test on $A(\theta)$ certifies divisibility by four. The 2-torsion tests use the factor divisors of $h$ as generators and their usual Kummer formula. [Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, Lemma 4.3](https://www.impan.pl/shop/publication/transaction/download/product/83397)
+
+At 2 the same square-class sieve rejects mask 4 when $d=\min(v_2(X),v_2(Y))$ is 0 or 1. When $d\ge2$, divide the product equation after writing $X=2^dA$ and $Y=2^dB$. Modulo 2 it forces both $A,B$ to be odd, since one is a unit. From
+
+$$4(t-3)=5X^2(t^3-3)-X^4(t^5-3)$$
+
+one first gets $t\equiv3\pmod8$, then $t\equiv3\pmod{32}$. The two terms on the right now have valuations $2d+3$ and $4d+4$, so $v_2(t-3)=2d+1$. In particular $t=3+32u$ with $u$ in one of eleven residue classes modulo 16: the eight odd classes, 4, 12, and 0.
+
+On the branch with $z\equiv120\pmod{32}$ use $b=(z-120)/32$. The polynomial $H_2(u)=(f(3+32u)-f(3))/512$ is integral, where $f$ is the original sextic. The chart $15b+2b^2=H_2(u)$ is smooth over $\mathbb Z_2$, and it has a unique integral solution $b$ for every integral $u$. The other branch is its hyperelliptic conjugate. On each disk with $u$ fixed modulo 16, the coordinates $b$ also agree modulo 16. By the Néron mapping property, the difference then lies in the fourth formal subgroup of the Jacobian. Doubling is bijective from the $j$-th to the $(j+1)$-st formal subgroup for $j\ge2$, since the doubling series is twice the parameter vector plus integral terms of degree at least two. Thus the fourth formal subgroup is contained in $4J(\mathbb Q_2)$. This reduces the remaining dyadic mod-four check to eleven representatives and their conjugates. The dyadic factor fields of $f$ have $(e,f)=(2,1),(2,2)$ and both contain $i$. The quartic field also contains the unramified quadratic field by Hensel lifting a cube root of unity. Thus the sextic splits over $\mathbb Q_2(i,\zeta_3)$, which is one possible field for the remaining half calculations. The verifier supplies six distinct Hensel seeds for $3t$ in that field, each accurate to at least the 50th power of the maximal ideal.
+
+A good-prime sieve with the mod-four restriction at 3 alone remains compatible with one of the conjugate points at $t=-7/3$. The corresponding rational centers $(3/4,-7/4)$ satisfy the product equation and are integral at every odd prime. The dyadic test below supplies the extra obstruction.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_local.gp` to verify these local restrictions.
+
+#### Exclusion of product ratio $3$ at length five
+
+The [dyadic verifier](verify_677_ratio_three_dyadic.gp) excludes every combination of the eight coefficient classes and the eleven dyadic disks. It works over $E=\mathbb Q_2(\zeta_{12})$. A valid equality modulo $4J(\mathbb Q_2)$ would also hold after base change to $E$. It suffices to test the sign $z\equiv120\pmod{32}$, since hyperelliptic conjugation takes the class $D=[P-\infty_+]$ to $G_4-D$ and preserves the allowed coefficient classes.
+
+Let $r$ be one of the certified sextic roots and $l=f'(r)$. The change of coordinates $x=l/(t-r)$ and $y=l^2z/(t-r)^3$ gives a monic quintic whose finite roots are $l/(r_i-r)$ for the other five roots $r_i$. The verifier computes each representative $D=bG_3+cG_4$, with $b=1,3$ and $0\le c<4$, by exact Cantor arithmetic over the global root field. For the disk indexed by $u$, let $P_u$ be the point on the chosen sign branch at $t=3+32u$. It subtracts $[P_u-\infty_+]$ by interpolating the ordinate of $-P_u$ with the divisor for $D+[\infty_+-\infty_{\rm odd}]$, where $\infty_{\rm odd}$ is the point at infinity of the quintic model. The result has a degree-two Mumford polynomial $U$ with distinct roots. The same quadratic and tangent construction as above finds a half of this difference.
+
+The Kummer images of the five finite Weierstrass points generate the image of $J(E)[2]$. For the divisor of the $i$-th branch point minus infinity, the component at another root $\theta_j$ is $\theta_i-\theta_j$, and its own component is $h'(\theta_i)$ for the monic quintic $h$. The fifth divisor is the sum of the other four. The verifier checks that the Kummer class of the computed half lies outside this span. Any two halves differ by 2-torsion, so no half can be a double. Hence the original difference is outside $4J(E)$.
+
+The dyadic computations use exact centers in $\mathbb Q(\zeta_{12})$ with certified errors in powers of the dyadic maximal ideal. Multiplication propagates the precision of each operand plus the valuation lower bound of the other. Inversion of a nonzero element of valuation $v$ reduces the absolute precision by $2v$. Hensel's lemma certifies the precision of each root and square root from its residual and derivative valuations. For the square-class tests the error has valuation greater than $v+4$, since $v_E(2)=2$. Unit classes then reduce to the unit group modulo the fifth power of the maximal ideal. The sign test distinguishes $1$ from $-1$ at precision strictly above $v_E(2)$. All 88 exclusions pass with these precision checks. The 3-adic coefficient restriction and the dyadic disk restriction exhaust the candidates, which rules out ratio $3$.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_local.gp verify_677_ratio_three_dyadic.gp` from this folder.
 
 #### Integral model and affine Chabauty conditions
 
