@@ -8,7 +8,7 @@ trailer after verification. The user handles pushing.
 
 The full problem remains open. Disjoint collisions at lengths up to four
 are known to be impossible. Commit 6af786b rules out length six. At
-length five, the proof accompanying this handoff rules out product ratio
+length five, commit 59dc741 rules out product ratio
 4/3. Six length-five ratios remain: 2, 3, 4, 6, 12, and 3/2. The general
 case for lengths seven and higher remains unresolved.
 
@@ -36,5 +36,22 @@ Use the equations in RESEARCH.md and verify_677_small_length_curves.m.
 One direction is to impose exact local constraints from the collision
 before choosing a descent field. Another is to descend using the quartic
 complement to a pair of roots over the degree-15 pair field. Both are
-open lines of investigation. The prime-power graph search is a separate
-route at higher lengths. There is no verified length-nine certificate.
+open lines of investigation.
+
+For higher lengths, read the prime-power graph and transport sections of
+RESEARCH.md together. For lengths 5 through 12, the maximal prime powers
+of a hypothetical collision need at least k+1 distinct shifts, with at
+least three distinct prime bases on shift zero. At length nine and
+product ratio eight, the cubic norm argument strengthens this to at
+least eleven shifts and thirteen distinct prime bases. A length-nine
+all-pairs prime-power link certificate is still outstanding.
+
+The transport constants and cubic norm coefficient check passed via
+python -B verify_677_transport.py. The centered search was also rerun for
+lengths 5 through 9 with no collision through earlier start 10^370.
+From the problem directory in PowerShell, replay that search with:
+
+  python -B search_677_centered.py --max-start ('1' + '0' * 370) --max-length 9
+
+The upstream catalogue currently classifies #677 as falsifiable.
+https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml#L11742-L11758
