@@ -29,14 +29,14 @@ cannot have product ratio 4/3. The four scripts were checked locally with
 PARI/GP 2.19.1 via its official WebAssembly build. The JS and WASM files
 were cached at C:\Users\T_J\AppData\Local\Temp\erdos-677-pari-e8cf82d9608f4a3a807206f3d6b64c8c.
 
-Next, examine the six remaining length-five ratios. Their sextics have
-Galois group S6, Néron–Severi rank one over Q, and Jacobian rank at least
-two. The rank and factorization arguments used at 4/3 do not transfer.
-Use the equations in RESEARCH.md and verify_677_small_length_curves.m.
-One direction is to impose exact local constraints from the collision
-before choosing a descent field. Another is to descend using the quartic
-complement to a pair of roots over the degree-15 pair field. Both are
-open lines of investigation.
+The remaining length-five ratios 2, 3, 4, 6, 12, and 3/2 have Jacobian
+ranks 4, 4, 5, 6, 6, and 5, certified by verify_677_genus2_ranks.gp.
+The punctured genus-two model given by X^2, XY, Y^2 has one degree-five
+boundary point and two pairs of complex cusps. Ratios 2 and 3 meet the
+unconditional affine quadratic Chabauty finiteness criterion of
+Leonhardt, Lüdtke and Müller. The Coleman functions and their zeros
+still need to be computed. For descent, another option is the quartic
+complement to a pair of roots over the degree-15 pair field.
 
 For higher lengths, read the prime-power graph and transport sections of
 RESEARCH.md together. For lengths 5 through 12, the maximal prime powers
