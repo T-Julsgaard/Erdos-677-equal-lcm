@@ -35,7 +35,6 @@ def entry_product(length, slot):
 
 def kernel_vector(rows, width):
     """Return one nonzero rational vector in the kernel."""
-    rows = [list(map(Fraction, row)) for row in rows]
     pivots = []
     for col in range(width):
         top = len(pivots)
@@ -44,16 +43,19 @@ def kernel_vector(rows, width):
             continue
         rows[top], rows[index] = rows[index], rows[top]
         pivot = rows[top][col]
-        rows[top] = [entry / pivot for entry in rows[top]]
         for i in range(top + 1, len(rows)):
             factor = rows[i][col]
             if factor:
-                rows[i] = [p - factor*q for p, q in zip(rows[i], rows[top])]
+                common = gcd(pivot, factor)
+                row = [pivot//common*p - factor//common*q
+                       for p, q in zip(rows[i], rows[top])]
+                content = gcd(*row) or 1
+                rows[i] = [entry//content for entry in row]
         pivots.append(col)
     vector = [0] * width
     vector[next(i for i in range(width) if i not in pivots)] = 1
     for col, row in reversed(list(zip(pivots, rows))):
-        vector[col] = -sum(row[i]*vector[i] for i in range(col + 1, width))
+        vector[col] = -Fraction(sum(row[i]*vector[i] for i in range(col + 1, width)), row[col])
     return vector
 
 
@@ -61,14 +63,18 @@ def auxiliary_polynomial(f, g, ratio, decay):
     """Construct the coefficients of H(z,w) and return its series order."""
     length = len(f) - 1
     order = length * (decay - 1) + length * (length - 1) // 2 + 1
-    target = [ratio * c for c in f] + [Fraction(0)] * (order - len(f))
+    # In the coordinate z = base*Z the truncated root has integer coefficients.
+    base = ratio.denominator * g[1]**2
+    powers = [base**j for j in range(order)]
+    target = [0] + [ratio.numerator*c*(powers[j]//ratio.denominator)
+                    for j, c in enumerate(f[1:], 1)]
+    target.extend([0] * (order - len(target)))
     root = [0] * order
     for j in range(1, order):
         remainder = compose_at_series(g, root, j + 1)[j]
-        root[j] = (target[j] - remainder) / g[1]
+        root[j], residual = divmod(target[j] - remainder, g[1])
+        assert residual == 0
     assert compose_at_series(g, root, order) == target
-    base = ratio.denominator * g[1]**2
-    assert all(Fraction(c * base**j).denominator == 1 for j, c in enumerate(root))
 
     # Columns of (g(w)-g(root))/(w-root) in the variable w, truncated in z.
     quotient = [[0] * order for _ in range(length)]
@@ -84,14 +90,15 @@ def auxiliary_polynomial(f, g, ratio, decay):
     ]
     assert len(rows) < order
     h = kernel_vector(rows, order)
-    columns = [multiply(h, column, order) for column in quotient]
-    scale = lcm(*(Fraction(c).denominator for column in columns for c in column))
+    columns = [
+        [Fraction(c, power) for c, power in zip(multiply(h, column, order), powers)]
+        for column in quotient
+    ]
+    scale = lcm(*(c.denominator for column in columns for c in column))
     integer_columns = [[int(scale*c) for c in column] for column in columns]
     content = gcd(*(c for column in integer_columns for c in column))
     assert content > 0
     integer_columns = [[c // content for c in column] for column in integer_columns]
-    h = [Fraction(scale*c, content) for c in h]
-    assert integer_columns == [multiply(h, column, order) for column in quotient]
     assert all(
         not c or i + j <= order - decay
         for j, column in enumerate(integer_columns) for i, c in enumerate(column)
@@ -136,6 +143,7 @@ def exceptional_start_bound(a, b, f, g, columns, order, decay):
     """Bound roots of the resultant after removing its known factor at zero."""
     length = len(f) - 1
     degree = order - length * decay
+
     def value_at(z):
         p = [a*c for c in g]
         p[0] -= b * evaluate(f, z)
@@ -166,11 +174,15 @@ def all_edges_threshold(length, cutoff, decay):
     defects = [defect(n, length) for n in range(period)]
     budget = max(defects) * lcm(*range(1, cutoff + 1))
     entries = [entry_product(length, i) for i in range(1, length + 1)]
+    first_half = entries[:(length + 1)//2]
+    later_entries = entries if length % 2 else first_half
     bound = 0
     for a, b in defect_ratios(defects):
         alpha_ceiling = 1 + scaled_root(length, a, b, 1)
-        for f in entries:
-            for g in entries:
+        # Both slots may be reflected simultaneously. At even lengths they
+        # may also be reflected independently because the sign is positive.
+        for f in first_half:
+            for g in later_entries:
                 columns, order = auxiliary_polynomial(f, g, Fraction(b, a), decay)
                 size = sum(sum(map(abs, column)) * (length*alpha_ceiling)**j
                            for j, column in enumerate(columns))

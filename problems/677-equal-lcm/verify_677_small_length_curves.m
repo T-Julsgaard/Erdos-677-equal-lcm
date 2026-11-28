@@ -40,6 +40,30 @@ for certificate in certificates do
     printf "FINITE-FIELD LOWER %o %o %o\n",a,b,rank;
 end for;
 
+// Force the rational Rosati-symmetric endomorphisms to be scalars.
+picard_certificates := [
+    <1,2,13,21,17,7>, <1,3,11,53,17,13>, <1,4,11,53,19,6>,
+    <1,6,13,21,17,13>, <1,12,19,33,31,41>, <2,3,11,53,19,33>,
+    <3,4,19,6,29,89>
+];
+for certificate in picard_certificates do
+    a, b, p1, d1, p2, d2 := Explode(certificate);
+    f := 25*(a*t^3-b)^2 - 16*(a*t^5-b)*(a*t-b);
+    assert d1 ne d2 and IsSquarefree(d1) and IsSquarefree(d2);
+    for pair in [<p1,d1>,<p2,d2>] do
+        p, d := Explode(pair);
+        F := GF(p);
+        T := PolynomialRing(F);
+        fp := T!f;
+        assert Degree(fp) eq 6 and Degree(GCD(fp,Derivative(fp))) eq 0;
+        euler := R!EulerFactor(Jacobian(HyperellipticCurve(fp)));
+        assert Degree(euler) eq 4 and IsIrreducible(euler);
+        discriminant := Coefficient(euler,1)^2-4*(Coefficient(euler,2)-2*p);
+        assert IsSquare(discriminant/d) and discriminant gt 0;
+    end for;
+end for;
+print "VERIFIED SEVEN RATIONAL NERON-SEVERI RANKS";
+
 // The exceptional sextic gives eight quartic twists over a degree-six field.
 // A quartic norm kills the rational scalar ambiguity in the fake Selmer set.
 f := 25*(3*t^3-4)^2 - 16*(3*t^5-4)*(3*t-4);
