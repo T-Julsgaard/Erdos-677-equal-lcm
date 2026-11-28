@@ -12,6 +12,8 @@ The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-
 
 The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2,4,6,12,3/2$ remain open at length five.
 
+At ratio $4$, the [modulo-four sieve](RESEARCH.md#local-restrictions-modulo-four-at-ratio-4) cuts the 192 candidate Jacobian coefficient classes to 56.
+
 The [perfect-power argument](RESEARCH.md#product-ratios-that-are-perfect-powers) rules out ratio $8$ at length nine, four ratios at length ten, and all other eligible perfect-power cases through length thirty. Run `python verify_677_power_ratios.py` to reproduce these exclusions.
 
 Run `python search_677_centered.py` from this folder with Python 3.9 or later. See the [research notes](RESEARCH.md) for proofs, search bounds, and extended runs.

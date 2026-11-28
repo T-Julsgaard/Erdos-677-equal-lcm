@@ -138,6 +138,24 @@ The dyadic computations use exact centers in $\mathbb Q(\zeta_{12})$ with certif
 
 Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_local.gp verify_677_ratio_three_dyadic.gp` from this folder.
 
+#### Local restrictions modulo four at ratio $4$
+
+Write $f(t)=9t^6+64t^5-200t^3+64t+144$. The rank certificate supplies four generators $G_i=[P_i-\infty_+]$ with slopes $-20,-38/5,-34/5,-1$ and positive ordinates. With $G_5=[\infty_--\infty_+]$, they generate a subgroup of odd index by the same canonical-kernel argument as at ratio $3$. The three fake descent masks $2,4,13$ give $192$ possible coefficient vectors modulo four. The calculations at 2 and 3 leave $56$, distributed as $16,24,16$ in the three masks.
+
+At 3 the defects force both centers to be units or both to be multiples of 3. In the latter case $v_3(F(X))=v_3(X)$ and $v_3(F(Y))=v_3(Y)$, so the slope $t=Y/X$ is a unit in either case. The chart $t=1+3u$ with ordinate $z/3$ reduces to $v^2=u^2$. For $u$ a unit this gives four smooth disks. In the disk $t\equiv7\bmod9$, the formula $z/3=2(t^5-4)X^2/3-5(t^3-4)/3$ forces $z/3\equiv2\bmod3$, eliminating one sign. For $u\equiv0\bmod3$ use $t=1+9u'$ with ordinate $z/9$, giving $v^2=1+(u')^2$ modulo 3. Its two residue points have $u'=0$. The chart $t=-1+3u$ with ordinate $z/3$ gives $v^2=1-u^2$ and four smooth disks. The nine disks have constant image modulo $4J(\mathbb Q_3)$ by the Néron mapping property and invertibility of 4 on the formal subgroup.
+
+The [3-adic verifier](verify_677_ratio_four_local.gp) uses the simple branch root near zero to pass to a monic quintic. It certifies three linear factors and one unramified quadratic factor. In the quadratic factor, write the element as $A+B\sqrt d$ with $d$ a nonsquare unit. Its valuation is the minimum of the coordinate valuations. For the unit part, being square is equivalent to having square residue norm, since the norm from $\mathbb F_9^\times$ to $\mathbb F_3^\times$ sends a generator to a generator. The verifier lifts square roots by Newton iteration and checks the residual precision. For a fixed parity vector $c$, it compares $\sum c_iG_i$ with the disk representative. If the difference is a double, it computes one half and tests its Kummer class modulo the images of local 2-torsion. This is the linear condition on the five upper coefficient bits. The nine disks leave 112 joint possibilities for the coefficient vector.
+
+At 2 the defects give $X$ odd and $Y\equiv2\bmod4$. Thus $t\equiv2\bmod4$ and the formula for $z$ forces $z\equiv4\bmod16$. With $t=2+4u$ and $z=4(1+4b)$ the chart is
+
+$$b+2b^2=\frac{f(2+4u)-16}{128}.$$
+
+The right side is integral and the left side has derivative a unit, so the unique integral $b$ agrees modulo 16 throughout each of the 16 disks for $u$ modulo 16. These disks have constant image modulo four by the formal subgroup argument used at ratio $3$. The [dyadic verifier](verify_677_ratio_four_dyadic.gp) certifies six distinct Hensel root disks in a degree-12 splitting field over $\mathbb Q_2$ with ramification index six. A necessary equality modulo four over $\mathbb Q_2$ persists over this field. On the resulting monic quintic it computes the same halving condition as at 3, using unit classes modulo the 13th power of the maximal ideal. The 16 disks leave 96 coefficient vectors. The intersection with the 3-adic vectors gives the 56 classes above.
+
+The ratio-four case remains open. For example, $(t,z)=(2,36)$ and $(-2,-12)$ give lifts with $(X,Y)=(1,2)$ and $(1,-2)$. Both are consistent with the local defect residues, and their block products vanish. A sieve that uses only these local conditions has to account for the presence of such rational points.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_four_local.gp verify_677_ratio_four_dyadic.gp` from this folder.
+
 #### Integral model and affine Chabauty conditions
 
 On each of the six curves, write $U=(5(at^3-b)+z)/(2(at^5-b))$ as before, and put $V=tU$ and $W=t^2U$. A point from integral centers contributes $(U,V,W)=(X^2,XY,Y^2)$. The common boundary of these functions consists of one point over each root of $at^5-b$, namely where $z=5(at^3-b)$. The numerator is nonzero there and the denominator has a simple zero. At the two points with $t=\infty$, $U$ vanishes to order two, so $V$ and $W$ are regular there. The boundary divisor $D$ is therefore one closed point of degree five. For ratios other than $4$, irreducibility follows by Eisenstein at a prime with valuation one in $b$. At ratio $4$, if $\alpha^5=4$, then $(\alpha^3/2)^5=2$, so the degree is again five. The boundary has one real point and two conjugate pairs of complex points.
@@ -409,7 +427,7 @@ At lengths five, seven, eight and nine, any collision requires a retained edge a
 | 8 | 78 | 1 | $2^{8218}$ | 64 |
 | 9 | 100 | 1 | $2^{14832}$ | 81 |
 
-Run `python verify_677_all_edges.py` for length five. Pass `--length 7 --cutoff 100 --decay 1`, `--length 8 --cutoff 78 --decay 1`, or `--length 9 --cutoff 100 --decay 1` for the other cases. The optional `--workers` flag parallelizes the auxiliary polynomial and resultant calculations.
+Run `python verify_677_all_edges.py` for length five. Pass `--length 7 --cutoff 100 --decay 1`, `--length 8 --cutoff 78 --decay 1`, or `--length 9 --cutoff 100 --decay 1` for the other cases. The optional `--workers` flag parallelizes the auxiliary polynomial and resultant calculations and the searches by ratio.
 
 In particular, a length-nine collision would use every shift from $-8$ to $8$. Each of the nine equal-position pairs needs its own prime base, and all nine corresponding powers divide the gap $m-n$.
 

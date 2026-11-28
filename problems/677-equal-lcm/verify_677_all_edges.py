@@ -7,7 +7,7 @@ from itertools import repeat
 from math import gcd, lcm
 
 from search_677 import defect
-from search_677_centered import collisions, defect_ratios, scaled_root
+from search_677_centered import collisions, collisions_at_ratio, defect_ratios, scaled_root
 
 
 def multiply(f, g, size):
@@ -202,12 +202,27 @@ def all_edges_threshold(length, cutoff, decay, workers=1):
                             repeat(budget), repeat(decay)))
 
 
+def first_collision_at_ratio(ratio, length, bound, defects):
+    return next(collisions_at_ratio(length, bound, length, defects, *ratio), None)
+
+
+def find_collision(length, bound, workers):
+    if workers == 1:
+        return next(collisions(length, bound), None)
+    period = lcm(*range(1, length))
+    defects = [defect(n, length) for n in range(period)]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        results = pool.map(first_collision_at_ratio, defect_ratios(defects),
+                           repeat(length), repeat(bound), repeat(defects))
+        return next((witness for witness in results if witness is not None), None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--length", type=int, default=5)
     parser.add_argument("--cutoff", type=int, default=150)
     parser.add_argument("--decay", type=int, default=3)
-    parser.add_argument("--workers", type=int, default=1, help="processes for the edge bounds")
+    parser.add_argument("--workers", type=int, default=1, help="processes for bounds and ratio searches")
     args = parser.parse_args()
     if args.length < 5 or args.cutoff < args.length - 1 or args.decay < 1:
         parser.error("require length >= 5, cutoff >= length - 1 and decay >= 1")
@@ -215,7 +230,7 @@ def main():
         parser.error("require workers >= 1")
     bound = all_edges_threshold(args.length, args.cutoff, args.decay, args.workers)
     print(f"A missing retained edge requires n below 2^{bound.bit_length()}.", flush=True)
-    witness = next(collisions(args.length, bound), None)
+    witness = find_collision(args.length, bound, args.workers)
     if witness is not None:
         print(f"Collision (earlier start, later start, LCM): {witness}")
         return 1

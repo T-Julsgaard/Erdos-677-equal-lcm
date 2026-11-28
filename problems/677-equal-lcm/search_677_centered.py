@@ -94,26 +94,32 @@ def centered_candidates(length, a, b, max_center):
                 y += p
 
 
+def collisions_at_ratio(length, max_start, min_gap, defects, a, b):
+    """Yield collisions at a specified reduced product ratio b/a."""
+    period = len(defects)
+    center_offset = length + 1
+    max_center = 2 * max_start + center_offset
+    for x, y in centered_candidates(length, a, b, max_center):
+        if (x - center_offset) % 2 or (y - center_offset) % 2:
+            continue
+        n = (x - center_offset) // 2
+        m = (y - center_offset) // 2
+        if m - n < min_gap:
+            continue
+        if b * defects[n % period] != a * defects[m % period]:
+            continue
+        common = block_lcm(n, length)
+        if common == block_lcm(m, length):
+            yield n, m, common
+
+
 def collisions(length, max_start, min_gap=None):
     if min_gap is None:
         min_gap = length
     period = lcm(*range(1, length))
     defects = [defect(start, length) for start in range(period)]
-    center_offset = length + 1
-    max_center = 2 * max_start + center_offset
     for a, b in defect_ratios(defects):
-        for x, y in centered_candidates(length, a, b, max_center):
-            if (x - center_offset) % 2 or (y - center_offset) % 2:
-                continue
-            n = (x - center_offset) // 2
-            m = (y - center_offset) // 2
-            if m - n < min_gap:
-                continue
-            if b * defects[n % period] != a * defects[m % period]:
-                continue
-            common = block_lcm(n, length)
-            if common == block_lcm(m, length):
-                yield n, m, common
+        yield from collisions_at_ratio(length, max_start, min_gap, defects, a, b)
 
 
 def main():
