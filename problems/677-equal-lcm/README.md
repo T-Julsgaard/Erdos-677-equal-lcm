@@ -8,4 +8,6 @@ At length five, any collision would need a [prime-power link at every pair of po
 
 At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of rank between two and four. Run `gp -q verify_677_cover_local_descent.gp` with PARI/GP 2.17.4 or later to replay the calculation.
 
+The [dyadic halving calculation](RESEARCH.md#any-new-rational-coordinate-requires-rank-at-least-three) shows that a collision at this ratio would require rank at least three. Append `verify_677_cover_dyadic_halves.gp` to the same command to replay it.
+
 Run `python search_677_centered.py` from this folder with Python 3.9 or later. See the [research notes](RESEARCH.md) for proofs, search bounds, and extended runs.
