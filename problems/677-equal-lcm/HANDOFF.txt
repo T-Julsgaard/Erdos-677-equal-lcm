@@ -8,8 +8,8 @@ trailer after verification. The user handles pushing.
 
 The full problem remains open. Disjoint collisions at lengths up to four
 are known to be impossible. Commit 6af786b rules out length six. At
-length five, commit 59dc741 rules out product ratio 4/3 and the local
-modulo-four proof in RESEARCH.md rules out ratio 3. The five remaining
+length five, commits 59dc741 and 79c2141 rule out product ratios 4/3 and
+3 respectively. The five remaining
 length-five ratios are 2, 4, 6, 12, and 3/2. The general case for lengths
 seven and higher remains unresolved.
 
@@ -54,6 +54,14 @@ meets the affine quadratic Chabauty finiteness criterion on the
 punctured genus-two model given by X^2, XY, Y^2. The Coleman functions
 and their zeros still need to be computed. The quartic complement to a
 pair of roots over a degree-15 field is another descent route.
+
+For ratio 4, the defect residues force t=2 mod 4 and t a 3-adic unit.
+With f the ratio-four sextic, the dyadic polynomial
+(f(2+4u)-16)/128 is integral. This gives the smooth chart b+2b^2 equal
+to that polynomial on the sign branch z=4(1+4b). At 3 the polynomials
+f(1+3u)/9, f(1+9u)/81, and f(-1+3u)/9 reduce respectively to u^2,
+1+u^2, and 1-u^2. Start from these charts when computing the local
+modulo-four images. The polynomial identities have been checked in GP.
 
 For higher lengths, read the prime-power graph and transport sections of
 RESEARCH.md together. For lengths 5 through 12, the maximal prime powers
