@@ -2,6 +2,12 @@
 
 require(ok, message) = if(!ok, error(message));
 
+genus2_model(a, b) = {
+    my(sextic = 25*(a*x^3-b)^2-16*(a*x^5-b)*(a*x-b));
+    my(scale = 9*a/gcd(b,9));
+    [scale, scale^6/(9*a^2)*subst(sextic,x,y/scale)];
+};
+
 local_data(nf, pr) = {
     my(e = pr.e, depth = if(pr.p == 2, 2*e+1, 1));
     my(uniformizer = nfbasistoalg(nf, idealappr(nf, Mat([pr,1]))));
@@ -108,9 +114,7 @@ independence_rank_bound(L, theta, f, points) = {
 
 {for(i = 1, #certificates,
     [a,b,bad,witnesses,points] = certificates[i];
-    sextic = 25*(a*x^3-b)^2-16*(a*x^5-b)*(a*x-b);
-    scale = 9*a/gcd(b,9);
-    f = scale^6/(9*a^2)*subst(sextic,x,y/scale);
+    [scale,f] = genus2_model(a,b);
     require(pollead(f) == 1 && denominator(f) == 1, "nonintegral monic sextic");
     reduced = polredabs(f,1);
     certify_six_roots(reduced[1]);

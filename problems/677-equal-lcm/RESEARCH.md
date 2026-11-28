@@ -67,6 +67,27 @@ At a prime $p\in S$, the full local square class of an element consists of valua
 
 For the lower bound, each listed rational abscissa $x$ gives the class $\delta([P-\infty_+])=x-\theta$. At several good primes the verifier records these classes in the local square-class space modulo rational scalars. The combined columns have full rank, so the classes are independent globally. Adding the kernel dimension gives the claimed lower bound. The two bounds agree in every row.
 
+#### Descent classes allowed by the collision residues
+
+The rational-point classes in the rank certificate are a basis of the image of $\delta$ for each of the six curves. In that basis, use bit $i-1$ for the $i$-th rational abscissa listed in the certificate. The [collision verifier](verify_677_genus2_collision_classes.gp) computes the following supersets of masks by imposing the defect difference and product equation at 2 and 3.
+
+| $b/a$ | Allowed masks |
+| ---: | --- |
+| $2$ | 1, 2 |
+| $3$ | 4 |
+| $4$ | 2, 4, 13 |
+| $6$ | 0, 8, 17, 25 |
+| $12$ | 8, 17 |
+| $3/2$ | 0, 12 |
+
+For a hypothetical collision at $p=2$ or 3, take $d=\min(v_p(X),v_p(Y))$ and write $X=p^dA$, $Y=p^dB$. At least one of $A,B$ is a unit. The polynomial equation becomes $aG_d(B)=bG_d(A)$ with $G_d(u)=4u-5p^{2d}u^3+p^{4d}u^5$. For each $d<8$ the verifier lifts residue pairs of this equation, after dividing its coefficients by their common factor $\gcd(4,p^{2d})$. It keeps only the pairs whose two defects differ by the required exponent $v_p(b/a)$. The defect exponent is determined at 2 by the centers modulo 4 and at 3 by the centers modulo 3. Residues are lifted to precision $p^9$ at 2 and $p^6$ at 3.
+
+In the disk defined by a residue pair, normalize $sB-\theta A$ by the unit $A$ or $B$. The resulting expression is $s(B/A)-\theta$ or $s-\theta(A/B)$. Its coefficients are integral at $p$ and its slope varies by a multiple of $p^j$ on a disk of precision $p^j$. At a prime $\mathfrak p$ of $L$ above $p$, let $c$ be the value at the disk center. If $e(j-v_p(4))>v_{\mathfrak p}(c)$, then the value throughout the disk has the same square class as $c$ by Hensel's lemma. Both normalized expressions represent $st-\theta$ modulo rational scalars. On each disk the verifier projects onto the factors where the test succeeds, quotients by the images of rational scalars, and keeps every compatible global mask.
+
+For $d\ge8$, the defects are those of centers congruent to zero locally. When those exponents agree with the required difference, use $aB-bA\equiv0\pmod{p^{2d-v_p(4)}}$, obtained from $aG_d(B)=bG_d(A)$. If $a$ is a unit, $A$ must also be a unit, so $B/A$ lies in the disk of $b/a$. Otherwise $b$ and $B$ are units, and $A/B$ lies in the disk of $a/b$. The same stability test checks the full square class at that precision for every $d\ge8$.
+
+For example, at ratio $3$ the surviving mask is the class of $-7-\theta$ in the monic model. This corresponds to $t=-7/3$. A collision may have a different rational slope with the same square class. Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp` to reproduce the restrictions.
+
 #### Integral model and affine Chabauty conditions
 
 On each of the six curves, write $U=(5(at^3-b)+z)/(2(at^5-b))$ as before, and put $V=tU$ and $W=t^2U$. A point from integral centers contributes $(U,V,W)=(X^2,XY,Y^2)$. The common boundary of these functions consists of one point over each root of $at^5-b$, namely where $z=5(at^3-b)$. The numerator is nonzero there and the denominator has a simple zero. At the two points with $t=\infty$, $U$ vanishes to order two, so $V$ and $W$ are regular there. The boundary divisor $D$ is therefore one closed point of degree five. For ratios other than $4$, irreducibility follows by Eisenstein at a prime with valuation one in $b$. At ratio $4$, if $\alpha^5=4$, then $(\alpha^3/2)^5=2$, so the degree is again five. The boundary has one real point and two conjugate pairs of complex points.
