@@ -147,8 +147,8 @@ checks then cover every \(n<332\,640\).
 Lean's kernel checks every step of these proofs. The two exhaustive
 evaluations, of the certificate and of the smaller integers, use
 \nolinkurl{native_decide}, so they also rely on Lean's compiler. Run
-\nolinkurl{lake build} from \nolinkurl{lean/} to check the proof, and
-\nolinkurl{lake env lean CheckAxioms.lean} to list its axioms.
+\texttt{lake build} from \nolinkurl{lean/} to check the proof, and
+\texttt{lake env lean CheckAxioms.lean} to list its axioms.
 
 \begin{thebibliography}{9}
 
