@@ -17,6 +17,8 @@ Both parents come from `@Valentinhse`'s merged reduction [`R2.H2.R1`](https://gi
 | Length 6, `H1` | [Elliptic logarithms, David's bound and lattice search](../RESEARCH.md#length-six) |
 | Length 6, `H2` | Open |
 
+Neither reduction has been submitted yet. Each folder has a `PR.md` with the drafted pull request title and description and the steps for submitting: [length five](length-five/PR.md) · [length six](length-six/PR.md).
+
 ## Checking locally
 
 Both files compile with the statement guard appended, each `main` depends only on `propext`, `Classical.choice` and `Quot.sound`, and both pass `tools/lint.py` (checked 30 November 2026). Left to Solve compiles a reduction against formal-conjectures at commit `9097e2f90e66` with Lean 4.33.1. It accepts only the axioms `propext`, `Classical.choice` and `Quot.sound`. To reproduce the check, clone formal-conjectures at that commit and run `lake exe cache get`. Copy the merged parent reductions `Erdos677.erdos_677.R2` and `Erdos677.erdos_677.R2.H2.R1` into an `OMAReductions` folder as `R_Erdos677_erdos_677_R2.lean` and `R_Erdos677_erdos_677_R2_H2_R1.lean`, and add that folder to `lakefile.toml` as a `lean_lib`. Then build `OMAReductions.R_Erdos677_erdos_677_R2_H2_R1` and run `lake env lean` on each file. Before submitting, also run Left to Solve's `tools/check.sh`, which adds a statement guard and the axiom audit.
