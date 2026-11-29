@@ -41,9 +41,7 @@ jobs:
           for k in 41 45 54 79 93 95 100 277 285 311 999; do
             head -n $((k - 1)) Erdos45/Upper.lean > /tmp/Prefix.lean
             if [ $k -gt 103 ] && [ $k -lt 277 ]; then echo "end Soundness" >> /tmp/Prefix.lean; fi
-            if [ $k -lt 999 ]; then printf "end Upper
-end Erdos45
-" >> /tmp/Prefix.lean; fi
+            if [ $k -lt 999 ]; then printf 'end Upper\nend Erdos45\n' >> /tmp/Prefix.lean; fi
             echo "=== prefix before line $k"
             ( ulimit -v 4000000; /usr/bin/time -f "TIME %e s, peak %M KB" timeout 60 lake env lean /tmp/Prefix.lean 2>&1 | tail -5 ) 2>&1 | tail -6
           done
