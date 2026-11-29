@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T20:25:13.419Z",
+  "updated": "2026-11-29T20:35:00.312Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -177,7 +177,7 @@ globalThis.erdos677Queue = {
     },
     {
       "id": "k5-r2",
-      "state": "ready",
+      "state": "closed",
       "priority": "high",
       "claim": null,
       "title": "Length 5 · ratio 2",
@@ -208,6 +208,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#integral-model-and-affine-chabauty-conditions",
             "verify_677_ratio_two_affine_input.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T20:35:00.311Z",
+          "by": "codex-r2-arch",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "Certified height bounds and all 33 integrals. The exact lattice minimum is at least 2^2856, so X < 2^3904 for X >= 32. Exact search through X = 2^48000 with unrestricted Y found only centers (7,8), overlapping starts (4,5) with common LCM 2520. This completes all seven disjoint length-five ratios.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-2-for-disjoint-blocks-at-length-five",
+            "verify_677_ratio_two_lattice.py"
           ]
         }
       ]
