@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T13:51:44.625Z",
+  "updated": "2026-11-29T14:09:47.678Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -78,7 +78,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 12",
       "scope": "k=5, b/a=12. Refine the surviving Jacobian congruence classes.",
-      "next": "Test an independent condition on the recovered integral centers against the 1,024 surviving lifts.",
+      "next": "Compute the 2-primary quotient at 11 and 13 over the rational local fields, using Frobenius descent of the halves, and test the surviving coefficient vectors.",
       "check": "Record the prime or condition, the exact survivor counts, and a reproducible check.",
       "refs": [
         "RESEARCH.md#local-restrictions-at-ratio-12",
@@ -104,6 +104,19 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratio-12",
             "verify_677_ratio_twelve_sieve.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T14:09:47.678Z",
+          "by": "codex-r12-mixed",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At 29, 43, 101 and 953 the exact sieve leaves 10,371,072 lifts modulo 64 and 960 projections modulo eight. Bad reduction at 13 forces slope -1 modulo 13 for both masks, and at 11 only mask 8 permits the slope-1 disk. The local center tests reject the carry-compatible rational controls with denominators 11 and 13.",
+          "refs": [
+            "RESEARCH.md#higher-congruence-lifts-at-ratio-12",
+            "RESEARCH.md#integral-center-restrictions-at-11-and-13-for-ratio-12",
+            "verify_677_ratio_twelve_lifts.gp",
+            "verify_677_ratio_twelve_bad_primes.gp"
           ]
         }
       ]

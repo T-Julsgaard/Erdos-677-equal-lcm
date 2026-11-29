@@ -232,6 +232,27 @@ For finite $t$ modulo 29, the reduction of a collision must have a square $U$ sa
 
 Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_local.gp verify_677_ratio_twelve_dyadic.gp verify_677_ratio_twelve_sieve.gp` from this folder.
 
+#### Higher congruence lifts at ratio $12$
+
+At $29,43,101,953$ the integral-center tests leave 27,840 lifts modulo sixteen, 527,872 modulo 32, and 10,371,072 modulo 64. They all project to the same 960 classes modulo eight, out of the 1,024 entering the test. Every one of the 24 classes modulo four still has a lift.
+
+For modulus $M$ in $\{16,32,64\}$, form the product of the projected Jacobian quotients used at the four primes. Lifts of an old vector $c$ are $c+8v$ with $v\in (\mathbb Z/(M/8))^6$. The verifier enumerates the image of $8v$ by repeatedly adding the six coordinate increments. Its size is only 8, 64 or 256, respectively. For each old vector, translate that image by the reduction of $c$ and count the image elements that pass all four tests. Each image element has $(M/8)^6$ divided by the image size preimages. The [verifier](verify_677_ratio_twelve_lifts.gp) checks the counts and the reductions of the carry-compatible rational-center control described below. Append `verify_677_ratio_twelve_lifts.gp` to the ratio-twelve command above.
+
+#### Integral-center restrictions at 11 and 13 for ratio $12$
+
+Both primes divide the sextic discriminant and have a double root, at $t_0=1$ modulo 11 and $t_0=-1$ modulo 13. For a finite slope outside the double-root disk, test the quadratic in $U=X^2$ modulo $p$, with $U$ limited to squares. In the double-root disk put $t=t_0+pu$ and divide its three coefficients $A=t^5-12$, $B=5(t^3-12)$ and $C=4(t-12)$ by $p$. The corresponding ordinate residue $v=z/p$ must be $2(A/p)U-B/p$ modulo $p$. These tests leave five abscissa disks modulo $p^2$ at each prime. The reciprocal chart covers all slopes of negative $p$-adic valuation.
+
+The [bad-prime verifier](verify_677_ratio_twelve_bad_primes.gp) checks that the local square class of $3t-\theta$ is constant on each retained disk by the valuation stability test used in the fake descent. On the reciprocal chart use $3-\theta/t$, which has scalar square class. At 11, all allowed disks reducing to $1$ give the nonzero image of mask 8, while every other disk gives the zero image of mask 17. At 13, both masks have the same nonzero image and require $t\equiv-1\pmod{13}$. This also forces $13\mid X+Y$. Since $F'(X)=5X^4-15X^2+4$ is a unit at both primes for every integer $X$, factoring the difference or sum gives
+
+$$v_{13}(X+Y)=1+v_{13}(F(X)),\qquad
+v_{11}(Y-X)=1+v_{11}(F(X))\quad\text{for mask 8}.$$
+
+For mask 17, $Y-X$ is a unit at 11. If both centers are divisible by 11, $F(X)/X$ and $F(Y)/Y$ are units congruent to 4, which would force the excluded disk $t\equiv1$. If one center is a unit, the other permitted slope disks give the assertion directly.
+
+The rational centers $(27/11,38/11)$ and $(21/13,-34/13)$ satisfy the exact product equation and pass the carry tests at 2 and 3. Their nonintegral denominators occur only at 11 and 13, respectively. The former fails the abscissa test at 11 with $u=9$. The latter fails the ordinate test at 13 with $(u,v)=(8,11)$. Its curve point is the hyperelliptic conjugate of the fourth basis point, so its vector is $(0,0,0,-1,0,1)$. It survives every good-prime integral-center test. The two controls explain why good-prime information alone has a persistent survivor even when the carry conditions are included.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_bad_primes.gp` from this folder.
+
 #### Local restrictions at ratios $6$ and $3/2$
 
 Both ratios also force $3\mid X$ and $3\nmid Y$. The chart $w=1/(3t)$, $v=z/(3t^3)$ reduces to $v^2=1+2w$ in both cases. Its three smooth residue disks are $(0,1),(0,-1),(1,0)$. The same ramified-quadratic halving calculation as at ratio $12$ leaves 128 of 512 candidate vectors at ratio $6$ and 32 of 128 at ratio $3/2$.

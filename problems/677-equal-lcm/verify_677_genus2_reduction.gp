@@ -70,8 +70,7 @@ ff_sieve_cosets(g,gens,modulus,order,one,d) = {
     [cosets,#representatives,transitions];
 };
 
-ff_sieve_coefficient_coset(transitions,coefficients) = {
-    my(coset=1);
+ff_sieve_coefficient_coset(transitions,coefficients,coset=1) = {
     for(i=1,#coefficients,coset=transitions[i][coset,coefficients[i]+1]);
     coset;
 };
@@ -130,7 +129,7 @@ ff_sieve_index_row(f,a,ts,q,p) = {
         indices[1]-1,G);
 };
 
-jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
+ff_sieve_integral_cosets(f,a,b,ts,modulus,p,controls=[]) = {
     my(N=ff_sieve_certified_order(f,p),S=2^valuation(N,2),odd=N/S);
     my([g,r,l,one,d]=ff_sieve_model(f,p));
     my(G=ff_sieve_basis(f,g,p,r,l,one,a,ts,odd));
@@ -141,13 +140,20 @@ jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
         my(coset);
         if(mapisdefined(cosets,ff_sieve_key(allow[i],one,d),&coset),allowed[coset]=1);
     );
+    my(control_cosets=apply(C->
+        my(P=ff_sieve_center_control(g,p,r,l,one,a,b,odd,C),coset);
+        require(mapisdefined(cosets,ff_sieve_key(P,one,d),&coset),"integral center control missed the subgroup");
+        coset,controls));
+    [transitions,allowed,control_cosets];
+};
+
+jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
+    my([transitions,allowed,control_cosets]=ff_sieve_integral_cosets(f,a,b,ts,modulus,p,controls));
     my(kept=select(c->allowed[ff_sieve_coefficient_coset(transitions,c)],classes));
-    if(#controls,
+    if(#control_cosets,
         my(represented=Set(apply(c->ff_sieve_coefficient_coset(transitions,c),kept)));
-        for(i=1,#controls,
-            my(P=ff_sieve_center_control(g,p,r,l,one,a,b,odd,controls[i]));
-            my(coset);
-            require(mapisdefined(cosets,ff_sieve_key(P,one,d),&coset) && setsearch(represented,coset),
+        for(i=1,#control_cosets,
+            require(setsearch(represented,control_cosets[i]),
                 "integral center control missed the surviving cosets");
         );
     );
