@@ -92,10 +92,15 @@ def node : Nat → Nat → Nat → Nat → List Nat → Option Nat
 
 def root : Nat := 1 <<< target
 
-def checkTree : Bool :=
-  match node 200 0 (root ||| root >>> largest) root startList with
+/-- The run from the root. Proofs refer to it only by name, never by unfolding it. -/
+def treeRun : Option Nat := node 200 0 (root ||| root >>> largest) root startList
+
+/-- Accept a run that consumed the whole certificate. -/
+def accept : Option Nat → Bool
   | some p => p == certSize
   | none => false
+
+def checkTree : Bool := accept treeRun
 
 /-! ### Soundness -/
 
@@ -306,18 +311,22 @@ private theorem start_inv {c : Nat → Bool} (hc : c largest = true) :
   · intro j hj
     exact ⟨[], List.nodup_nil, by simp, by simp [root_bit hj]⟩
 
+/-- An accepted run returned. This is stated for an arbitrary run `r`, so that
+applying it to `treeRun` never asks Lean to evaluate the certificate. -/
+theorem accept_some : ∀ r : Option Nat, accept r = true → ∃ p, r = some p
+  | some p, _ => ⟨p, rfl⟩
+  | none, h => absurd h Bool.false_ne_true
+
+theorem treeRun_eq : treeRun = node 200 0 (root ||| root >>> largest) root startList := rfl
+
 /-- If the certificate checks, every colouring has a monochromatic sum of divisors
 greater than 1. -/
 theorem forces_of_checkTree (h : checkTree = true) : Forces target 2 := by
-  have hnode : ∃ p, node 200 0 (root ||| root >>> largest) root startList = some p := by
-    unfold checkTree at h
-    revert h
-    cases node 200 0 (root ||| root >>> largest) root startList with
-    | none => intro h; simp at h
-    | some p => intro _; exact ⟨p, rfl⟩
-  obtain ⟨p, hp⟩ := hnode
+  obtain ⟨p, hp⟩ := accept_some treeRun h
+  rw [treeRun_eq] at hp
   have key : ∀ c : Nat → Bool, c largest = true → HasMono target 2 c := fun c hc =>
-    Classical.byContradiction fun hno => node_sound hno _ _ _ _ _ _ (start_inv hc) hp
+    Classical.byContradiction fun hno =>
+      node_sound hno 200 0 (root ||| root >>> largest) root startList p (start_inv hc) hp
   intro c
   cases hc : c largest
   · exact HasMono.of_not (key _ (by simp [hc]))

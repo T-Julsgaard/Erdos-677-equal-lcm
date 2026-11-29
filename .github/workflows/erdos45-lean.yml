@@ -50,8 +50,11 @@ jobs:
       - name: List axioms
         run: |
           lake env lean CheckAxioms.lean | tee axioms.txt
-          if grep -q sorryAx axioms.txt; then echo "The proof uses sorry"; exit 1; fi
-          grep -q "Lean.ofReduceBool" axioms.txt
+          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 2
+          # Allow the standard axioms and the per-use axioms that native_decide adds.
+          unexpected=$(sed -e 's/.*depends on axioms: //' axioms.txt | tr -s ',[] ' '\n' | grep -v '^$' \
+            | grep -v -x -E 'propext|Classical\.choice|Quot\.sound|Lean\.ofReduceBool|Lean\.trustCompiler|.*\._native\.native_decide\.ax_[0-9_]+' || true)
+          if [ -n "$unexpected" ]; then echo "Unexpected axioms: $unexpected"; exit 1; fi
 
       - name: Show the memory log
         if: always()

@@ -27,7 +27,7 @@ theorem erdos45_minimum :
 - **Upper bound.** `Upper.lean` replays the same decision tree and proves the replay sound.
 - **Lower bound.** `Lower.lean` proves once that no distinct reciprocals of 22 fixed denominators sum to 1. It then checks every smaller integer.
 
-The kernel checks every proof step. The two exhaustive runs use `native_decide`, so they also trust Lean's compiler through the axiom `Lean.ofReduceBool`.
+The kernel checks every proof step. The two exhaustive runs use `native_decide`, so they also trust Lean's compiler. Each adds one axiom, stating that the compiled evaluation returned `true`. The main theorems use only these two and the standard `propext`, `Classical.choice` and `Quot.sound`.
 
 From the `lean/` folder, build and list the axioms:
 

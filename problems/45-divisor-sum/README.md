@@ -28,7 +28,7 @@ Here `Forces n m` says that every red-blue colouring of the proper divisors at l
 - **Upper bound.** [`Upper.lean`](lean/Erdos45/Upper.lean) replays the decision tree and proves the replay sound. Whenever it accepts, no avoiding colouring exists.
 - **Lower bound.** [`Lower.lean`](lean/Erdos45/Lower.lean) proves once that no distinct reciprocals of the 22 denominators sum to 1. It then checks the blue totals for every smaller integer and the greedy colourings for the rest.
 
-The kernel checks every proof step. The two exhaustive runs, `checkAll_eq_true` and `checkTree_eq_true`, are evaluated with `native_decide`. They therefore also trust Lean's compiler, through the `Lean.ofReduceBool` axiom. The certificate is embedded as hex in `Erdos45/Certificate.lean`. Regenerate it with `node gen_certificate.mjs` from the `lean/` folder.
+The kernel checks every proof step. The two exhaustive runs, `checkAll_eq_true` and `checkTree_eq_true`, are evaluated with `native_decide`. They therefore also trust Lean's compiler. Each adds one axiom, stating that the compiled evaluation returned `true`. The certificate is embedded as hex in `Erdos45/Certificate.lean`. Regenerate it with `node gen_certificate.mjs` from the `lean/` folder.
 
 Build it with `lake build` from the `lean/` folder, then run `lake env lean CheckAxioms.lean` to list the axioms. The `Erdős 45 Lean proof` workflow does both on GitHub.
 
