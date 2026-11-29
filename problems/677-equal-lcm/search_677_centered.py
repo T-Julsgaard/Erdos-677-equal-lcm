@@ -1,7 +1,7 @@
 """Check Erdős #677 up to a bound on the earlier block's start."""
 
 import argparse
-from math import gcd, lcm
+from math import gcd, isqrt, lcm, prod
 
 from search_677 import block_lcm, defect
 
@@ -33,65 +33,123 @@ def scaled_root(length, a, b, scale):
         root = updated
 
 
-def convergents(numerator, denominator):
-    """Yield the continued-fraction convergents of a positive rational."""
+def convergents(numerator, denominator, *, with_error=False):
+    """Yield convergents, optionally with p*denominator - q*numerator."""
     previous_p, p = 0, 1
     previous_q, q = 1, 0
+    sign = -1
     while denominator:
         term, remainder = divmod(numerator, denominator)
         previous_p, p = p, term * p + previous_p
         previous_q, q = q, term * q + previous_q
-        yield p, q
+        yield (p, q, sign * remainder) if with_error else (p, q)
+        sign = -sign
         numerator, denominator = denominator, remainder
 
 
-def centered_candidates(length, a, b, max_center):
-    """Enumerate a superset of positive centers X,Y of product solutions."""
-    scale = 4 * max_center**2
+def centered_progressions(length, a, b, max_center):
+    """Yield progressions covering the positive centers of product solutions."""
+    # A power of two at least 4*max_center**2 permits exact shifts.
+    scale_bits = 2 * max_center.bit_length() + 2
+    scale = 1 << scale_bits
     root = scaled_root(length, a, b, scale)
     square_sum = sum(offset**2 for offset in range(length - 1, 0, -2))
+    tighter_bound_start = isqrt(max(0, 2 * square_sum - 1)) + 1
     error_constant = (root // scale + 1) * square_sum
-    fractions = iter(convergents(root, scale))
-    p, q = next(fractions)
-    previous_q, inverse_sign = 0, -1
+    fractions = convergents(root, scale, with_error=True)
+    p, q, upper_error = next(fractions)
+    previous_p, previous_q, inverse_sign = 1, 0, -1
     following = next(fractions, None)
 
-    lower = 1
-    while lower <= max_center:
-        upper = min(2 * lower - 1, max_center)
+    for bits in range(max_center.bit_length()):
+        lower = 1 << bits
+        dyadic_upper = 2 * lower - 1
+        upper = min(dyadic_upper, max_center)
         while following is not None and following[1] <= lower:
-            previous_q = q
+            previous_p, previous_q = p, q
             inverse_sign = -inverse_sign
-            p, q = following
+            p, q, upper_error = following
             following = next(fractions, None)
 
         first = max(lower, length + 1)
-        lower *= 2
         if first > upper:
             continue
 
         # For a solution, p*X - q*Y lies strictly between the linear lower
         # bound and the convex upper bound, whose extrema occur at endpoints.
-        lower_error = p * scale - q * (root + 1)
-        upper_error = p * scale - q * root
+        lower_error = upper_error - q
         bound = error_constant
-        if first**2 >= 2 * square_sum:
+        if first >= tighter_bound_start:
             bound = (2 * error_constant + length - 1) // length
-        cross_min = min(lower_error * first, lower_error * upper) // scale + 1
+        if lower_error >= 0:
+            min_numerator = lower_error << bits if first == lower else lower_error * first
+        elif upper == dyadic_upper:
+            min_numerator = (lower_error << (bits + 1)) - lower_error
+        else:
+            min_numerator = lower_error * upper
+        cross_min = (min_numerator >> scale_bits) + 1
+
+        # Multiply by the square of each endpoint. For the full dyadic
+        # endpoints, expand lower**2 and (2*lower - 1)**2 using shifts.
+        if first == lower:
+            first_quadratic = upper_error << (2 * bits)
+        else:
+            first_quadratic = upper_error * first**2
+        if upper == dyadic_upper:
+            upper_quadratic = (
+                (upper_error << (2 * bits + 2)) - (upper_error << (bits + 2)) + upper_error
+            )
+        else:
+            upper_quadratic = upper_error * upper**2
+        # Divide by scale first. Both endpoints are positive integers.
+        q_bound = q * bound
         cross_max = max(
-            (upper_error * endpoint**2 + q * bound * scale - 1) // (scale * endpoint)
-            for endpoint in (first, upper)
+            (((first_quadratic - 1) >> scale_bits) + q_bound) // first,
+            (((upper_quadratic - 1) >> scale_bits) + q_bound) // upper,
         )
-        # Adjacent convergents have determinant alternating between -1 and 1.
-        inverse = inverse_sign * previous_q
+        # The previous convergent gives a particular solution for each cross product.
         for cross in range(cross_min, cross_max + 1):
-            x0 = first + (inverse * cross - first) % q
+            signed_cross = inverse_sign * cross
+            x = previous_q * signed_cross
+            advance = (first - x + q - 1) // q
+            x0 = x + advance * q
             if x0 > upper:
                 continue
-            y = (p * x0 - cross) // q
-            for x in range(x0, upper + 1, q):
-                yield x, y
-                y += p
+            y0 = previous_p * signed_cross + advance * p
+            yield x0, y0, q, p, (upper - x0) // q + 1
+
+
+def centered_candidates(length, a, b, max_center):
+    """Enumerate a superset of positive centers X,Y of product solutions."""
+    for x, y, step_x, step_y, count in centered_progressions(length, a, b, max_center):
+        for _ in range(count):
+            yield x, y
+            x += step_x
+            y += step_y
+
+
+def product_residue_candidates(length, a, b, max_center):
+    """Check a small-prime product congruence before expanding each progression."""
+    prime = 1009
+    offsets = range(1 - length, length, 2)
+    products = [prod(center + offset for offset in offsets) % prime for center in range(prime)]
+    earlier_products = [b * value % prime for value in products]
+    later_products = [a * value % prime for value in products]
+    for x, y, step_x, step_y, count in centered_progressions(length, a, b, max_center):
+        x_mod, y_mod = x % prime, y % prime
+        step_x_mod, step_y_mod = step_x % prime, step_y % prime
+        residues = []
+        for i in range(min(count, prime)):
+            earlier_residue = (x_mod + i * step_x_mod) % prime
+            later_residue = (y_mod + i * step_y_mod) % prime
+            if earlier_products[earlier_residue] == later_products[later_residue]:
+                residues.append(i)
+        if residues:
+            for base in range(0, count, prime):
+                for residue in residues:
+                    i = base + residue
+                    if i < count:
+                        yield x + i * step_x, y + i * step_y
 
 
 def collisions_at_ratio(length, max_start, min_gap, defects, a, b):
@@ -99,7 +157,7 @@ def collisions_at_ratio(length, max_start, min_gap, defects, a, b):
     period = len(defects)
     center_offset = length + 1
     max_center = 2 * max_start + center_offset
-    for x, y in centered_candidates(length, a, b, max_center):
+    for x, y in product_residue_candidates(length, a, b, max_center):
         if (x - center_offset) % 2 or (y - center_offset) % 2:
             continue
         n = (x - center_offset) // 2

@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29",
+  "updated": "2026-11-29T02:42:24.464Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -8,7 +8,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 4",
       "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
-      "next": "Find a center-aware local or global condition that cuts the 56 surviving classes. Include the zero-product points as controls.",
+      "next": "Determine which surviving lifts recover integral centers with 1 < t < 4^(1/5) and disjoint blocks.",
       "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
       "refs": [
         "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
@@ -24,6 +24,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4"
           ]
+        },
+        {
+          "at": "2026-11-29T02:42:24.322Z",
+          "by": "codex-r4",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The integral-center test at 17 cuts 1,792 lifts modulo eight to 1,664 and retains all 56 projections modulo four. Both zero-product points match surviving local cosets at 17. Their slopes fail the real interval for positive disjoint blocks.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
+            "verify_677_ratio_four_sieve.gp"
+          ]
         }
       ]
     },
@@ -34,7 +45,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 12",
       "scope": "k=5, b/a=12. Refine the surviving Jacobian congruence classes.",
-      "next": "Test one additional good prime or an independent condition on the recovered centers against the 24 surviving classes.",
+      "next": "Test an independent condition on the recovered integral centers against the 1,024 surviving lifts.",
       "check": "Record the prime or condition, the exact survivor counts, and a reproducible check.",
       "refs": [
         "RESEARCH.md#local-restrictions-at-ratio-12",
@@ -50,17 +61,28 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratio-12"
           ]
+        },
+        {
+          "at": "2026-11-29T02:42:24.364Z",
+          "by": "codex-r12",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The integral-center tests at the additional good primes 19 and 43 retain all 1,024 lifts modulo eight, covering all 24 classes modulo four.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratio-12",
+            "verify_677_ratio_twelve_sieve.gp"
+          ]
         }
       ]
     },
     {
       "id": "k5-r2",
-      "state": "ready",
+      "state": "blocked",
       "priority": "high",
       "claim": null,
       "title": "Length 5 · ratio 2",
       "scope": "k=5, b/a=2. Determine which rational points recover positive integral centers.",
-      "next": "Identify the first computable affine quadratic Chabauty constraint using the existing rank-four certificate and overlap control at (4,5).",
+      "next": "Compute the polarization-coordinate equation at 11 for the overlap reduction type. Check its value at (8/7,-822/343) and a nonzero coefficient in the local series.",
       "check": "Give a certified local restriction, or identify a precise unavailable input and a reproducible test for it.",
       "refs": [
         "RESEARCH.md#integral-model-and-affine-chabauty-conditions",
@@ -76,6 +98,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#integral-model-and-affine-chabauty-conditions"
           ]
+        },
+        {
+          "at": "2026-11-29T02:39:08.167Z",
+          "by": "codex-r2",
+          "origin": "internal",
+          "outcome": "blocked",
+          "result": "Certified the six logarithmic differentials and the overlap disk (9,7) at 11. The linear dimension defect is zero. The missing depth-two input is the local-to-global comparison for the polarization coordinate on the Mordell–Weil and cusp-unit data.",
+          "refs": [
+            "RESEARCH.md#integral-model-and-affine-chabauty-conditions",
+            "verify_677_ratio_two_affine_input.gp"
+          ]
         }
       ]
     },
@@ -86,7 +119,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 3/2",
       "scope": "k=5, b/a=3/2. Refine the local class sieve for this ratio.",
-      "next": "Choose a good prime beyond 13 and 19 or add a center-integrality condition to test on the remaining classes.",
+      "next": "Test the recovered-center integrality condition against the 544 lifts and the overlap control.",
       "check": "Show reproducible before and after survivor counts, including a check that an actual point is treated correctly.",
       "refs": [
         "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
@@ -102,6 +135,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratios-6-and-32"
           ]
+        },
+        {
+          "at": "2026-11-29T02:42:24.464Z",
+          "by": "codex-r3-2",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Modulo eight, 544 of 576 lifts pass both 13 and 19. All 544 pass at 89 and still represent all 18 classes modulo four. The overlap with starts (9,10) matches a surviving local coset at all three primes.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
+            "verify_677_reciprocal_ratios.gp"
+          ]
         }
       ]
     },
@@ -112,7 +156,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 6",
       "scope": "k=5, b/a=6. Refine the local class sieve for this ratio.",
-      "next": "Screen one additional good prime beyond 37 using the existing reciprocal-ratio verifier.",
+      "next": "Determine which surviving lifts recover disjoint integral centers, using the overlap as a control.",
       "check": "Report exact survivor counts and keep the known overlapping pair as a positive control.",
       "refs": [
         "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
@@ -128,12 +172,23 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratios-6-and-32"
           ]
+        },
+        {
+          "at": "2026-11-29T02:42:24.420Z",
+          "by": "codex-r6",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Modulo eight, 37 leaves 2,816 of 6,144 lifts and 47 leaves 2,464. All 96 classes modulo four remain represented. The overlap with starts (0,1) matches a surviving local coset at both primes.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
+            "verify_677_reciprocal_ratios.gp"
+          ]
         }
       ]
     },
     {
       "id": "k10-all-pairs",
-      "state": "ready",
+      "state": "closed",
       "priority": "normal",
       "claim": null,
       "title": "Length 10 · all-pairs certificate",
@@ -154,12 +209,23 @@ globalThis.erdos677Queue = {
           "refs": [
             "HANDOFF-NEXT.txt"
           ]
+        },
+        {
+          "at": "2026-11-29T02:42:24.276Z",
+          "by": "codex-handoff",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "Exact search exhausted all 37 defect ratios for n <= 2^23479 and m >= n+10, with no bound on m. No collision occurred. Together with the missing-link bound this excludes every length-ten collision missing one of the 100 links for cutoff 100.",
+          "refs": [
+            "RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link",
+            "verify_677_all_edges.py"
+          ]
         }
       ]
     },
     {
       "id": "uniform-realization",
-      "state": "ready",
+      "state": "closed",
       "priority": "later",
       "claim": null,
       "title": "General lengths · realize the positions jointly",
@@ -170,7 +236,18 @@ globalThis.erdos677Queue = {
         "RESEARCH.md#starting-points-for-new-work",
         "RESEARCH.md#every-defect-class-survives-a-fixed-modulus-test"
       ],
-      "attempts": []
+      "attempts": [
+        {
+          "at": "2026-11-29T02:39:08.126Z",
+          "by": "codex-transport",
+          "origin": "internal",
+          "outcome": "proved",
+          "result": "For fixed k and cutoff, an unbalanced cut of size difference h needs outgoing weight at least c(k,C)(n+1)^(1/k) outside any h shifts from the more numerous side. The proof checks the shift divisibilities, exact centered product limit and fixed-modulus control.",
+          "refs": [
+            "RESEARCH.md#weight-outside-the-principal-shifts-of-an-unbalanced-cut"
+          ]
+        }
+      ]
     },
     {
       "id": "k5-r3",

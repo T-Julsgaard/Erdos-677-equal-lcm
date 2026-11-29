@@ -66,7 +66,21 @@ ff_sieve_count_points(f,p,d) = {
     count;
 };
 
-jac_integral_class_sieve(f,a,b,ts,classes,modulus,p) = {
+ff_sieve_center_control(g,p,r,l,one,a,b,odd,centers) = {
+    my(X=centers[1],Y=centers[2]);
+    require(X%p && a*Y*(Y^2-1)*(Y^2-4)==b*X*(X^2-1)*(X^2-4),
+        "expected a finite integral center control");
+    my(t=Mod(Y/X,p), z=2*(a*t^5-b)*X^2-5*(a*t^3-b));
+    my(P=jac_point_odd(one*lift(t),one*lift(z),r,l), neg=[x,-3*a*l^2]);
+    jac_mul(g,jac_add(g,P,neg),odd);
+};
+
+jac_lifts_mod_eight(classes,rank) = {
+    my(higher=vector(2^rank,j,jac_coefficient_bits(j-1,rank)));
+    concat(apply(c->apply(h->c+4*h,higher),classes));
+};
+
+jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
     require(p>5 && poldisc(f)%p && pollead(f)%p,"expected good reduction");
     my(N=subst(hyperellcharpoly(Mod(1,p)*f),x,1));
     my(C1=ff_sieve_count_points(f,p,1),C2=ff_sieve_count_points(f,p,2));
@@ -80,5 +94,14 @@ jac_integral_class_sieve(f,a,b,ts,classes,modulus,p) = {
     my(allow=ff_sieve_integral_images(g,p,r,l,one,a,b,odd));
     my(allowed=Set(concat(apply(D->apply(K->ff_sieve_key(jac_add(g,D,K),one,d),kernel),allow))));
     my(mults=apply(D->vector(modulus,j,jac_mul(g,D,j-1)),G));
-    select(c->setsearch(allowed,ff_sieve_key(ff_sieve_sum(g,mults,c),one,d)),classes);
+    my(kept=select(c->setsearch(allowed,ff_sieve_key(ff_sieve_sum(g,mults,c),one,d)),classes));
+    if(#controls,
+        my(keys=Set(apply(c->ff_sieve_key(ff_sieve_sum(g,mults,c),one,d),kept)));
+        for(i=1,#controls,
+            my(P=ff_sieve_center_control(g,p,r,l,one,a,b,odd,controls[i]));
+            require(sum(j=1,#kernel,setsearch(keys,ff_sieve_key(jac_add(g,P,kernel[j]),one,d))>0),
+                "integral center control missed the surviving cosets");
+        );
+    );
+    kept;
 };
