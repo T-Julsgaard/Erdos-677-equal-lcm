@@ -14,13 +14,13 @@ At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-de
 
 The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision.
 
-The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2$ and $6$ remain open at length five.
+The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratio $2$ remains open at length five.
 
 The [ratio-four proof](RESEARCH.md#exclusion-of-product-ratio-4-at-length-five) rules out product ratio $4$ even for overlapping length-five blocks. It combines a genus-two logarithm bound, lattice reduction and exact centered search.
 
 The [ratio-twelve proof](RESEARCH.md#exclusion-of-product-ratio-12-for-equal-lcms-at-length-five) reduces the product equation to the overlap with centers $(5,8)$. Its two block LCMs differ.
 
-The [ratio-three-halves proof](RESEARCH.md#exclusion-of-product-ratio-32-for-disjoint-blocks-at-length-five) leaves only centers $(12,13)$, an overlap with common LCM $60060$. At ratio $6$, the [checks at 3 and at good primes](RESEARCH.md#local-restrictions-at-ratios-6-and-32) leave 96 classes modulo four.
+The [ratio-three-halves proof](RESEARCH.md#exclusion-of-product-ratio-32-for-disjoint-blocks-at-length-five) leaves only centers $(12,13)$, an overlap with common LCM $60060$. The [ratio-six proof](RESEARCH.md#exclusion-of-product-ratio-6-for-disjoint-blocks-at-length-five) leaves only the overlaps with centers $(3,4)$ and $(5,7)$.
 
 The [perfect-power argument](RESEARCH.md#product-ratios-that-are-perfect-powers) rules out ratio $8$ at length nine, four ratios at length ten, and all other eligible perfect-power cases through length thirty. Run `python verify_677_power_ratios.py` to reproduce these exclusions.
 

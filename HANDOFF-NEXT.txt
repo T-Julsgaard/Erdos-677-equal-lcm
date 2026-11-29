@@ -1,8 +1,8 @@
 Erdős #677 handoff completion, 29 November 2026
 
 The general problem remains open. Disjoint length-five collisions are
-excluded at ratios 3, 4/3, 4, 12 and 3/2. The open length-five ratios
-are 2 and 6. Length six is excluded. At length nine, commit 7c30f5c
+excluded at ratios 3, 4/3, 4, 6, 12 and 3/2. The open length-five ratio
+is 2. Length six is excluded. At length nine, commit 7c30f5c
 requires a prime-power link at all 81 position pairs, with maximal
 powers greater than 100. The bound and exact search covered all 31
 ratios through earlier start 2^14832.
@@ -193,3 +193,22 @@ in RESEARCH.md. Replay with PARI/GP and python-flint 0.9.0.
   gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_halves_height.gp
   python -B verify_677_ratio_three_halves_lattice.py --workers 12 --matrix-out tmp/ratio-three-halves-lattice.gp
   gp -q tmp/ratio-three-halves-lattice.gp verify_677_ratio_three_halves_lattice.gp
+
+Exclusion of ratio six for disjoint length-five blocks
+======================================================
+
+The equation F(Y) = 6 F(X) with Y > X >= 3 has only the overlaps
+(X,Y) = (3,4) and (5,7). The first gives starts (0,1) and common
+LCM 60. The second gives starts (2,4) and LCMs 420 and 2520.
+
+The initial cutoff is log X < 2^7050. The verified lattice length
+is at least 2^4814, forcing X < 2^9049 for X >= 32. The exact search
+through X = 2^48000 has unrestricted later center and therefore
+covers the full positive product equation.
+
+See "Exclusion of product ratio 6 for disjoint blocks at length five"
+in RESEARCH.md. Replay with PARI/GP and python-flint 0.9.0.
+
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_six_height.gp
+  python -B verify_677_ratio_six_lattice.py --workers 12 --matrix-out tmp/ratio-six-lattice.gp
+  gp -q tmp/ratio-six-lattice.gp verify_677_ratio_six_lattice.gp
