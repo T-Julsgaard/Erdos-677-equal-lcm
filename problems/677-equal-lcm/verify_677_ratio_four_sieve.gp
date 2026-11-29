@@ -7,16 +7,6 @@ ratio_four_verify_index(f,ts,q,primes) = {
     require(matrank(Mod(Mat(rows),q))==#ts+1,"the reductions do not certify the claimed index");
 };
 
-ratio_four_verify_fifth(f) = {
-    my([g,base,G]=ratio_four_basis(f),r=Mod(y,subst(f,x,y)/9));
-    my(l=subst(deriv(f,x),x,r));
-    require(subst(f,x,1)==81,"wrong ordinate for the additional Jacobian generator");
-    my(H=jac_add(g,jac_point_odd(1,9,r,l),jac_neg(base)));
-    my(D=jac_neg(G[1]));
-    for(i=2,#G,D=jac_add(g,D,G[i]));
-    require(jac_mul(g,H,5)==D,"wrong fifth-division relation");
-};
-
 {four_slopes=certificates[3][5]/genus2_model(1,4)[1];
 my(controls=[[1,2],[1,-2]]);
 for(i=1,#controls,
@@ -43,7 +33,7 @@ require(Set(apply(c->c%8,four_classes_16))==Set(four_classes_8),
     "unexpected projection modulo eight");
 print("Ratio four modulo sixteen at ",primes,": ",counts," survivors, covering all 1664 classes modulo eight.");
 
-ratio_four_verify_fifth(four_sextic);
+ratio_four_enlarged_basis(four_sextic);
 four_extended_slopes=concat([1],four_slopes[2..#four_slopes]);
 ratio_four_verify_index(four_sextic,four_extended_slopes,3,[17,29,41,47,67]);
 ratio_four_verify_index(four_sextic,four_extended_slopes,5,[13,29,31,37,47]);

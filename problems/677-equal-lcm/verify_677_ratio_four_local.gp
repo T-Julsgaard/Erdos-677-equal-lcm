@@ -8,6 +8,17 @@ ratio_four_basis(f) = {
     jac_collision_basis(f,entry);
 };
 
+ratio_four_enlarged_basis(f) = {
+    my([g,base,G]=ratio_four_basis(f),r=Mod(y,subst(f,x,y)/9));
+    my(l=subst(deriv(f,x),x,r));
+    require(subst(f,x,1)==81,"wrong ordinate for the additional Jacobian generator");
+    my(H=jac_add(g,jac_point_odd(1,9,r,l),jac_neg(base)));
+    my(D=jac_neg(G[1]));
+    for(i=2,#G,D=jac_add(g,D,G[i]));
+    require(jac_mul(g,H,5)==D,"wrong fifth-division relation");
+    [g,base,concat([H],G[2..#G])];
+};
+
 ratio_four_parities() = jac_parities([2,4,13],5);
 
 ratio_four_disks_3(f) = {

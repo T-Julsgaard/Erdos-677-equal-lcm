@@ -46,6 +46,24 @@ The points (t,z) = (2,36) and (-2,-12) lift to centers (1,2) and (1,-2).
 They match surviving local cosets at 17 and have slopes outside the
 real interval required for positive disjoint blocks.
 
+Effective upper bound at length five
+
+The five open ratios now have an effective finiteness proof using a
+linear form in Abelian logarithms at the real cusp. The required
+archimedean integral is nonzero and bounded by 3/(a X^2) for X >= 32.
+For ratio 4 the Kummer certificate gives trivial Jacobian torsion,
+canonical height pairing greater than 1/4 in the listed basis, and
+subgroup covolume less than 4, using base-two heights. Run the height
+verifier from this directory.
+
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_four_local.gp verify_677_ratio_four_height.gp
+
+The period estimates certify a bound of 120 on each entry of the
+period matrix and 2^40 on the inverse real matrix norm. The next stage
+needs a numerical constant in the Abelian-logarithm lower bound.
+The proof establishes effectivity and the sieve retains classes at
+each open ratio.
+
 Other length-five queue results
 
 Ratio 12 now has a verified sieve. Of 256 coefficient vectors modulo

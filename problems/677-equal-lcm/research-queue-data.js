@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T13:39:13.839Z",
+  "updated": "2026-11-29T13:51:44.625Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -8,7 +8,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 4",
       "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
-      "next": "Establish an effective earlier-start cutoff from the rank certificate and the archimedean logarithm at the real cusp, then determine whether its constants admit a practical exact search.",
+      "next": "Evaluate a numerical constant for the Philippon–Waldschmidt lower bound on the fixed ratio-four logarithms, and insert it into the cutoff formula.",
       "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
       "refs": [
         "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
@@ -56,6 +56,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#joint-good-reduction-conditions-at-ratio-4",
             "verify_677_ratio_four_mixed_sieve.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T13:51:44.625Z",
+          "by": "codex-r4-height",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The real cusp and certified Jacobian ranks give an effective earlier-start bound for all five open length-five ratios. At ratio 4 the height verifier certifies trivial torsion, a height pairing lower bound of 1/4, subgroup covolume below 4, and inverse real period matrix norm below 2^40.",
+          "refs": [
+            "RESEARCH.md#effective-finiteness-for-the-five-open-ratios",
+            "verify_677_ratio_four_height.gp"
           ]
         }
       ]

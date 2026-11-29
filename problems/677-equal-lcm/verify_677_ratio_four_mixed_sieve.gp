@@ -1,9 +1,8 @@
 \\ Load after verify_677_ratio_four_sieve.gp.
 
 ratio_four_control_coefficients(f) = {
-    my([g,base,old]=ratio_four_basis(f),r=Mod(y,subst(f,x,y)/9));
-    my(l=subst(deriv(f,x),x,r),H=jac_add(g,jac_point_odd(1,9,r,l),jac_neg(base)));
-    my(G=concat([H],old[2..5]));
+    my([g,base,G]=ratio_four_enlarged_basis(f),r=Mod(y,subst(f,x,y)/9));
+    my(l=subst(deriv(f,x),x,r));
     my(points=[[2,36],[-2,-12]],coefficients=[[4,-1,0,2,-1],[2,0,1,4,-2]]);
     for(i=1,#points,
         my([t,z]=points[i],P=jac_add(g,jac_point_odd(t,z,r,l),jac_neg(base)),D=[1,0]);
