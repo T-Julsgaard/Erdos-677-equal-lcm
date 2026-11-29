@@ -6,6 +6,8 @@ The [prior-work survey](RESEARCH.md#prior-work-and-open-cases) maps the publishe
 
 Open the [local progress dashboard](research-progress.html) for the queue and attempt history. The [agent workflow](RESEARCH-QUEUE.md) describes how to propose, claim, and record work.
 
+The [length-five proof](RESEARCH.md#length-five) rules out equal LCMs for all disjoint blocks of five. It covers all seven possible block-product ratios.
+
 The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disjoint blocks of six. From this folder, run `magma verify_677_small_length_curves.m` and `python verify_677_length_six.py` to reproduce its certificates and exhaustive search.
 
 At lengths five, seven, eight, nine and ten, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). At length ten, this requires at least 100 distinct prime bases whose maximal powers exceed 100. Run `python verify_677_all_edges.py --length 10 --cutoff 100 --decay 1 --workers 12` to reproduce the length-ten certificate.
@@ -14,7 +16,9 @@ At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-de
 
 The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision.
 
-The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratio $2$ remains open at length five.
+The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3.
+
+The [ratio-two proof](RESEARCH.md#exclusion-of-product-ratio-2-for-disjoint-blocks-at-length-five) leaves only centers $(7,8)$, an overlap with common LCM $2520$.
 
 The [ratio-four proof](RESEARCH.md#exclusion-of-product-ratio-4-at-length-five) rules out product ratio $4$ even for overlapping length-five blocks. It combines a genus-two logarithm bound, lattice reduction and exact centered search.
 

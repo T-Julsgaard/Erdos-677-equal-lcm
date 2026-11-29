@@ -1,8 +1,9 @@
 Erdős #677 handoff completion, 29 November 2026
 
-The general problem remains open. Disjoint length-five collisions are
-excluded at ratios 3, 4/3, 4, 6, 12 and 3/2. The open length-five ratio
-is 2. Length six is excluded. At length nine, commit 7c30f5c
+The general problem remains open. The disjoint length-five case is
+complete in this repository. The proof at RESEARCH.md#length-five
+lists all seven possible product ratios and their certificates.
+Length six is also excluded. At length nine, commit 7c30f5c
 requires a prime-power link at all 81 position pairs, with maximal
 powers greater than 100. The bound and exact search covered all 31
 ratios through earlier start 2^14832.
@@ -104,7 +105,7 @@ cosets at each good prime. Replay with:
 
 At ratio 2 the logarithmic differential basis and the overlap with
 starts (4,5) are certified at 11. The overlap lies in disk (9,7).
-The depth-two polarization equation is the remaining dependency.
+This alternative approach still needs the depth-two polarization equation.
 See the affine Chabauty section in RESEARCH.md for the input verifier.
 
 Length-ten all-pairs certificate
@@ -212,3 +213,22 @@ in RESEARCH.md. Replay with PARI/GP and python-flint 0.9.0.
   gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_six_height.gp
   python -B verify_677_ratio_six_lattice.py --workers 12 --matrix-out tmp/ratio-six-lattice.gp
   gp -q tmp/ratio-six-lattice.gp verify_677_ratio_six_lattice.gp
+
+Exclusion of ratio two for disjoint length-five blocks
+======================================================
+
+The equation F(Y) = 2 F(X) for Y > X >= 3 has only the overlap
+(X,Y) = (7,8), with starts (4,5) and common LCM 2520. The certified
+height and logarithm bound gives log X < 2^4300. An exact lattice
+minimum of 2^2856 or greater forces X < 2^3904 for X >= 32. The
+exact search through 2^48000 has unrestricted later center.
+
+All 33 integral pieces were enclosed with python-flint 0.9.0. The
+height and lattice certificates passed in PARI/GP 2.19.1. The
+length-five completion check enumerated the defect period, replayed
+the ratio-three local obstruction and the ratio-4/3 dyadic Chabauty
+proof, and rechecked the other four exact lattice certificates.
+
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_two_height.gp
+  python -B verify_677_ratio_two_lattice.py --workers 12 --matrix-out tmp/ratio-two-lattice.gp
+  gp -q tmp/ratio-two-lattice.gp verify_677_ratio_two_lattice.gp

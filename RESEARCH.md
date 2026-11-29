@@ -1,6 +1,6 @@
 # Erdős Problem #677 · Equal least common multiples
 
-Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The proof below rules out all collisions at length six. The general question remains open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
+Let $M_k(n)=\operatorname{lcm}(n+1,\ldots,n+k)$ for $n\ge 0$ and $k\ge 1$. The question is whether $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. Lengths one and two have strictly increasing LCMs. Danesh and Bianchetti rule out adjacent blocks and lengths three and four. They reduce length five to seven genus-two curves, with a bounded rational-point search, and exclude configurations with at most two active sites at lengths five and six. The proofs below rule out all disjoint collisions at lengths five and six. The general question remains open. [Erdős’s 1979 article, item 2](https://www.renyi.hu/~p_erdos/1979-22.pdf) · [Erdős Problems #677](https://www.erdosproblems.com/677) · [Danesh and Bianchetti, §§5–6 and 9](https://ijmttjournal.org/archive/IJMTT-V72I9P101)
 
 ## Prior work and open cases
 
@@ -12,7 +12,7 @@ Survey checked 29 November 2026. We use $d=m-n$, $P_k(n)=\prod_{i=1}^k(n+i)$, an
 | All $k$, $d=k$ | Danesh–Bianchetti Theorem 19 excludes the adjacent case. Sylvester–Schur handles the large starts, with their prime-free bound covering the rest. [Paper, §6.1](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=22) |
 | $k=3$ | Danesh–Bianchetti Theorem 20 certifies four Thue equations with PARI/GP. The only repeated LCM for increasing starts is $M_3(2)=M_3(3)=60$, an overlap. A separate Lean proof route is recorded below. [Paper, §6.2](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=22) |
 | $k=4$ | The defect forces $P_4(m)=3P_4(n)$. Ponnudurai classified the positive solutions of the quartic product equation, yielding starts $(1,2)$ and $(4,6)$. The first is an LCM overlap. At $(4,6)$ the required defect residues fail. Left to Solve also has a Lean proof for disjoint blocks. [Ponnudurai (1975)](https://doi.org/10.1112/jlms/s2-10.2.232) · [Danesh–Bianchetti, Theorem 21](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=23) · [Left to Solve R2](https://github.com/lefttosolve2/open-math-agents/pull/36580) |
-| $k=5$ | The published reduction gives seven genus-two curves and an exact exclusion of the at-most-two-active-site regime. Its rational-point search reaches naive height $100{,}000$ and finds four carry-compatible pairs, all overlapping. Our repository excludes ratios $3$, $4/3$, $6$, $12$ and $3/2$ for disjoint blocks and excludes product ratio $4$ even for overlapping blocks. The remaining ratio is $2$. [Paper, §6.4 and Table 4](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=23) · [Our length-five work](#length-five) |
+| $k=5$ | The published reduction gives seven genus-two curves and an exact exclusion of the at-most-two-active-site regime. Its rational-point search reaches naive height $100{,}000$ and finds four carry-compatible pairs, all overlapping. The proofs below exclude all seven ratios for disjoint blocks. [Paper, §6.4 and Table 4](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=23) · [Our length-five work](#length-five) |
 | $k=6$ | Danesh–Bianchetti and Erdős Problem a Day both reached the four elliptic curves for ratios $2,5/2,5,10$. Our repository closes the disjoint case with certified elliptic-logarithm and lattice bounds followed by exact search. The four-curve reduction has public precedent. [Paper, §8.2](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=30) · [Public attempt](https://www.erdosproblemaday.com/day/677-lcm-bridge) · [Our length-six proof](#length-six) |
 | $k\ge7$ | The general range remains open. The repository has exact search ranges, structural exclusions, and restrictions for specific lengths and ratios. [Centered searches](#continued-fraction-search-for-lengths-five-through-twelve) · [Prime-power links](#every-pair-of-entries-needs-a-prime-power-link) · [Perfect-power ratios](#product-ratios-that-are-perfect-powers) |
 
@@ -42,7 +42,7 @@ Survey checked 29 November 2026. We use $d=m-n$, $P_k(n)=\prod_{i=1}^k(n+i)$, an
 
 ### Starting points for new work
 
-1. **Length five.** Start from the existing [Jacobians and survivor classes](#exact-ranks-for-the-six-s6-sextics) and [certificate checkpoint](HANDOFF-NEXT.txt). The lattice reductions close ratios $4$, $6$, $12$ and $3/2$. A length-five exclusion needs a complete argument for at least one surviving ratio, including the square and integrality conditions on the recovered centers. At ratio $4$ the zero-product controls pass the congruences and fall outside the domain of the final product-equation exclusion. The repository proves that the 3-adic 2-primary quotient stabilizes modulo four for ratios $3,6,12,3/2$, so raising the power of 2 in that quotient alone gives no finer sieve. [Ratio-four exclusion](#exclusion-of-product-ratio-4-at-length-five) · [Ratio-twelve exclusion](#exclusion-of-product-ratio-12-for-equal-lcms-at-length-five) · [Ratio-three-halves exclusion](#exclusion-of-product-ratio-32-for-disjoint-blocks-at-length-five) · [Ratio-six exclusion](#exclusion-of-product-ratio-6-for-disjoint-blocks-at-length-five) · [3-adic stabilization](#the-3-adic-quotient-stabilizes-modulo-four-when-v_3ab1)
+1. **Methods from length five.** The complete [length-five proof](#length-five) uses local obstructions at ratio $3$, dyadic Chabauty at ratio $4/3$, and real cusp logarithms followed by lattice reduction and exact search at the other five ratios. The [3-adic stabilization proof](#the-3-adic-quotient-stabilizes-modulo-four-when-v_3ab1) bounds the precision needed for those 3-adic Jacobian quotients, and the [certificate handoff](HANDOFF-NEXT.txt) lists the checks.
 2. **Fixed-length search.** Check the earlier-start bounds, the unrestricted later start, and any gap ranges already certified. The centered search covers $5\le k\le12$ through $n=10^{250}$. The degree-bound calculation uses a further exact check through $10^{700}$. At length ten the exact search through $2^{23479}$ completes the all-pairs certificate. [Centered bounds](#continued-fraction-search-for-lengths-five-through-twelve) · [Degree bounds](#bounds-on-the-number-of-low-degree-entries) · [Length-ten certificate](#every-pair-of-entries-needs-a-prime-power-link)
 3. **General lengths.** A useful advance would strengthen the published three-site or gap bounds, rule out a specified transport configuration while imposing the centered product equation, or turn the approximation estimates into a uniform obstruction. Our fixed-modulus CRT result shows that arbitrary starts with prescribed defect residues can share any specified finite divisor of their LCMs. A sieve based on that data alone needs an additional condition. [Three-site reduction](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=17) · [Fixed-modulus obstruction](#every-defect-class-survives-a-fixed-modulus-test) · [Transport constraints in this repo](#every-entry-needs-two-distinct-prime-power-links)
 
@@ -59,6 +59,18 @@ The same proof gives the exponent $1/\theta$ with any theorem guaranteeing a pri
 ## Arithmetic of the curves at lengths five and six
 
 ### Length five
+
+For all integers $n\ge0$ and $m\ge n+5$, one has $M_5(n)\ne M_5(m)$. Only the primes 2 and 3 can contribute to the defect $D_5(n)=P_5(n)/M_5(n)$, since two entries divisible by a common prime are at distance at most four. For each prime $p$, the exponent of $p$ in the defect is $\sum_{j\ge1}\max(0,N_{p^j}-1)$, where $N_{p^j}$ counts entries divisible by $p^j$. Terms with $p^j>4$ vanish. Thus the defect has period dividing 12. The values at starts $0,\ldots,11$ are $2,12,6,8,6,12,2,24,6,4,6,24$. The greater-than-one ratios of these values are exactly those below. In an LCM collision the strictly increasing block product forces $P_5(m)/P_5(n)=D_5(m)/D_5(n)>1$.
+
+| Product ratio | Certificate and result |
+| ---: | --- |
+| $2$ | [Archimedean lattice and exact search](#exclusion-of-product-ratio-2-for-disjoint-blocks-at-length-five) leave the overlap $(X,Y)=(7,8)$. |
+| $3/2$ | [Archimedean lattice and exact search](#exclusion-of-product-ratio-32-for-disjoint-blocks-at-length-five) leave the overlap $(12,13)$. |
+| $4/3$ | [Local descent and dyadic Chabauty](#exclusion-of-product-ratio-43-at-length-five) exclude every disjoint lift. |
+| $3$ | [Local modulo-four obstruction](#exclusion-of-product-ratio-3-at-length-five) excludes every disjoint collision. |
+| $4$ | [Archimedean lattice and exact search](#exclusion-of-product-ratio-4-at-length-five) exclude every positive product solution. |
+| $6$ | [Archimedean lattice and exact search](#exclusion-of-product-ratio-6-for-disjoint-blocks-at-length-five) leave the overlaps $(3,4)$ and $(5,7)$. |
+| $12$ | [Archimedean lattice and exact search](#exclusion-of-product-ratio-12-for-equal-lcms-at-length-five) leave the overlap $(5,8)$, whose LCMs differ. |
 
 Use centers $X=n+3$ and $Y=m+3$. The block product is $F(X)=X(X^2-1)(X^2-4)$. For an LCM collision the ratio $F(Y)/F(X)=b/a$ is the reduced ratio of the later defect to the earlier defect. With $t=Y/X$ and $U=X^2$, the product equation becomes
 
@@ -312,7 +324,7 @@ For this rank-four curve the dimension defect of the linear method is zero. The 
 
 #### Effective finiteness for five length-five ratios
 
-For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The ratio-four, ratio-six, ratio-twelve and ratio-three-halves cases below have numerical cutoffs. The logarithm constants for ratio two still need to be evaluated. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
+For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The case-specific certificates below give a numerical cutoff for each ratio. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
 
 Put $\alpha=(b/a)^{1/5}$, $A(s)=as^5-b$, $B(s)=5(as^3-b)$ and $C(s)=4(as-b)$. For a product solution with $Y>X\ge32$, the factors $1-X^{-2}$ and $1-4X^{-2}$ in $F(X)/X^5$ are increasing, so $1<t=Y/X<\alpha<2$. The quadratic equation in $X^2$ gives
 
@@ -340,7 +352,7 @@ For an explicit expression in these constants, put $p_0=2r+11$ and take $I_0\ge 
 
 $$\bigl(\log(c_3s)\bigr)^{p_0}\le 2^{p_0-1}\bigl((\log c_3)^{p_0}+p_0^{p_0}s\bigr).$$
 
-Set $K=\max(1,\log(3I_0/a))+2^{p_0-1}c_2((\log c_3)^{p_0}+p_0^{p_0})$. With $s=\sqrt{1+\log X}$, the preceding inequality implies $2\log X<K\sqrt{1+\log X}$, hence $\log X<K^2/2$ for $X\ge32$. A certified finite search to a numerical cutoff, or a tighter bound obtained by lattice reduction, is still required to decide the open ratios. [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
+Set $K=\max(1,\log(3I_0/a))+2^{p_0-1}c_2((\log c_3)^{p_0}+p_0^{p_0})$. With $s=\sqrt{1+\log X}$, the preceding inequality implies $2\log X<K\sqrt{1+\log X}$, hence $\log X<K^2/2$ for $X\ge32$. The case-specific lattice bounds below bring the cutoffs within the exact centered search range. [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
 
 #### Certified height data for ratio $4$
 
@@ -618,6 +630,47 @@ Run the height verifier above, then replay the lattice verification with python-
 ~~~powershell
 python -B verify_677_ratio_six_lattice.py --workers 12 --matrix-out tmp/ratio-six-lattice.gp
 gp -q tmp/ratio-six-lattice.gp verify_677_ratio_six_lattice.gp
+~~~
+
+#### Numerical cutoff at ratio $2$
+
+The sextic is $f(t)=9t^6+32t^5-100t^3+32t+36$. The [height verifier](verify_677_ratio_two_height.gp) checks Flynn's duplication forms against exact doubling for the positive-ordinate generators at $-4,-16/5,-1$ and the infinity difference. The duplication coefficient sums are below $2^{30}$, and the lower-bound certificate has multiplier norm below $2^{152}$. Telescoping the bounds along powers of two gives $h_K-51\le\widehat h_K\le h_K+10$ in binary heights. At the good primes $7$ and $17$ the Jacobian orders are $143$ and $372$. Coprimality and the cross-prime reduction tests give trivial rational torsion.
+
+In that generator order the columns of
+$$U=\begin{pmatrix}
+0&0&0&1\\
+0&0&1&1\\
+-1&1&2&2\\
+1&0&-1&-1
+\end{pmatrix}$$
+give a unimodular basis change. The interval height pairing is greater than $\operatorname{Id}$. Adding the maximum row sum of the error matrix to the diagonal of the midpoint gives a positive-definite upper matrix of determinant below $25$, hence subgroup covolume below $5$. The nonzero Kummer quartic has at most $4(2^{53}+1)^3<2^{162}$ zeros in the integer coordinate box for naive binary height $52$. The positive-multiple argument gives a minimum nonzero height-vector length greater than $2^{-162}$. Disjoint cubes of side $2^{-162}/\sqrt4$ around lattice points then give $I<5\cdot4^2\cdot2^{4\cdot162}<2^{655}$. For the point $D$ from a product solution, $\widehat h_K(D)\le3\log_2X+19$. The maximum absolute row sum of $U$ is six, so the coefficients of $ID$ in the original generators satisfy $|a_i|<2^3I\sqrt{3\log_2 X+19}$.
+
+The branch disks have radius $10^{-3}$ and centers
+$$(-2494-1039i,-2494+1039i,-413-502i,-413+502i,1130-128i,1130+128i)/1000.$$
+The projection $\operatorname{Re}t+\operatorname{Im}t$ puts them in increasing order with gaps above $1/4$. Their chain periods form a homology basis by the same intersection calculation as at ratio four. The periods of $dt/z$ have magnitude below $4\pi/(3(1/4)^2)<68$. The branch points have magnitude below three, so the periods of $t\,dt/z$ have magnitude below $256$. The Hodge form exceeds $(3/209)\operatorname{Id}$ by integration on the unit disk. The adjugate bound used at ratio four now gives inverse real period-matrix row sums below $2^{41}$.
+
+The conjugate pairs have imaginary part magnitudes above $1,1/2,1/8$, so $\sqrt f>1/6$ on the real line. For $|t|\ge6$ the inequality $\sqrt f\ge3(|t|/2)^3$ makes the two tails smaller than one in each coordinate. With $R(t)=\int_t^\infty(1,u)^T\,du/\sqrt{f(u)}$, the positive-ordinate generators have logs $-R(t)$, the infinity difference has log $-R(-\infty)$, and the cusp at $\alpha=2^{1/5}$ has log $R(\alpha)-R(-\infty)$. These use the real sheets and the paths described at ratio $3/2$. Each coordinate has magnitude below $12\cdot6\cdot6+2<512$. The first and third chain periods are purely imaginary by conjugation. Put $p=\operatorname{Re}\pi_2$ and $q=\operatorname{Re}\pi_4$. The raw period coefficients are smaller than $2^{56}I\sqrt{3\log_2 X+19}$ by the inverse period bound and $1+4\cdot2^3\cdot512+512<2^{15}$. Doubling the real-part identity gives seven fixed logarithms, including the two periods $2p,2q$.
+
+The Flynn comparison uses multiplier $144$, square coefficient sums below $2^{27}$ and reverse linear sums below $2^8$. Thus $h_{\rm F}-\widehat h_{\rm F}<116$ and $\widehat h_{\rm F}=2(\log 2)\widehat h_K$. The fixed generators have naive Kummer heights below $9$. The cusp tangent class has naive Kummer height below $20$ and the infinity difference has height at most $8$. The relation $2S=[2Q-\infty_+-\infty_-]+G_4$ and the height-pairing inequality give cusp canonical Flynn height below $(20+10+8+10)\log 2<64$. All fixed canonical heights are below $64$. The analytic Kummer error is $[-10\log 2,51\log 2]$ around the Appell–Humbert form $q_H$. The Flynn comparison changes the error around $2q_H$ to $[-28\log 2,115.5\log 2]$. The Hodge bound gives $2q_H\le2\pi(209/3)\|z\|^2<512\|z\|^2$. After multiplying the entire lift by $e^{28}$ one can take $H^+(R)=2^{11}R^2+144$ and $H^-=0$.
+
+Apply Vogler's Theorem 1.6 with $k=7$, $D=5$ by Eisenstein for $x^5-2$, $E=e$, $\log V_i=2^{33}$ and $\log B=2048+\log(1+\log X)$. The fixed logarithm norms are below $2^{10}$ and $h(J)=\log100$. The coefficient bounds and the verifier give the required height inequalities. The table in Theorem 1.6 gives $C_1\le 2.1\cdot10^{1102}<2^{3665}$, so $C_1D^{30}(\log V_i)^{14}<2^{4200}$. Applying the theorem to the nonzero first coordinate of the doubled identity yields
+$$2\log X<\log(6I)+2^{4200}(\log B)(\log\log B)^{15}.$$
+If $x=\log X\ge2^{4300}$ and $t=\log x$, then $t\ge2150$ and $\log B<2t$. The ratio $2t(\log(2t))^{15}e^{-t}$ decreases there. At the actual endpoint $t=4300\log 2$, use $2t<2^{14}$ and $\log(2t)<2^4$. Thus the second term divided by $x$ is below $2^{4274-4300}$, while $\log(6I)<658$. This contradicts the inequality. Hence $\log X<2^{4300}$, giving $|a_i|<2^{2810}$ for $X\ge32$. [Vogler, Theorem 1.6 and Chapters 7–8](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
+
+#### Exclusion of product ratio $2$ for disjoint blocks at length five
+
+The [integral verifier](verify_677_ratio_two_lattice.py) encloses both period projections directly. For the two real half-lines it uses $t=\sigma v/(1-v)$ for $\sigma=\pm1$ and $0\le v\le1$. The differential numerators are $1-v$ and $\sigma v$, with common denominator $3\sqrt{\prod_{j=1}^6(\sigma v-r_j(1-v))}$. The real integrals split at the generator and cusp slopes. The complex periods use the two endpoint substitutions from ratio four with leading square root three. The interval integrator certifies all 33 pieces using ball arithmetic and Cauchy bounds for the omitted Taylor tails.
+
+The verifier certifies $\|(p,q)^{-1}\|_\infty<16$ and the unique floors of the four normalized generator logarithms and the normalized cusp logarithm at scale $C=2^{10000}$. The two period offsets give a lattice of dimension seven. For a solution with $X\ge32$, the first five coordinates of its nonzero lattice vector are the four $a_i$ and $-I$, each of magnitude below $2^{2810}$. Each of the last two coordinates has rounding error below $10\cdot2^{2810}$, giving total Euclidean error below $2^{2815}$.
+
+The [exact PARI check](verify_677_ratio_two_lattice.gp) certifies a minimum nonzero lattice length of at least $2^{2856}$. Subtracting the error gives $\|C(p,q)^{-1}I\int_Q^P\omega\|_2>2^{2855}$. The cusp estimate and inverse period bound give an upper bound of $256CI/X^2$, so $X<2^{3904}$. The exact centered search through $X=2^{48000}$ with unrestricted $Y>X$ covers that range and $3\le X<32$. The sole pair is $(X,Y)=(7,8)$, with starts $(4,5)$ and common LCM $2520$. The blocks overlap, excluding ratio two for disjoint blocks.
+
+Replay with PARI/GP and python-flint 0.9.0.
+
+~~~powershell
+gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_two_height.gp
+python -B verify_677_ratio_two_lattice.py --workers 12 --matrix-out tmp/ratio-two-lattice.gp
+gp -q tmp/ratio-two-lattice.gp verify_677_ratio_two_lattice.gp
 ~~~
 
 #### Elliptic covers for the ratio $4/3$
