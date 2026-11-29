@@ -29,7 +29,22 @@ jobs:
           node gen_certificate.mjs
           git diff --exit-code Erdos45/Certificate.lean
 
-      - name: Build the proof
+      - name: Start a memory log
+        run: |
+          nohup bash -c 'while true; do
+            echo "$(date +%T) $(free -m | awk "/Mem:/ {print \"used=\"\$3\"MB avail=\"\$7\"MB\"}")" \
+              "$(ps -eo rss=,comm= --sort=-rss | head -1)"; sleep 15; done' > /tmp/mem.log 2>&1 &
+
+      - name: Build the definitions and soundness proofs
+        run: time lake build Erdos45.Lower Erdos45.Upper
+
+      - name: Check every integer below 332640
+        run: time lake build Erdos45.LowerCheck
+
+      - name: Replay the decision tree at 332640
+        run: time lake build Erdos45.UpperCheck
+
+      - name: Build the main theorems
         run: time lake build
 
       - name: List axioms
@@ -37,3 +52,7 @@ jobs:
           lake env lean CheckAxioms.lean | tee axioms.txt
           if grep -q sorryAx axioms.txt; then echo "The proof uses sorry"; exit 1; fi
           grep -q "Lean.ofReduceBool" axioms.txt
+
+      - name: Show the memory log
+        if: always()
+        run: tail -n 80 /tmp/mem.log
