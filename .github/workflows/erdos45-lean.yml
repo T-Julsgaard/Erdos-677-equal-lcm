@@ -35,6 +35,13 @@ jobs:
             echo "$(date +%T) $(free -m | awk "/Mem:/ {print \"used=\"\$3\"MB avail=\"\$7\"MB\"}")" \
               "$(ps -eo rss=,comm= --sort=-rss | head -1)"; sleep 15; done' > /tmp/mem.log 2>&1 &
 
+      - name: Profile Upper.lean (diagnostic)
+        run: |
+          lake build Erdos45.Sums Erdos45.Certificate
+          ( while true; do echo "MEM $(date +%T) used=$(free -m | awk '/Mem:/{print $3}')MB"; sleep 10; done ) &
+          timeout 300 lake env lean -Dprofiler=true -Dprofiler.threshold=200 Erdos45/Upper.lean || echo "lean exit $?"
+          exit 1
+
       - name: Build the definitions and soundness proofs
         run: time lake build Erdos45.Lower Erdos45.Upper
 
