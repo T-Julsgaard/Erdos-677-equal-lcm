@@ -1,8 +1,8 @@
 Erdős #677 handoff completion, 29 November 2026
 
 The general problem remains open. Disjoint length-five collisions are
-excluded at ratios 3 and 4/3. The five open length-five ratios are 2, 4,
-6, 12 and 3/2. Length six is excluded. At length nine, commit 7c30f5c
+excluded at ratios 3, 4/3 and 4. The open length-five ratios are
+2, 6, 12 and 3/2. Length six is excluded. At length nine, commit 7c30f5c
 requires a prime-power link at all 81 position pairs, with maximal
 powers greater than 100. The bound and exact search covered all 31
 ratios through earlier start 2^14832.
@@ -48,7 +48,8 @@ real interval required for positive disjoint blocks.
 
 Effective upper bound at length five
 
-The five open ratios now have an effective finiteness proof using a
+The five ratios that survived the initial local analyses have an
+effective finiteness proof using a
 linear form in Abelian logarithms at the real cusp. The required
 archimedean integral is nonzero and bounded by 3/(a X^2) for X >= 32.
 For ratio 4 the Kummer certificate gives trivial Jacobian torsion,
@@ -60,8 +61,8 @@ verifier from this directory.
 
 The period estimates certify a bound of 120 on each entry of the
 period matrix and 2^40 on the inverse real matrix norm. The numerical cutoff is recorded below.
-The proof establishes effectivity and the sieve retains classes at
-each open ratio.
+The local sieve retains classes at ratio 4. The archimedean proof
+excludes that ratio below.
 
 Other length-five queue results
 
@@ -133,28 +134,23 @@ The proof and fixed-modulus control are in RESEARCH.md.
 
 The pre-existing working-copy edits in HANDOFF.txt were preserved.
 
-Ratio-four numerical cutoff checkpoint
-======================================
+Exclusion of ratio four at length five
+====================================
 
-Every positive ratio-four solution at length five has centered
-earlier start X < 2^(2^5601), where the block start is n = X - 3.
-More precisely log X < 2^5600 with natural logarithms. For X >= 32
-the absolute values of the five enlarged-basis coefficients are below
-2^3745. The enlarged rank-five subgroup has index I < 2^938.
+The equation F(Y) = 4 F(X), with F(X) = X(X^2-1)(X^2-4), has no
+positive integral solution with Y > X >= 3. This excludes length-five
+blocks of product ratio 4, including overlaps. The zero-product
+controls at X = 1 and Y = 2 or -2 lie outside the positive domain.
 
-See the "Algebraic inputs for the ratio-four logarithm bound" and
-"A numerical cutoff at ratio four" sections of RESEARCH.md. The
-exact computations run with verify_677_ratio_four_height.gp and its
-prerequisites listed above. The analytic estimate uses the existing
-Kummer duplication forms in an Appell–Humbert normalization and
-avoids numerical theta evaluation. It supplies all fixed inputs for
-Vogler's Theorem 1.6.
-https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download
+The initial Abelian-logarithm bound is log X < 2^5600, with natural
+logarithms. The enlarged rank-five subgroup has index I < 2^938.
+The verified lattice minimum is at least 2^3775 and forces X < 2^6138.
+The exact centered search covered X <= 2^23479, including all smaller
+positive centers, with the later center unrestricted.
 
-The centered search gives an empty list for all positive integral
-solutions with X <= 2^23479 and unrestricted later center. The
-analytic cutoff is an input to lattice reduction. The next step is to
-enclose the fixed point logarithms and periods rigorously, reduce
-the resulting integer lattice, and compare the reduced cutoff with
-the certified centered search range. Ratio four remains open and
-the local class counts above still apply.
+See "Exclusion of product ratio 4 at length five" in RESEARCH.md.
+The height verifier is listed above. With python-flint 0.9.0 installed,
+run the two lattice and search verification stages:
+
+  python -B verify_677_ratio_four_lattice.py --workers 8 --matrix-out tmp/ratio-four-lattice.gp
+  gp -q tmp/ratio-four-lattice.gp verify_677_ratio_four_lattice.gp

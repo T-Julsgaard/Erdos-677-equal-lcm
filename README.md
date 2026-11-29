@@ -14,9 +14,9 @@ At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-de
 
 The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision.
 
-The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2,4,6,12,3/2$ remain open at length five.
+The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2,6,12,3/2$ remain open at length five.
 
-At ratio $4$, the [local sieve](RESEARCH.md#local-restrictions-modulo-four-at-ratio-4) cuts the 192 candidate Jacobian coefficient classes to 56 modulo four. Good reduction at 17 leaves 1,664 lifts modulo eight.
+The [ratio-four proof](RESEARCH.md#exclusion-of-product-ratio-4-at-length-five) rules out product ratio $4$ even for overlapping length-five blocks. It combines a genus-two logarithm bound, lattice reduction and exact centered search.
 
 At ratio $12$, the [tests at 2, 3 and 29](RESEARCH.md#local-restrictions-at-ratio-12) cut the 256 candidate classes modulo four to 24.
 

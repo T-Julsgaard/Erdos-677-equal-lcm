@@ -157,6 +157,8 @@ require(forms[1]!=0 && 4*(2^61+1)^3<2^186 && 16*5^5<2^16,
 my(slopes=[1,-38/5,-34/5,-1]);
 my(controls=concat(apply(t->my(z);require(issquare(subst(f,x,t),&z),"invalid slope");
     [0,1,t,64*t^2+18*t^3+6*abs(z)],slopes),[[0,0,1,1024/9]]));
+require(vecmax(apply(K->vecmax(abs(ratio_four_primitive(K))),controls))<2^23
+    && 2*(23+12)*(3/4)<64,"unexpected canonical height bounds for the enlarged basis");
 for(i=1,#G,
     my(K2=substvec(forms[2..5],[k1,k2,k3,k4],controls[i]));
     require(K2[1] && K2/K2[1]==ratio_four_kummer(r,l,jac_mul(g,G[i],2)),
@@ -196,6 +198,6 @@ require((14/13)^5<3/2 && 5*(1-(13/14)^2)>1/2 && 1/4-80/32^2>1/9 && -1/2+8/32^2<0
 ratio_four_check_period_bounds(f);
 ratio_four_check_logarithm_parameters(forms);
 print("Ratio four: trivial torsion, height pairing lower bound 1/4 and subgroup covolume less than 4 and index less than 2^938, with base-two heights.");
-print("Ratio four: Flynn height error less than 135 and all ten fixed canonical heights less than 64.");
+print("Ratio four: Flynn height error less than 135 and all fixed canonical heights less than 64.");
 print("Ratio four: period entries less than 120, inverse real period matrix row sums less than 2^40.");
 print("Ratio four: natural log of the earlier center less than 2^5600 and enlarged-basis coefficients less than 2^3745 in magnitude for X >= 32.");}
