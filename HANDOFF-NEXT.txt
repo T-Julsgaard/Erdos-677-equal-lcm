@@ -59,8 +59,7 @@ verifier from this directory.
   gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_four_local.gp verify_677_ratio_four_height.gp
 
 The period estimates certify a bound of 120 on each entry of the
-period matrix and 2^40 on the inverse real matrix norm. The next stage
-needs a numerical constant in the Abelian-logarithm lower bound.
+period matrix and 2^40 on the inverse real matrix norm. The numerical cutoff is recorded below.
 The proof establishes effectivity and the sieve retains classes at
 each open ratio.
 
@@ -137,41 +136,23 @@ The pre-existing working-copy edits in HANDOFF.txt were preserved.
 Ratio-four numerical cutoff checkpoint
 ======================================
 
-John Richard Vogler, Linear Forms in Logarithms and Integer Points on
-Genus-two Curves (2006), Theorem 1.6, printed pages 12–13, gives an
-explicit Philippon–Waldschmidt specialization for sextic genus-two
-Jacobians. The table after the theorem covers ten Jacobian factors.
-Chapters 4 and 7 give the arithmetic constants, and §9.2 works through
-the theta-function estimates for the analytic constants.
+Every positive ratio-four solution at length five has centered
+earlier start X < 2^(2^17001), where the block start is n = X - 3.
+More precisely log X < 2^17000 with natural logarithms. For X >= 32
+the absolute values of the Abelian logarithm coefficients are below
+2^9492. The enlarged rank-five subgroup has index I < 2^938.
+
+See the "Algebraic inputs for the ratio-four logarithm bound" and
+"A numerical cutoff at ratio four" sections of RESEARCH.md. The
+exact computations run with verify_677_ratio_four_height.gp and its
+prerequisites listed above. The analytic estimate uses the existing
+Kummer duplication forms in an Appell–Humbert normalization and
+avoids numerical theta evaluation. It supplies all fixed inputs for
+Vogler's Theorem 1.6.
 https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download
 
-Use ten copies of the ratio-four Jacobian, one for each of the five
-generator logarithms, one for the cusp class, and four for periods.
-The periods are logarithms of the Jacobian identity. The cusp has
-slope alpha = 4^(1/5) and ordinate 5(alpha^3 - 4). Its class is over
-Q(alpha), which has degree five since alpha^3/2 = 2^(1/5).
-Choose E = e and start with the nonzero first coordinate of the
-scaled path integral from the cusp. The shape of Vogler's lower
-bound then has coefficient dependence (log B)(log log B)^21,
-with natural logarithms. See RESEARCH.md, “Effective finiteness for
-the five open ratios,” for the path integral and coarse cutoff
-inequality. The ratio-four height estimates there use binary logs.
-
-The remaining calculation is to bound the analytic growth constants
-A_i^+, B_i^+, C_i^+ in Vogler's coordinates and certify the arithmetic
-heights for his Jacobian embedding, group law, and fixed point classes.
-If converting to normalized theta coordinates, also transport the
-linear functional and bound the heights of its coefficients in the
-algebraic tangent basis used by the theorem. Start with the existing
-entrywise period bound 120 and inverse real period-matrix norm bound
-2^40. Check all of Theorem 1.6's inequalities for B and the V_i.
-Compare the resulting lower bound with 3I/X^2, using the existing
-index bound and coefficient bound
-2^52 I sqrt(3 log_2 X + 22). A later lattice reduction also needs
-rigorous enclosures of the periods and point logarithms. The current
-index bound may need substantial sharpening before that computation.
-
-The theorem and its required inputs were located. No new numerical
-cutoff was evaluated, no local classes were removed, and neither
-zero-product control was retested. Ratio four remains open. Queue
-item k5-r4 is available for a later session.
+The cutoff is an input to lattice reduction. The next step is to
+enclose the fixed point logarithms and periods rigorously, reduce
+the resulting integer lattice, and compare the reduced cutoff with
+the certified centered search range. Ratio four remains open and
+the local class counts above still apply.

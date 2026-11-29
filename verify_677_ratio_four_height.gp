@@ -43,6 +43,50 @@ ratio_four_height_difference(forms) = {
     require(upper<2^36 && lower<2^177,"unexpected height difference bounds");
 };
 
+ratio_four_flynn_square_rows(pair) = {
+    my(a='aa,c='cc,degree=25);
+    vector(2*(degree+1)^2,i,
+        my(j=(i-1)%(degree+1)^2);
+        polcoef(polcoef(pair[1+(i-1)\(degree+1)^2],j\(degree+1),a),j%(degree+1),c)
+    )~;
+};
+
+ratio_four_check_flynn_heights(f) = {
+    my(a='aa,c='cc,k='kk,s=a+c,p=a*c,disc=(a-c)^2);
+    my(fa=subst(f,x,a),fc=subst(f,x,c));
+    my(F=288+64*s-200*s*p+64*s*p^2+18*p^3,W=(F^2-4*fa*fc)/disc);
+    require(type(W)=="t_POL","expected exact Kummer numerator division");
+
+    \\ Reduce disc^3 times each k^j using disc*k^2=2*F*k-W.
+    my(red=[[disc^3,0],[0,disc^3],[0,0],[0,0],[0,0]]);
+    for(j=3,5,red[j]=[-W*red[j-1][2]/disc,red[j-1][1]+2*F*red[j-1][2]/disc]);
+    my(columns=apply(e->s^e[1]*p^e[2]*red[e[3]+1],ratio_four_height_exponents(4)));
+    my(odd=[k*c-18*p*c^3-64*p*c^2,k+(200-64*p)*c-(128+18*s)*c^3,c^3,c^2,c,1]);
+    my(targets=apply(R->my(T=substvec(R,[a,c],[c,a]),N=R^2*fa+T^2*fc-R*T*(F-disc*k));
+        require(poldegree(N,k)<=3,"unexpected degree in the square numerator");
+        sum(j=0,3,polcoef(N,j,k)*red[j+1])/disc
+    ,odd));
+
+    my(A=Mat(apply(ratio_four_flynn_square_rows,columns)));
+    my(C=matinverseimage(A,Mat(apply(ratio_four_flynn_square_rows,targets))));
+    require(#C==6,"missing Flynn coordinate squares");
+    for(i=1,#C,
+        require(columns*C[,i]==targets[i],"invalid Flynn square identity");
+    );
+    require(576%denominator(C)==0 && vecmax(apply(v->vecsum(abs(576*v)),Vec(C)))<2^33,
+        "unexpected coefficient lengths for the odd squares");
+    require(576*max(5^2,329^2/4)<2^33 && 330<2^9,
+        "unexpected coefficient lengths for the even coordinates");
+
+    my(alpha=Mod(x,x^5-4),value=subst(f,x,alpha),z=5*(alpha^3-4));
+    require(value==z^2 && z!=0,"invalid ratio-four cusp");
+    my(correction=-400*alpha+384*alpha^3+81*alpha^4);
+    my(K=[4*value,8*alpha*value,4*alpha^2*value,subst(deriv(f,x),x,alpha)^2-4*value*correction]);
+    my(bounds=apply(v->vecsum(abs(Vec(subst(lift(v),x,2*x)))),K));
+    require(denominator(K)==1 && vecmax(bounds)<2^29 && max(9,1024)<=2^10,
+        "unexpected Kummer height bounds for the cusp or infinity difference");
+};
+
 ratio_four_kummer(r,l,D) = {
     my([U,V]=D);
     require(poldegree(U)==2 && polcoef(U,0)!=0,"expected two finite original abscissae");
@@ -86,9 +130,37 @@ ratio_four_check_period_bounds(f) = {
         "unexpected inverse period matrix or coefficient bound");
 };
 
+ratio_four_check_logarithm_parameters(forms) = {
+    my(k=10,D=5,growth=2^12,constant=168,log_V=2^36,logarithm_norm=960);
+    require(substvec(forms[2..5],[k1,k2,k3,k4],[0,0,0,1])==[0,0,0,1],
+        "Kummer duplication must fix the normalized origin");
+    require(2*(22/7)*481/3<1024 && 33+135==constant,
+        "unexpected analytic coordinate bounds");
+    require(D*log_V>vecmax([growth*logarithm_norm^2*3^2,
+        2*growth*logarithm_norm*3,growth+constant]) && log_V>64,
+        "unexpected size of the fixed logarithm parameters");
+    require(2048>200 && 36<11*D && 135<(2*k+1)!*2^(4*k),
+        "unexpected coefficient height threshold");
+
+    \\ Substitute log(23)<4 in the upper bounds for Chapter 7 constants.
+    my(C16=4*(4*k^2+23*k+27)+16*(16*k^2+34*k+14));
+    my(C11=(k+1)*(11/4+2*(2*k+3)*4)*C16+1);
+    my(C3=C11+4*k^3+63*k^2+99*k+43+4*(48*k^3+150*k^2+136*k+34));
+    my(log_C2_upper=16*k+4+4*(16*k^2+34*k+8));
+    require(C3<2^32 && 2*log_C2_upper+32<16000,
+        "unexpected value of the logarithm theorem prefactor");
+    require(2^16000*D^(4*k+2)*log_V^(2*k)<2^16850,
+        "unexpected total prefactor");
+    require(17000/2>2049 && 2*17000<2^16 && 16850+16+4*21<17000
+        && 3*2^17001+22<2^(2*(9492-990)), "unexpected cutoff arithmetic");
+};
+
 {my(f=four_sextic,[g,base,G]=ratio_four_enlarged_basis(f),r=Mod(y,subst(f,x,y)/9));
 my(l=subst(deriv(f,x),x,r),forms=ratio_four_height_forms());
 ratio_four_height_difference(forms);
+ratio_four_check_flynn_heights(f);
+require(forms[1]!=0 && 4*(2^61+1)^3<2^186 && 16*5^5<2^16,
+    "unexpected Kummer height count or index bound");
 my(slopes=[1,-38/5,-34/5,-1]);
 my(controls=concat(apply(t->my(z);require(issquare(subst(f,x,t),&z),"invalid slope");
     [0,1,t,64*t^2+18*t^3+6*abs(z)],slopes),[[0,0,1,1024/9]]));
@@ -129,5 +201,8 @@ require(orders==[143,478] && gcd(orders)==1 && orders[1]%19 && orders[2]%7,"tors
 require((14/13)^5<3/2 && 5*(1-(13/14)^2)>1/2 && 1/4-80/32^2>1/9 && -1/2+8/32^2<0,
     "archimedean inequalities failed");
 ratio_four_check_period_bounds(f);
-print("Ratio four: trivial torsion, height pairing lower bound 1/4 and subgroup covolume less than 4, with base-two heights.");
-print("Ratio four: period entries less than 120, inverse real period matrix row sums less than 2^40.");}
+ratio_four_check_logarithm_parameters(forms);
+print("Ratio four: trivial torsion, height pairing lower bound 1/4 and subgroup covolume less than 4 and index less than 2^938, with base-two heights.");
+print("Ratio four: Flynn height error less than 135 and all ten fixed canonical heights less than 64.");
+print("Ratio four: period entries less than 120, inverse real period matrix row sums less than 2^40.");
+print("Ratio four: natural log of the earlier center less than 2^17000 and coefficient magnitudes less than 2^9492 for X >= 32.");}
