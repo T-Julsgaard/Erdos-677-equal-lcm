@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T02:42:24.464Z",
+  "updated": "2026-11-29T13:31:04.177Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -8,7 +8,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 4",
       "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
-      "next": "Determine which surviving lifts recover integral centers with 1 < t < 4^(1/5) and disjoint blocks.",
+      "next": "Use the enlarged basis to intersect paired 2- and odd-primary good-reduction conditions and check both zero-product controls.",
       "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
       "refs": [
         "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
@@ -31,6 +31,17 @@ globalThis.erdos677Queue = {
           "origin": "internal",
           "outcome": "progress",
           "result": "The integral-center test at 17 cuts 1,792 lifts modulo eight to 1,664 and retains all 56 projections modulo four. Both zero-product points match surviving local cosets at 17. Their slopes fail the real interval for positive disjoint blocks.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
+            "verify_677_ratio_four_sieve.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T13:31:04.176Z",
+          "by": "codex-r4-transport",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The integral-center tests at 13, 17, 59 and 263 leave 32,000 of 53,248 lifts modulo sixteen, representing all 1,664 classes modulo eight. The exact division-by-five relation enlarges the rank-five subgroup to index coprime to 2, 3 and 5.",
           "refs": [
             "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
             "verify_677_ratio_four_sieve.gp"

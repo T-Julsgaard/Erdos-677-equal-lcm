@@ -18,6 +18,14 @@ splitting field leaves 96. Their intersection has 56 vectors, with
 counts 16, 24 and 16 in mask order.
 Good reduction at 17 excludes 128 of the 1,792 lifts modulo eight.
 The remaining 1,664 lifts represent all 56 classes modulo four.
+The tests at 13, 17, 59 and 263 leave 32,000 of 53,248 lifts modulo
+sixteen, with all 1,664 projections modulo eight represented.
+
+Replacing the generator of slope -20 by H = [(1,9) - infinity+] enlarges
+the subgroup by index five. The certificate checks the exact relation
+5H = -G1 + G2 + G3 + G4 + G5 and proves the enlarged subgroup has index
+coprime to 2, 3 and 5. This permits joint congruence tests in the
+2-, 3- and 5-primary reductions.
 
 From this directory, replay with PARI/GP 2.19.1:
 

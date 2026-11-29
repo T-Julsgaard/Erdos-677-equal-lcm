@@ -75,20 +75,44 @@ ff_sieve_center_control(g,p,r,l,one,a,b,odd,centers) = {
     jac_mul(g,jac_add(g,P,neg),odd);
 };
 
-jac_lifts_mod_eight(classes,rank) = {
+jac_double_coefficient_modulus(classes,modulus,rank) = {
     my(higher=vector(2^rank,j,jac_coefficient_bits(j-1,rank)));
-    concat(apply(c->apply(h->c+4*h,higher),classes));
+    concat(apply(c->apply(h->c+modulus*h,higher),classes));
 };
 
-jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
+jac_lifts_mod_eight(classes,rank) = jac_double_coefficient_modulus(classes,4,rank);
+
+ff_sieve_certified_order(f,p) = {
     require(p>5 && poldisc(f)%p && pollead(f)%p,"expected good reduction");
     my(N=subst(hyperellcharpoly(Mod(1,p)*f),x,1));
     my(C1=ff_sieve_count_points(f,p,1),C2=ff_sieve_count_points(f,p,2));
     require(N==(C1^2+C2)/2-p,"inconsistent Jacobian order");
-    my(S=2^valuation(N,2),odd=N/S);
+    N;
+};
+
+ff_sieve_model(f,p) = {
     my(d=vecmin(apply(poldegree,Vec(factormod(f,p)[,1]))));
     my(field=ffgen(ffinit(p,d,'w)),one=field^0,r=polrootsmod(f,field)[1]);
     my([g,l]=jac_monic_model(f,r));
+    [g,r,l,one,d];
+};
+
+ff_sieve_index_row(f,a,ts,q,p) = {
+    my(N=ff_sieve_certified_order(f,p),[g,r,l,one,d]=ff_sieve_model(f,p));
+    require(N%q==0,"the index test needs a factor of q in the Jacobian order");
+    my(G=ff_sieve_basis(f,g,p,r,l,one,a,ts,N/q), i=1);
+    while(i<=#G && G[i]==[1,0],i++);
+    require(i<=#G,"the projected generators all vanished");
+    my(multiples=vector(q,j,jac_mul(g,G[i],j-1)));
+    require(#Set(multiples)==q && jac_mul(g,G[i],q)==[1,0],"expected a cyclic image of order q");
+    apply(D->my(indices=select(Q->Q==D,multiples,1));
+        require(#indices==1,"a generator lies outside the cyclic image");
+        indices[1]-1,G);
+};
+
+jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
+    my(N=ff_sieve_certified_order(f,p),S=2^valuation(N,2),odd=N/S);
+    my([g,r,l,one,d]=ff_sieve_model(f,p));
     my(G=ff_sieve_basis(f,g,p,r,l,one,a,ts,odd));
     my(kernel=ff_sieve_group(g,apply(D->jac_mul(g,D,modulus),G),S,one,d));
     my(allow=ff_sieve_integral_images(g,p,r,l,one,a,b,odd));
