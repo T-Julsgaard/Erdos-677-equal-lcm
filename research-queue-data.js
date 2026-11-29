@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T20:13:02.218Z",
+  "updated": "2026-11-29T20:25:13.419Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -177,13 +177,13 @@ globalThis.erdos677Queue = {
     },
     {
       "id": "k5-r2",
-      "state": "blocked",
+      "state": "ready",
       "priority": "high",
       "claim": null,
       "title": "Length 5 · ratio 2",
       "scope": "k=5, b/a=2. Determine which rational points recover positive integral centers.",
-      "next": "Compute the polarization-coordinate equation at 11 for the overlap reduction type. Check its value at (8/7,-822/343) and a nonzero coefficient in the local series.",
-      "check": "Give a certified local restriction, or identify a precise unavailable input and a reproducible test for it.",
+      "next": "Use the now-certified archimedean cusp logarithm and lattice method from ratios 4, 6, 12 and 3/2 on the rank-four Jacobian at ratio 2.",
+      "check": "Certify the numerical height, lattice and exact centered-search bounds. Verify the known overlap as a control and check all positive product solutions for disjointness and equal LCMs.",
       "refs": [
         "RESEARCH.md#integral-model-and-affine-chabauty-conditions",
         "verify_677_genus2_ranks.gp"
@@ -263,7 +263,7 @@ globalThis.erdos677Queue = {
     },
     {
       "id": "k5-r6",
-      "state": "ready",
+      "state": "closed",
       "priority": "normal",
       "claim": null,
       "title": "Length 5 · ratio 6",
@@ -294,6 +294,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
             "verify_677_reciprocal_ratios.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T20:25:13.374Z",
+          "by": "codex-r6-arch",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "The only integer pairs with Y>X>=3 and F(Y)=6F(X) are (3,4) and (5,7), both overlapping. Their block LCM pairs are (60,60) and (420,2520). The lattice minimum is at least 2^4814, giving X<2^9049, and the exact search covers all X through 2^48000 with unrestricted Y.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-6-for-disjoint-blocks-at-length-five",
+            "verify_677_ratio_six_height.gp",
+            "verify_677_ratio_six_lattice.gp"
           ]
         }
       ]
