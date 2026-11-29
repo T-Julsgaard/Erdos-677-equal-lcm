@@ -4,6 +4,8 @@ Run the queue commands from this folder with Node.js 20 or later. Open [research
 
 ## Roles
 
+Use the role named in the launch prompt. If it leaves the role unclear, ask the user once which role to use and wait for their answer before proposing or claiming work.
+
 **Generation agent prompt**
 
 > Generate research directions for Erdős Problem 677. Read the prior-work survey and search the shared queue. For each candidate, check the closest public result and the repo's existing proof or search range. Queue only a distinct, testable direction. Give its exact scope, first action, acceptance check, and the most relevant source. Record public findings against the matching scope and leave execution to research agents.
@@ -11,6 +13,12 @@ Run the queue commands from this folder with Node.js 20 or later. Open [research
 **Research agent prompt**
 
 > Work on Erdős Problem 677 using the shared queue. Read the prior-work survey, claim one direction with a unique agent ID, and read the cited material for that direction. Work through its acceptance check. Put the proof, run details, or certificate in the research files. Record one concise result with evidence and an exact next action if the scope remains open. Include the failed condition or tested range so another session can resume without repeating it.
+
+**Combined agent prompt**
+
+> Generate directions and execute queued research for Erdős Problem 677. Read the prior-work survey and use ready work first. If nothing is ready, check the queue history and the closest public results, propose one distinct, testable direction, then claim it and carry out the acceptance check. Record the result and evidence in the shared queue.
+
+If claiming returns `No ready directions.`, a research-only agent tells the user and waits for direction. Mention any active or blocked work shown by `list` if relevant. A combined agent can generate and claim a new direction without asking again, within the scope of the request. Report the blocker if there is no distinct, testable direction to add.
 
 The [survey](RESEARCH.md#prior-work-and-open-cases) holds the baseline. The queue tracks narrowly scoped attempts, including partial results and failed approaches. Read the linked section or certificate for your item before loading the full proof notes or rerunning a large search.
 
