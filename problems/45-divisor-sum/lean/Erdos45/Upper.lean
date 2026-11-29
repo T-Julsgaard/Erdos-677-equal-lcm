@@ -92,10 +92,15 @@ def node : Nat → Nat → Nat → Nat → List Nat → Option Nat
 
 def root : Nat := 1 <<< target
 
-def checkTree : Bool :=
-  match node 200 0 (root ||| root >>> largest) root startList with
+/-- The run from the root. Proofs refer to it only by name, never by unfolding it. -/
+def treeRun : Option Nat := node 200 0 (root ||| root >>> largest) root startList
+
+/-- Accept a run that consumed the whole certificate. -/
+def accept : Option Nat → Bool
   | some p => p == certSize
   | none => false
+
+def checkTree : Bool := accept treeRun
 
 /-! ### Soundness -/
 
@@ -306,23 +311,19 @@ private theorem start_inv {c : Nat → Bool} (hc : c largest = true) :
   · intro j hj
     exact ⟨[], List.nodup_nil, by simp, by simp [root_bit hj]⟩
 
-/-- An accepted certificate means the root run returned. The proof only names the run
-through `hn`, so no step asks Lean to unfold or evaluate it. -/
-theorem checkTree_node (h : checkTree = true) :
-    ∃ p, node 200 0 (root ||| root >>> largest) root startList = some p := by
-  cases hn : node 200 0 (root ||| root >>> largest) root startList with
-  | none =>
-    have hf : checkTree = false := by
-      unfold checkTree
-      rw [hn]
-    rw [hf] at h
-    exact absurd h Bool.false_ne_true
-  | some p => exact ⟨p, hn⟩
+/-- An accepted run returned. This is stated for an arbitrary run `r`, so that
+applying it to `treeRun` never asks Lean to evaluate the certificate. -/
+theorem accept_some : ∀ r : Option Nat, accept r = true → ∃ p, r = some p
+  | some p, _ => ⟨p, rfl⟩
+  | none, h => absurd h Bool.false_ne_true
+
+theorem treeRun_eq : treeRun = node 200 0 (root ||| root >>> largest) root startList := rfl
 
 /-- If the certificate checks, every colouring has a monochromatic sum of divisors
 greater than 1. -/
 theorem forces_of_checkTree (h : checkTree = true) : Forces target 2 := by
-  obtain ⟨p, hp⟩ := checkTree_node h
+  obtain ⟨p, hp⟩ := accept_some treeRun h
+  rw [treeRun_eq] at hp
   have key : ∀ c : Nat → Bool, c largest = true → HasMono target 2 c := fun c hc =>
     Classical.byContradiction fun hno =>
       node_sound hno 200 0 (root ||| root >>> largest) root startList p (start_inv hc) hp

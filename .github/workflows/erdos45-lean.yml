@@ -35,17 +35,6 @@ jobs:
             echo "$(date +%T) $(free -m | awk "/Mem:/ {print \"used=\"\$3\"MB avail=\"\$7\"MB\"}")" \
               "$(ps -eo rss=,comm= --sort=-rss | head -1)"; sleep 15; done' > /tmp/mem.log 2>&1 &
 
-      - name: Test the final proof pieces (diagnostic)
-        run: |
-          lake build Erdos45.Sums Erdos45.Certificate
-          head -n 308 Erdos45/Upper.lean > /tmp/Head.lean
-          for t in T4 T6 T5 T1 T2 T3; do
-            { cat /tmp/Head.lean diag/$t.lean; printf '\nend Upper\nend Erdos45\n'; } > /tmp/$t.lean
-            echo "=== $t"
-            ( ulimit -v 3000000; /usr/bin/time -f "TIME %e s, peak %M KB" timeout 60 lake env lean /tmp/$t.lean 2>&1 | tail -4 ) 2>&1 | tail -5
-          done
-          exit 1
-
       - name: Build the definitions and soundness proofs
         run: ulimit -v 6000000 && time lake build Erdos45.Lower Erdos45.Upper
 
