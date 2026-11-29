@@ -1,6 +1,0 @@
-name = "erdos45_minimum"
-version = "1.0.0"
-defaultTargets = ["Erdos45"]
-
-[[lean_lib]]
-name = "Erdos45"

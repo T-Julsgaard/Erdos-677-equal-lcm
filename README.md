@@ -1,6 +1,27 @@
-# Erdős problems
+# Erdős Problem #677 · Equal least common multiples
 
-- [Erdős Problem #677 · Equal least common multiples](problems/677-equal-lcm/README.md) — active research on whether disjoint blocks of consecutive integers can share an LCM.
-- [Two-colour divisor-sum minimum · Related to Erdős Problem #45](problems/45-divisor-sum/README.md) — verified exact minimum of 332,640, with a Lean proof.
+Can two disjoint blocks of consecutive positive integers of the same length share a least common multiple? The general question remains open. [Erdős Problems #677](https://www.erdosproblems.com/677)
 
-See [CANDIDATES.md](CANDIDATES.md) for the research queue.
+The [prior-work survey](RESEARCH.md#prior-work-and-open-cases) maps the published results, public agent attempts, and the remaining cases against this repository's proofs and searches.
+
+Open the [local progress dashboard](research-progress.html) for the queue and attempt history. The [agent workflow](RESEARCH-QUEUE.md) describes how to propose, claim, and record work.
+
+The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disjoint blocks of six. From this folder, run `magma verify_677_small_length_curves.m` and `python verify_677_length_six.py` to reproduce its certificates and exhaustive search.
+
+At lengths five, seven, eight, nine and ten, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). At length ten, this requires at least 100 distinct prime bases whose maximal powers exceed 100. Run `python verify_677_all_edges.py --length 10 --cutoff 100 --decay 1 --workers 12` to reproduce the length-ten certificate.
+
+At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of [rank four](RESEARCH.md#exact-rank-of-the-surviving-cover). Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` with PARI/GP 2.17.4 or later to replay the calculation.
+
+The [dyadic Chabauty proof](RESEARCH.md#exclusion-of-product-ratio-43-at-length-five) rules out this ratio for disjoint blocks. It covers both residue disks that can arise from a collision.
+
+The [genus-two rank certificate](RESEARCH.md#exact-ranks-for-the-six-s6-sextics) determines the ranks for all six $S_6$ sextics. The [local modulo-four proof](RESEARCH.md#exclusion-of-product-ratio-3-at-length-five) rules out ratio $3$ by combining restrictions at 2 and 3. Ratios $2,4,6,12,3/2$ remain open at length five.
+
+At ratio $4$, the [local sieve](RESEARCH.md#local-restrictions-modulo-four-at-ratio-4) cuts the 192 candidate Jacobian coefficient classes to 56 modulo four. Good reduction at 17 leaves 1,664 lifts modulo eight.
+
+At ratio $12$, the [tests at 2, 3 and 29](RESEARCH.md#local-restrictions-at-ratio-12) cut the 256 candidate classes modulo four to 24.
+
+The [checks at 3 and at good primes](RESEARCH.md#local-restrictions-at-ratios-6-and-32) leave 96 classes at ratio $6$ and 18 at ratio $3/2$.
+
+The [perfect-power argument](RESEARCH.md#product-ratios-that-are-perfect-powers) rules out ratio $8$ at length nine, four ratios at length ten, and all other eligible perfect-power cases through length thirty. Run `python verify_677_power_ratios.py` to reproduce these exclusions.
+
+Run `python search_677_centered.py` from this folder with Python 3.9 or later. See the [research notes](RESEARCH.md) for proofs, search bounds, and extended runs.

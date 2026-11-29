@@ -70,7 +70,7 @@ function refs(links, required = true) {
 
 function queueFile(explicit) {
   if (explicit) return fs.realpathSync(explicit);
-  const root = path.resolve(__dirname, '..', '..');
+  const root = path.resolve(__dirname);
   const gitEntry = path.join(root, '.git');
   if (fs.existsSync(gitEntry) && fs.statSync(gitEntry).isFile()) {
     const worktrees = execFileSync('git', ['-C', root, 'worktree', 'list', '--porcelain', '-z'],
