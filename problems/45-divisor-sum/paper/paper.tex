@@ -19,6 +19,7 @@ its proper divisors contains a monochromatic subset summing to \(n\) is
 \(332\,640\). We construct an avoiding colouring for every smaller \(n\)
 and verify a decision tree that rules out all avoiding colourings at
 \(332\,640\). The minimum is the same when the divisor \(1\) is excluded.
+The result is also proved in the Lean~4 proof assistant.
 \end{abstract}
 
 \section{Introduction}
@@ -108,8 +109,8 @@ Theorem~\ref{thm:main}.
 \appendix
 \section{Reproducing the computation}
 
-Run the following command with Python 3.9 or later from
-\texttt{problems/45-divisor-sum/} in the accompanying repository.
+Run the following command with Python 3.9 or later from the root of
+the accompanying repository.
 \begin{quote}
   \verb|python verify_minimum.py|
 \end{quote}
@@ -125,6 +126,29 @@ A zero byte marks a contradiction. A positive byte is the one-based
 index of a divisor in \(D(N)\setminus\{1\}\) listed in decreasing
 order, with the red subtree followed by the blue subtree. The
 verifier requires the tree to end exactly after the root has verified.
+
+\section{Formal proof in Lean}
+
+The \nolinkurl{lean/} folder of the repository proves
+Theorem~\ref{thm:main} in Lean~4, using only its core library. The
+theorem \nolinkurl{erdos45_minimum} states that \(332\,640\) is the
+least positive \(n\) for which every red-blue colouring of \(D(n)\) has
+a monochromatic subset summing to \(n\). The theorem
+\nolinkurl{erdos45_minimum_without_one} states the same for
+\(D(n)\setminus\{1\}\).
+
+Both halves follow the computation above. For the upper bound, a
+checker replays the same certificate, and a proof shows that any run
+it accepts excludes every avoiding colouring. For the lower bound, the
+reciprocal argument of Section~\ref{sec:lower} is proved once, and the
+kernel checks the subset sums of \(L/k\), \(k\in R\). The per-integer
+checks then cover every \(n<332\,640\).
+
+Lean's kernel checks every step of these proofs. The two exhaustive
+evaluations, of the certificate and of the smaller integers, use
+\nolinkurl{native_decide}, so they also rely on Lean's compiler. Run
+\nolinkurl{lake build} from \nolinkurl{lean/} to check the proof, and
+\nolinkurl{lake env lean CheckAxioms.lean} to list its axioms.
 
 \begin{thebibliography}{9}
 
