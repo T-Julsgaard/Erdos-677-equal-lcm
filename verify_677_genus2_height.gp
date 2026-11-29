@@ -71,12 +71,16 @@ kummer_check_flynn_coordinates(f,multiplier,square_bits,linear_bits) = {
         && max(5,even_sum+1)<2^linear_bits,"unexpected even-coordinate coefficient bounds");
 };
 
-kummer_check_integral_cusp(f,ratio,bits) = {
-    my(alpha=Mod(x,x^5-ratio),value=subst(f,x,alpha),z=5*(alpha^3-ratio));
+kummer_check_integral_cusp(f,ratio,bits) =
+    kummer_check_rational_ratio_cusp(f,1,ratio,2,bits);
+
+kummer_check_rational_ratio_cusp(f,a,b,root_bound,bits) = {
+    require(a^4*b<root_bound^5,"invalid bound for the integral cusp parameter");
+    my(alpha=Mod(x,x^5-a^4*b)/a,value=subst(f,x,alpha),z=5*(a*alpha^3-b));
     require(value==z^2 && z!=0,"invalid cusp");
     my(correction=sum(i=2,6,[1,2,4,6,9][i-1]*polcoef(f,i,x)*alpha^(i-2)));
-    my(K=[4*value,8*alpha*value,4*alpha^2*value,subst(deriv(f,x),x,alpha)^2-4*value*correction]);
-    my(bounds=apply(v->vecsum(abs(Vec(subst(lift(v),x,2*x)))),K));
+    my(K=a^10*[4*value,8*alpha*value,4*alpha^2*value,subst(deriv(f,x),x,alpha)^2-4*value*correction]);
+    my(bounds=apply(v->vecsum(abs(Vec(subst(lift(v),x,root_bound*x)))),K));
     require(denominator(K)==1 && vecmax(bounds)<2^bits,"unexpected Kummer height bound for cusp");
 };
 
@@ -104,9 +108,21 @@ kummer_height_interval(forms,point,iterations,lower_error,upper_error) = {
     [(e-lower_error)/4^iterations,(e+1+upper_error)/4^iterations];
 };
 
-kummer_check_period_disks(f,centers,radius,gap,root_radius) = {
+kummer_divisor_height_interval(f,forms,g,r,l,D,iterations,lower_error,upper_error) = {
+    for(m=0,3,
+        my(U=D[1]);
+        if(D==[1,0],return([0,0]));
+        if(poldegree(U)==2 && polcoef(U,0)!=0 && poldisc(U)!=0,
+            return(kummer_height_interval(forms,kummer_finite_pair(f,r,l,D),
+                iterations,lower_error,upper_error)/4^m));
+        D=jac_mul(g,D,2);
+    );
+    error("could not obtain a finite Kummer pair");
+};
+
+kummer_check_period_disks(f,centers,radius,gap,root_radius,imag_weight=1) = {
     require(#centers==6 && poldegree(f)==6,"expected a sextic with six root disks");
-    my(projection=apply(z->real(z)+imag(z),centers));
+    my(projection=apply(z->real(z)+imag_weight*imag(z),centers));
     for(i=1,#centers,
         my(z=centers[i],coefficients=vector(7,j,subst(derivn(f,j-1,x),x,z)/(j-1)!));
         my(bounds=apply(c->abs(real(c))+abs(imag(c)),coefficients));
@@ -114,6 +130,6 @@ kummer_check_period_disks(f,centers,radius,gap,root_radius) = {
         require(bounds[1]+sum(j=3,7,bounds[j]*radius^(j-1))<linear,"uncertified root disk");
         require(real(z)^2+imag(z)^2<(root_radius-radius)^2,"root disk lies outside the radius bound");
     );
-    require(vecmin(vector(5,i,projection[i+1]-projection[i]))>gap+4*radius,
+    require(vecmin(vector(5,i,projection[i+1]-projection[i]))>gap+2*(1+abs(imag_weight))*radius,
         "root disk projections are too close");
 };

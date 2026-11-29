@@ -312,7 +312,7 @@ For this rank-four curve the dimension defect of the linear method is zero. The 
 
 #### Effective finiteness for five length-five ratios
 
-For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The ratio-four and ratio-twelve cases below have numerical cutoffs. The logarithm constants for the other three ratios still need to be evaluated. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
+For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The ratio-four, ratio-twelve and ratio-three-halves cases below have numerical cutoffs. The logarithm constants for the other two ratios still need to be evaluated. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
 
 Put $\alpha=(b/a)^{1/5}$, $A(s)=as^5-b$, $B(s)=5(as^3-b)$ and $C(s)=4(as-b)$. For a product solution with $Y>X\ge32$, the factors $1-X^{-2}$ and $1-4X^{-2}$ in $F(X)/X^5$ are increasing, so $1<t=Y/X<\alpha<2$. The quadratic equation in $X^2$ gives
 
@@ -519,6 +519,39 @@ After replaying the height certificate above, run the following with python-flin
 ~~~powershell
 python -B verify_677_ratio_twelve_lattice.py --workers 12 --matrix-out tmp/ratio-twelve-lattice.gp
 gp -q tmp/ratio-twelve-lattice.gp verify_677_ratio_twelve_lattice.gp
+~~~
+
+#### Numerical cutoff at ratio $3/2$
+
+Here $f(t)=36t^6+96t^5-300t^3+96t+81$. The [height verifier](verify_677_ratio_three_halves_height.gp) checks Flynn's duplication forms against Cantor arithmetic for the generators at $-21,-31/10,-23/10,-5/4$ and the infinity difference. The coefficient sums and homogeneous identities give $h_K-63\le\widehat h_K\le h_K+12$ in binary heights. The reductions at $7$ and $19$ have orders $143$ and $592$, so the rational torsion is trivial.
+
+The columns of
+$$U=\begin{pmatrix}
+1&0&1&0&1\\
+0&0&0&0&1\\
+1&0&0&0&0\\
+0&0&0&1&0\\
+1&-1&1&-1&0
+\end{pmatrix}$$
+give a unimodular change in this basis order. The interval height pairing is greater than $(1/2)\operatorname{Id}$, and its diagonal bounds $9/4,11/4,13/4,5,15/2$ give subgroup covolume below $32$. Applying the positive-multiple argument to the quartic in the naive height box at $64$ gives a shortest nonzero height vector longer than $2^{-198}$, since $4(2^{65}+1)^3<2^{198}$. Thus $I<32\cdot5^{5/2}2^{5\cdot198}<2^{1001}$. The general bound on $h_K(D)$ gives $\widehat h_K(D)\le3\log_2 X+23$. The largest absolute row sum of $U$ is four, so the original basis coefficients of $ID$ satisfy $|a_i|<2^3 I\sqrt{3\log_2 X+23}$.
+
+The six branch disks have radius $10^{-3}$ and centers
+$$(-2012-1273i,-2012+1273i,-397-429i,-397+429i,1076-72i,1076+72i)/1000.$$
+They are in increasing order for the projection $\operatorname{Re}t+\operatorname{Im}t/2$ and have gaps above $1/16$. The cycles joining consecutive roots give a homology basis as above. The squared norm of the projection is $5/4$, so the periods of $dt/z$ have magnitude below $2\pi(5/4)/(6(1/16)^2)<336$. All the roots have magnitude below three, so the periods of $t\,dt/z$ are below $1024$. The Hodge form exceeds $(3/609)\operatorname{Id}$ by integrating on the unit disk. The inverse real period matrix then has maximum row sum below $2^{50}$.
+
+There are no real roots and $f$ is positive on the real axis. Let $R(t)=\int_t^\infty (1,u)^T\,du/\sqrt{f(u)}$. For a point of positive ordinate the logarithm from $\infty_+$ is $-R(t)$. On the positive sheet, going from $+\infty$ to $-\infty$ ends at $\infty_-$, so the infinity difference has real logarithm $-R(-\infty)$. The cusp at $\alpha=(3/2)^{1/5}$ has negative ordinate and logarithm $R(\alpha)-R(-\infty)$, using the negative sheet from $\infty_-$ at $+\infty$. The imaginary part magnitudes of the three conjugate pairs exceed $1,2/5,7/100$, respectively. Thus $\sqrt f>1/6$ on the real axis. On $|t|\ge6$ the stronger inequality $\sqrt f\ge6(|t|/2)^3$ makes each tail smaller than one in both coordinates. Every coordinate of a fixed logarithm is consequently bounded by $12\cdot6\cdot6+2<512$. The first and third chain periods are purely imaginary by conjugation along their straight segments. With $p=\operatorname{Re}\pi_2$ and $q=\operatorname{Re}\pi_4$, the doubled real part of the period identity uses the actual periods $2p$ and $2q$. The original period coefficients before projection are smaller than $2^{65}I\sqrt{3\log_2 X+23}$, using $1+5\cdot2^3\cdot512+512<2^{15}$ and the inverse period bound.
+
+The Flynn comparison uses multiplier $1296$, square coefficient sums below $2^{35}$ and reverse linear sums below $2^9$. Hence $\hbar=144$ suffices and the Appell–Humbert argument gives $H^+(R)=2^{12}R^2+177$ with $H^-=0$ after multiplying the entire lift by $e^{33}$. The cusp height is bounded by using the integral parameter $u=2\alpha$, with $u^5=48$ and $|u|<3$ at every embedding. Multiplying the Kummer tangent coordinates at $2Q-\infty_+-\infty_-$ by $2^{10}$ clears denominators and gives conjugate magnitudes below $2^{32}$. The infinity difference has naive Kummer height six. The height triangle inequality for twice the cusp class then bounds its Flynn canonical height by $(32+12+6+12)\log 2<64$, and the fixed generator and period heights are also less than $64$.
+
+In Vogler's Theorem 1.6 take the eight fixed logarithms from the doubled identity, with degree $D=5$ by Eisenstein at $3$ for $u^5-48$. Take $E=e$, $\log V_i=2^{38}$ and $\log B=2048+\log(1+\log X)$. All logarithm norms are smaller than $2^{12}$, and the bounds on the generators, periods and index give the required coefficient heights. The degree and fixed height conditions follow from the verifier and $h(J)=\log300$. With $C_1<2^{4820}$ the total prefactor is below $2^{5510}$. Therefore
+$$2\log X<\log(6I)+2^{5510}(\log B)(\log\log B)^{17}.$$
+At $x=\log X\ge2^{5620}$, use $t=\log x\ge2810$ and $\log B<2t$. The ratio $2t(\log(2t))^{17}e^{-t}$ decreases for $t\ge2810$. At the endpoint $2t<2^{14}$ and $\log(2t)<2^4$, so the second term divided by $x$ is bounded by $2^{5592-5620}$, while $\log(6I)<1004$. This is impossible. Thus $\log X<2^{5620}$ and $|a_i|<2^{3816}$ for $X\ge32$. [Vogler, Theorem 1.6](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
+
+The exact centered search through $X=2^{48000}$ finds only the pair $(12,13)$ with $Y>X\ge3$, with the later center unrestricted. Its blocks have starts $(9,10)$ and both LCMs are $60060$. The numerical cutoff supplies the coefficient input for lattice reduction.
+
+~~~powershell
+gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_three_halves_height.gp
+python -B -c "from search_677_centered import product_residue_candidates; F=lambda x:x*(x*x-1)*(x*x-4); result=[(x//2,y//2) for x,y in product_residue_candidates(5,2,3,2**48001) if 6<=x<y and x%2==y%2==0 and 2*F(y//2)==3*F(x//2)]; print(result); assert result==[(12,13)]"
 ~~~
 
 #### Elliptic covers for the ratio $4/3$

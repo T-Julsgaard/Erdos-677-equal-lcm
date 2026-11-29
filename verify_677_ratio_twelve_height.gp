@@ -17,17 +17,6 @@ ratio_twelve_height_forms() = {
     apply(row->row*monomials,coefficients);
 };
 
-ratio_twelve_pair_height(f,forms,g,r,l,D) = {
-    for(m=0,3,
-        my(U=D[1]);
-        if(D==[1,0],return([0,0]));
-        if(poldegree(U)==2 && polcoef(U,0)!=0 && poldisc(U)!=0,
-            return(kummer_height_interval(forms,kummer_finite_pair(f,r,l,D),7,74,15)/4^m));
-        D=jac_mul(g,D,2);
-    );
-    error("could not obtain a finite Kummer pair");
-};
-
 ratio_twelve_check_pairing(f,forms,g,r,l,G) = {
     my(change=[0,0,0,1,0,0;1,-1,0,3,-2,1;-1,1,0,-3,1,0;
         1,-1,0,3,-1,1;-4,3,1,-10,6,-2;0,1,0,-2,0,-1]);
@@ -38,7 +27,7 @@ ratio_twelve_check_pairing(f,forms,g,r,l,G) = {
         for(j=1,6,my(c=change[j,i],T=jac_mul(g,G[j],abs(c)));D=jac_add(g,D,if(c<0,jac_neg(T),T)));
         D;
     ));
-    my(diag=apply(D->ratio_twelve_pair_height(f,forms,g,r,l,D),basis));
+    my(diag=apply(D->kummer_divisor_height_interval(f,forms,g,r,l,D,7,74,15),basis));
     my(upper=[1,3/2,5/2,2,7/2,9/2]);
     require(vecmin(vector(6,i,upper[i]-diag[i][2]))>0 && vecprod(upper)<16^2,
         "unexpected upper bounds on the reduced basis");
@@ -46,7 +35,7 @@ ratio_twelve_check_pairing(f,forms,g,r,l,G) = {
     for(i=1,6,
         [lo[i,i],hi[i,i]]=diag[i];
         for(j=i+1,6,
-            my(interval=ratio_twelve_pair_height(f,forms,g,r,l,jac_add(g,basis[i],basis[j])));
+            my(interval=kummer_divisor_height_interval(f,forms,g,r,l,jac_add(g,basis[i],basis[j]),7,74,15));
             lo[i,j]=lo[j,i]=(interval[1]-diag[i][2]-diag[j][2])/2;
             hi[i,j]=hi[j,i]=(interval[2]-diag[i][1]-diag[j][1])/2;
         );
