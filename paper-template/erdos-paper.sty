@@ -24,7 +24,9 @@
 
 \newcommand{\erdos@context}{}
 \newcommand{\erdos@runningtitle}{}
-\newcommand{\erdos@runningauthor}{}
+% The even-page head repeats the full \author names unless \runningauthor
+% overrides it, for example to shorten a long author list.
+\newcommand{\erdos@runningauthor}{\@author}
 \newcommand{\papercontext}[1]{\gdef\erdos@context{#1}}
 \newcommand{\runningtitle}[1]{\gdef\erdos@runningtitle{#1}}
 \newcommand{\runningauthor}[1]{\gdef\erdos@runningauthor{#1}}
