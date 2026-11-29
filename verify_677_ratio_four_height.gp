@@ -4,16 +4,7 @@
 
 read("verify_677_genus2_reduction.gp");
 
-ratio_four_height_exponents(degree) = {
-    my(exponents=List());
-    for(i=0,degree,for(j=0,degree-i,for(k=0,degree-i-j,
-        listput(exponents,[i,j,k,degree-i-j-k]);
-    )));
-    Vec(exponents);
-};
-ratio_four_height_monomial(e) = k1^e[1]*k2^e[2]*k3^e[3]*k4^e[4];
-ratio_four_height_coefficient(P,e) =
-    polcoef(polcoef(polcoef(polcoef(P,e[1],k1),e[2],k2),e[3],k3),e[4],k4);
+read("verify_677_genus2_height.gp");
 
 ratio_four_height_forms() = {
     my(coefficients=[
@@ -23,107 +14,13 @@ ratio_four_height_forms() = {
         [0, 4, 0, -51200, 1253376, 0, 0, -18432, 770048, 0, -78592, 7999488, -73728, 8294400, 147456, 0, 0, -32768, -7593984, -256, -221184, 3276800, 0, 43646976, -278528, -1728, 51200, -43646976, 691200, -3424256, -13676544, 32768, -49545216, -45744128, -14745600],
         [1, 0, 25600, -2880000, 125640704, 0, 4608, -3145728, -109375488, 10368, -10358784, 508297216, -4147200, 967606272, 43651072, 0, 20736, -6561792, -45088768, 73728, -24012800, 1213562880, -15335424, 2765684736, 441188352, 25600, -29786112, -520617984, -3145728, 4376494080, 1861943296, -46080000, 2662203392, 3062956032, 4355784704]
     ]);
-    my(monomials=apply(ratio_four_height_monomial,ratio_four_height_exponents(4))~);
+    my(monomials=apply(kummer_monomial,kummer_exponents(4))~);
     apply(row->row*monomials,coefficients);
-};
-
-ratio_four_height_difference(forms) = {
-    my(exponents=ratio_four_height_exponents(8));
-    my(degree_four=ratio_four_height_exponents(4));
-    my(monomials=apply(ratio_four_height_monomial,degree_four));
-    my(products=concat(apply(P->apply(m->P*m,monomials),forms)));
-    my(A=Mat(apply(P->apply(e->ratio_four_height_coefficient(P,e),exponents)~,products)));
-    my(B=Mat(vector(4,i,apply(e->ratio_four_height_coefficient([k1,k2,k3,k4][i]^8,e),exponents)~)));
-    my(weights=matinverseimage(A,B));
-    require(#weights==4,"missing homogeneous identities");
-    my(d=denominator(weights),C=d*weights);
-    require(A*C==d*B,"invalid homogeneous identities");
-    my(lower=vecmax(vector(4,i,vecsum(abs(C[#monomials+1..#products,i])))));
-    my(upper=vecmax(apply(P->vecsum(abs(apply(e->ratio_four_height_coefficient(P,e),degree_four))),forms[2..5])));
-    require(upper<2^36 && lower<2^177,"unexpected height difference bounds");
-};
-
-ratio_four_flynn_square_rows(pair) = {
-    my(a='aa,c='cc,degree=25);
-    vector(2*(degree+1)^2,i,
-        my(j=(i-1)%(degree+1)^2);
-        polcoef(polcoef(pair[1+(i-1)\(degree+1)^2],j\(degree+1),a),j%(degree+1),c)
-    )~;
-};
-
-ratio_four_check_flynn_heights(f) = {
-    my(a='aa,c='cc,k='kk,s=a+c,p=a*c,disc=(a-c)^2);
-    my(fa=subst(f,x,a),fc=subst(f,x,c));
-    my(F=288+64*s-200*s*p+64*s*p^2+18*p^3,W=(F^2-4*fa*fc)/disc);
-    require(type(W)=="t_POL","expected exact Kummer numerator division");
-
-    \\ Reduce disc^3 times each k^j using disc*k^2=2*F*k-W.
-    my(red=[[disc^3,0],[0,disc^3],[0,0],[0,0],[0,0]]);
-    for(j=3,5,red[j]=[-W*red[j-1][2]/disc,red[j-1][1]+2*F*red[j-1][2]/disc]);
-    my(columns=apply(e->s^e[1]*p^e[2]*red[e[3]+1],ratio_four_height_exponents(4)));
-    my(odd=[k*c-18*p*c^3-64*p*c^2,k+(200-64*p)*c-(128+18*s)*c^3,c^3,c^2,c,1]);
-    my(targets=apply(R->my(T=substvec(R,[a,c],[c,a]),N=R^2*fa+T^2*fc-R*T*(F-disc*k));
-        require(poldegree(N,k)<=3,"unexpected degree in the square numerator");
-        sum(j=0,3,polcoef(N,j,k)*red[j+1])/disc
-    ,odd));
-
-    my(A=Mat(apply(ratio_four_flynn_square_rows,columns)));
-    my(C=matinverseimage(A,Mat(apply(ratio_four_flynn_square_rows,targets))));
-    require(#C==6,"missing Flynn coordinate squares");
-    for(i=1,#C,
-        require(columns*C[,i]==targets[i],"invalid Flynn square identity");
-    );
-    require(576%denominator(C)==0 && vecmax(apply(v->vecsum(abs(576*v)),Vec(C)))<2^33,
-        "unexpected coefficient lengths for the odd squares");
-    require(576*max(5^2,329^2/4)<2^33 && 330<2^9,
-        "unexpected coefficient lengths for the even coordinates");
-
-    my(alpha=Mod(x,x^5-4),value=subst(f,x,alpha),z=5*(alpha^3-4));
-    require(value==z^2 && z!=0,"invalid ratio-four cusp");
-    my(correction=-400*alpha+384*alpha^3+81*alpha^4);
-    my(K=[4*value,8*alpha*value,4*alpha^2*value,subst(deriv(f,x),x,alpha)^2-4*value*correction]);
-    my(bounds=apply(v->vecsum(abs(Vec(subst(lift(v),x,2*x)))),K));
-    require(denominator(K)==1 && vecmax(bounds)<2^29 && max(9,1024)<=2^10,
-        "unexpected Kummer height bounds for the cusp or infinity difference");
-};
-
-ratio_four_kummer(r,l,D) = {
-    my([U,V]=D);
-    require(poldegree(U)==2 && polcoef(U,0)!=0,"expected two finite original abscissae");
-    my(u=Mod(x,U),T=r+l/u,Z=l*V/u^3);
-    my(sumt=trace(T),prodt=norm(T),separation=sumt^2-4*prodt);
-    require(separation!=0,"expected distinct original abscissae");
-    my(F0=288+64*sumt-200*sumt*prodt+64*sumt*prodt^2+18*prodt^3);
-    my(coordinates=apply(lift,[1,sumt,prodt,(F0-2*norm(Z))/separation]));
-    require(#select(v->poldegree(v,y)>0,coordinates)==0,"nonrational Kummer coordinates");
-    apply(v->polcoef(v,0,y),coordinates);
-};
-
-ratio_four_primitive(coordinates) = {
-    my(integers=denominator(coordinates)*coordinates);
-    integers/content(integers);
-};
-
-ratio_four_height_interval(forms,point) = {
-    my(delta=forms[2..5],variables=[k1,k2,k3,k4],K=ratio_four_primitive(point));
-    require(substvec(forms[1],variables,K)==0,"point is off the Kummer surface");
-    for(i=1,6,K=ratio_four_primitive(substvec(delta,variables,K)));
-    my(e=logint(vecmax(abs(K)),2));
-    [(e-59)/4^6,(e+13)/4^6];
 };
 
 ratio_four_check_period_bounds(f) = {
     my(centers=[-6604,-2114,-458-691*I,-458+691*I,1261-279*I,1261+279*I]/1000);
-    my(radius=1/1000,projection=apply(z->real(z)+imag(z),centers));
-    for(i=1,#centers,
-        my(z=centers[i],coefficients=vector(7,j,subst(derivn(f,j-1,x),x,z)/(j-1)!));
-        my(bounds=apply(c->abs(real(c))+abs(imag(c)),coefficients));
-        my(linear=vecmax(abs([real(coefficients[2]),imag(coefficients[2])]))*radius);
-        require(bounds[1]+sum(j=3,7,bounds[j]*radius^(j-1))<linear,"uncertified root disk");
-        require(real(z)^2+imag(z)^2<(7-radius)^2,"root disk lies outside the radius bound");
-    );
-    require(vecmin(vector(5,i,projection[i+1]-projection[i]))>1/2+4*radius,
-        "the root disk projections are too close");
+    kummer_check_period_disks(f,centers,1/1000,1/2,7);
     require(16*(22/7)/3<17 && 7*17<120 && vecsum(abs(Vec(f)))==481,
         "unexpected archimedean integral bounds");
     require(24*120^3*481^2/9<2^40 && 2400+241<2^12,
@@ -150,18 +47,19 @@ ratio_four_check_logarithm_parameters(forms) = {
 
 {my(f=four_sextic,[g,base,G]=ratio_four_enlarged_basis(f),r=Mod(y,subst(f,x,y)/9));
 my(l=subst(deriv(f,x),x,r),forms=ratio_four_height_forms());
-ratio_four_height_difference(forms);
-ratio_four_check_flynn_heights(f);
+kummer_height_difference(forms,36,177);
+kummer_check_flynn_coordinates(f,576,33,9);
+kummer_check_integral_cusp(f,4,29);
 require(forms[1]!=0 && 4*(2^61+1)^3<2^186 && 16*5^5<2^16,
     "unexpected Kummer height count or index bound");
 my(slopes=[1,-38/5,-34/5,-1]);
 my(controls=concat(apply(t->my(z);require(issquare(subst(f,x,t),&z),"invalid slope");
     [0,1,t,64*t^2+18*t^3+6*abs(z)],slopes),[[0,0,1,1024/9]]));
-require(vecmax(apply(K->vecmax(abs(ratio_four_primitive(K))),controls))<2^23
+require(vecmax(apply(K->vecmax(abs(kummer_primitive(K))),controls))<2^23
     && 2*(23+12)*(3/4)<64,"unexpected canonical height bounds for the enlarged basis");
 for(i=1,#G,
     my(K2=substvec(forms[2..5],[k1,k2,k3,k4],controls[i]));
-    require(K2[1] && K2/K2[1]==ratio_four_kummer(r,l,jac_mul(g,G[i],2)),
+    require(K2[1] && K2/K2[1]==kummer_finite_pair(f,r,l,jac_mul(g,G[i],2)),
         "Kummer doubling disagrees with Cantor arithmetic");
 );
 
@@ -175,15 +73,15 @@ my(basis=vector(5,i,
     );
     D;
 ));
-my(diagonal=apply(D->ratio_four_height_interval(forms,ratio_four_kummer(r,l,D)),basis));
+my(diagonal=apply(D->kummer_height_interval(forms,kummer_finite_pair(f,r,l,D),6,59,12),basis));
 require(diagonal[1][2]<1 && vecmax(apply(h->h[2],diagonal[2..5]))<2,
     "unexpected upper bounds for the basis heights");
 my(lo=matrix(5,5,i,j),hi=matrix(5,5,i,j));
 for(i=1,5,
     [lo[i,i],hi[i,i]]=diagonal[i];
     for(j=i+1,5,
-        my(S=ratio_four_kummer(r,l,jac_add(g,basis[i],basis[j])));
-        my(interval=ratio_four_height_interval(forms,S));
+        my(S=kummer_finite_pair(f,r,l,jac_add(g,basis[i],basis[j])));
+        my(interval=kummer_height_interval(forms,S,6,59,12));
         lo[i,j]=lo[j,i]=(interval[1]-diagonal[i][2]-diagonal[j][2])/2;
         hi[i,j]=hi[j,i]=(interval[2]-diagonal[i][1]-diagonal[j][1])/2;
     );

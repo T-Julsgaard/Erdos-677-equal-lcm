@@ -312,7 +312,7 @@ For this rank-four curve the dimension defect of the linear method is zero. The 
 
 #### Effective finiteness for five length-five ratios
 
-For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The ratio-four case below has a numerical cutoff. The logarithm constants for the other four ratios still need to be evaluated. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
+For each of the five length-five ratios $2,4,6,12,3/2$, the certified Jacobian rank gives an effectively computable upper bound on the earlier start. The argument applies to all positive integral centers satisfying the block-product equation for that ratio. It uses an archimedean logarithm at the real cusp and requires no projective or affine Chabauty rank inequality. The ratio-four and ratio-twelve cases below have numerical cutoffs. The logarithm constants for the other three ratios still need to be evaluated. [Bertrand, Proposition 8 and its corollary](https://www.numdam.org/article/SB_1985-1986__28__21_0.pdf) · [Philippon–Waldschmidt, Theorem 2.1 and §9(d)](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProjectEuclid/IllinoisJM32-1988.pdf)
 
 Put $\alpha=(b/a)^{1/5}$, $A(s)=as^5-b$, $B(s)=5(as^3-b)$ and $C(s)=4(as-b)$. For a product solution with $Y>X\ge32$, the factors $1-X^{-2}$ and $1-4X^{-2}$ in $F(X)/X^5$ are increasing, so $1<t=Y/X<\alpha<2$. The quadratic equation in $X^2$ gives
 
@@ -467,6 +467,43 @@ Install python-flint 0.9.0 to replay the [integral and centered search verifier]
 ~~~powershell
 python -B verify_677_ratio_four_lattice.py --workers 8 --matrix-out tmp/ratio-four-lattice.gp
 gp -q tmp/ratio-four-lattice.gp verify_677_ratio_four_lattice.gp
+~~~
+
+#### Numerical cutoff at ratio $12$
+
+The sextic here is $f(t)=9t^6+192t^5-600t^3+192t+1296$. The [height verifier](verify_677_ratio_twelve_height.gp) uses Flynn's duplication forms with the same homogeneous certificate as at ratio four. The coefficient sums of the duplication forms are less than $2^{44}$, and the homogeneous lower bound uses integer multipliers of total coefficient sum less than $2^{221}$. Telescoping gives $h_K-74\le\widehat h_K\le h_K+15$ in binary heights. The verifier checks each generator's Kummer doubling against exact Cantor arithmetic. Reductions at $7$ and $19$ have orders $143$ and $592$, which certify trivial rational torsion. [Flynn's defining and duplication forms](https://people.maths.ox.ac.uk/flynn/genus2/kummer/)
+
+In basis order $-22,-106/5,-20/11,-34/21,-1,\infty_--\infty_+$, the columns of the matrix
+$$U=\begin{pmatrix}
+0&0&0&1&0&0\\
+1&-1&0&3&-2&1\\
+-1&1&0&-3&1&0\\
+1&-1&0&3&-1&1\\
+-4&3&1&-10&6&-2\\
+0&1&0&-2&0&-1
+\end{pmatrix}$$
+give a unimodular change. Seven Kummer doublings certify that the height pairing in this basis exceeds $(1/8)\operatorname{Id}$. If a Mumford representative is outside the finite-pair chart, double it by Cantor arithmetic and scale the height interval back by $1/4$. The six diagonal bounds $1,3/2,5/2,2,7/2,9/2$ give subgroup covolume less than $16$. The Kummer box for naive height at most $75$ contains at most $4(2^{76}+1)^3<2^{231}$ zeros of the defining quartic. The positive-multiple argument then gives a shortest nonzero height vector longer than $2^{-231}$, so the index is
+$$I<16\cdot6^3\cdot2^{6\cdot231}<2^{1398}.$$
+
+For a possible solution $X\ge32$, the general cusp bounds give $\widehat h_K(D)\le3\log_2 X+26$. The reduced-basis coefficients of $ID$ consequently have magnitudes less than $3I\sqrt{3\log_2 X+26}$. The maximum absolute row sum of $U$ is $26$, so the original basis coefficients $a_i$ are bounded by $2^7 I\sqrt{3\log_2 X+26}$.
+
+The six branch disks have radius $10^{-3}$ and centers
+$$(-21185,-2021,-541-1031i,-541+1031i,1477-545i,1477+545i)/1000.$$
+Rouché's theorem certifies the disks. Their consecutive projection gaps on $\operatorname{Re}t+\operatorname{Im}t$ are greater than $2/5$, and all roots have magnitude less than $22$. Use the four cycles joining consecutive roots as at ratio four. On each segment the four other roots are farther than $(2/5)/\sqrt{2}$. Integrating out the endpoint square roots bounds the periods of $dt/z$ by $4\pi/(3(2/5)^2)<27$, and those of $t\,dt/z$ by $22\cdot27<600$. The Hodge form exceeds $(3/2289)\operatorname{Id}$ by integrating over $|t|\le1$ with $|f(t)|\le2289$. Its determinant bounds the inverse real period matrix by $2^{52}$ in the maximum row-sum norm.
+
+Both conjugate pairs lie off the real axis and the half-lines outside the two real roots have $f(t)>0$. The five finite generator logs and the cusp log use the same two real half-line tails as at ratio four, with the slope list above and $\alpha=12^{1/5}$. The imaginary parts of all four nonreal roots have magnitude greater than $1/2$. The two real roots are more than $19$ apart. On either half-line from its endpoint $r$ through $|t|\le44$, it follows that $\sqrt{f(t)}>3\sqrt{|t-r|}$. The tail beyond $|t|=44$ contributes less than one to each coordinate, using $\sqrt{f(t)}\ge3(|t|/2)^3$. Each coordinate of a real generator or cusp log is therefore less than $2(44\cdot(2/3)\sqrt{66}+1)<512$ in magnitude. As at ratio four, periods one and three are purely imaginary. Taking real parts and doubling leaves two actual period logarithms, each of norm less than $2^{11}$. The four period coefficients before projection are bounded by $2^{71}I\sqrt{3\log_2 X+26}$ from the inverse period matrix and $1+6\cdot2^7\cdot512+512<2^{19}$.
+
+The Flynn coordinate comparison now uses multiplier $5184$, square forms of coefficient sums below $2^{43}$, and linear forms below $2^{10}$ in the reverse direction. Thus the Flynn canonical height in natural logs is $2\log 2$ times the binary Kummer canonical height and $\hbar=170$ suffices. The original generators have primitive Kummer coordinates below $2^{24}$. For the cusp class use $2[Q-\infty_+]=[2Q-\infty_+-\infty_-]+[\infty_--\infty_+]$ as at ratio four. The respective Kummer naive heights on the right are less than $27$ and at most $10$. These bounds give Flynn canonical heights below $128$ for all fixed classes, including the two period terms. The Appell–Humbert argument used for ratio four applies with the same coordinate comparison, analytic Kummer error interval $[-15\log2,74\log2]$, and Hodge form lower bound $3/2289$. It gives Flynn coordinate growth $H^+(R)=2^{14}R^2+210$ with $H^-=0$ after multiplying the lift by $e^{40}$.
+
+Apply Vogler's Theorem 1.6 with the six generator logs, the cusp log and two period logs. Its input field has degree five by Eisenstein at $3$ for $x^5-12$. Use $E=e$, $\log V_i=2^{38}$ and $\log B=2048+\log(1+\log X)$. The nine fixed logarithms have norm less than $2^{11}$. The coefficient bound follows from the $a_i$ bound and the period bound with $I<2^{1398}$. Also $\log\log B$ dominates $1,1/5,(38/5)\log 2,\log1296$ and $170/(19!2^{36})$. The verifier checks the remaining inequalities on $V_i$. In Chapter 7, with $k=9$ and $d=19$, one can bound $\log21$ by four. This gives $C_{13}<1372\cdot28088\cdot21!\cdot20^{18}$ and $C_2\le19C_{13}^{37}/(19!2^{36})<2^{6145}$. Also $C_3<2^{32}$, so $C_1<2^{6200}$. Including the field and $V_i$ factors gives
+$$2\log X<\log(6I)+2^{7000}(\log B)(\log\log B)^{19}.$$
+If $x=\log X\ge2^{7100}$, put $t=\log x\ge3550$. The ratio $2t(\log(2t))^{19}e^{-t}$ decreases in this range and $\log B<2t$. At the endpoint $x=2^{7100}$, use $2t<2^{14}$ and $\log(2t)<2^4$. The second term divided by $x$ is then bounded by $2^{7090-7100}$, and $\log(6I)<1401$. This contradicts the inequality. Thus $\log X<2^{7100}$ and $|a_i|<2^{4957}$ for $X\ge32$. [Vogler, Theorem 1.6 and Chapter 7](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
+
+The exact centered search through $X=2^{48000}$ gives only $(5,8)$ with $Y>X\ge3$. The later center is unrestricted. The pair has gap three and its block LCMs are $420$ and $2520$. The numerical cutoff above is the input to lattice reduction, which is needed to cover the remaining range.
+
+~~~powershell
+gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_local.gp verify_677_ratio_twelve_height.gp
+python -B -c "from search_677_centered import product_residue_candidates; F=lambda x:x*(x*x-1)*(x*x-4); pairs=[(x//2,y//2) for x,y in product_residue_candidates(5,1,12,2**48001) if 6<=x<y and x%2==y%2==0 and F(y//2)==12*F(x//2)]; print(pairs); assert pairs==[(5,8)]"
 ~~~
 
 #### Elliptic covers for the ratio $4/3$
