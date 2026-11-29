@@ -4,7 +4,9 @@ A LaTeX template for mathematics papers: the editable [manuscript starter](paper
 
 ## Writing a paper
 
-1. Copy both files together into the manuscript directory and edit the copy of `paper.tex`. Set the title and the byline with the authors' full names. Separate several authors with `\and`, and put affiliations or funding in `\thanks`, which prints as a first-page footnote.
+1. Copy both files together into the manuscript directory and edit the copy of `paper.tex`. Set the title and the byline with the authors' full names. Separate several authors with `\and`, and put funding or acknowledgements in `\thanks`, which prints as a first-page footnote.
+   - Give each author one `\authorinfo{Name}{ORCID iD}` line. The closing author block after the references lists each name with a link to the ORCID record. Leave the second argument empty for an author without an ORCID iD. The starter already has Thomas Julsgaard's ORCID iD, 0009-0002-2074-6320.
+   - `\paperlicense{...}` prints the copyright and licence statement as an unmarked first-page footnote. The default is CC BY 4.0 for papers. Set the year and add any co-authors to the copyright holders.
 2. Take the mathematical claims from the project's own research notes. State the exact hypotheses and proved ranges, say which cases remain open, and check authorship and citations before circulating the paper.
 3. Put the main theorem near the start of the introduction. Follow it with unnumbered headings for earlier work and proof strategy where useful. Name later sections for their mathematical content and use sentence case. Use numbered subsections where the argument needs them.
 4. Use the provided theorem and proof environments, `\label`, `\ref`, `\eqref` and `\cite`. If the proof relies on computations, add a verification appendix with the exact commands, bounds, certificates and expected outcomes for the claims used.
