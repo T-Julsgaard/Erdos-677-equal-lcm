@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T18:23:49.502Z",
+  "updated": "2026-11-29T18:58:23.191Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -8,8 +8,8 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 4",
       "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
-      "next": "Evaluate a numerical constant for the Philippon–Waldschmidt lower bound on the fixed ratio-four logarithms, and insert it into the cutoff formula.",
-      "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
+      "next": "Enclose the first coordinates of the fixed logarithms and periods, certify a lattice lower bound, and compare its cutoff with the exact centered search.",
+      "check": "Give a verified reduced cutoff or certify exclusion. Retain the zero-product controls as a check on the domain.",
       "refs": [
         "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
         "HANDOFF-NEXT.txt"
@@ -76,6 +76,17 @@ globalThis.erdos677Queue = {
           "outcome": "released",
           "result": "Stopped at the user's request after locating Vogler's explicit genus-two theorem. HANDOFF-NEXT.txt records the theorem inputs and remaining cutoff calculation. No classes were removed.",
           "refs": []
+        },
+        {
+          "at": "2026-11-29T18:58:23.190Z",
+          "by": "codex-r4-resume",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "A positive ratio-four solution has natural log of its earlier center below 2^17000. For X at least 32 the logarithm coefficients are below 2^9492 in magnitude. The Jacobian index is below 2^938. The existing sieve classes and controls were not narrowed by the cutoff.",
+          "refs": [
+            "RESEARCH.md#a-numerical-cutoff-at-ratio-four",
+            "verify_677_ratio_four_height.gp"
+          ]
         }
       ]
     },
