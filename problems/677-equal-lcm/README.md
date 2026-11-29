@@ -16,6 +16,8 @@ At ratio $4$, the [modulo-four sieve](RESEARCH.md#local-restrictions-modulo-four
 
 At ratio $12$, the [tests at 2, 3 and 29](RESEARCH.md#local-restrictions-at-ratio-12) cut the 256 candidate classes modulo four to 24.
 
+The [checks at 3 and at good primes](RESEARCH.md#local-restrictions-at-ratios-6-and-32) leave 96 classes at ratio $6$ and 18 at ratio $3/2$.
+
 The [perfect-power argument](RESEARCH.md#product-ratios-that-are-perfect-powers) rules out ratio $8$ at length nine, four ratios at length ten, and all other eligible perfect-power cases through length thirty. Run `python verify_677_power_ratios.py` to reproduce these exclusions.
 
 Run `python search_677_centered.py` from this folder with Python 3.9 or later. See the [research notes](RESEARCH.md) for proofs, search bounds, and extended runs.

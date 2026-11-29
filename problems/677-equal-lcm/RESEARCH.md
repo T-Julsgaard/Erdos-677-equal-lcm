@@ -174,6 +174,14 @@ For finite $t$ modulo 29, the reduction of a collision must have a square $U$ sa
 
 Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_local.gp verify_677_ratio_twelve_dyadic.gp verify_677_ratio_twelve_sieve.gp` from this folder.
 
+#### Local restrictions at ratios $6$ and $3/2$
+
+Both ratios also force $3\mid X$ and $3\nmid Y$. The chart $w=1/(3t)$, $v=z/(3t^3)$ reduces to $v^2=1+2w$ in both cases. Its three smooth residue disks are $(0,1),(0,-1),(1,0)$. The same ramified-quadratic halving calculation as at ratio $12$ leaves 128 of 512 candidate vectors at ratio $6$ and 32 of 128 at ratio $3/2$.
+
+The integral-center test on the projected Jacobian gives a further restriction at the good prime 37 for ratio $6$, leaving 96 classes modulo four. For ratio $3/2$, the test at 13 leaves 20 classes and the test at 19 leaves 18. The [verifier](verify_677_reciprocal_ratios.gp) certifies each Jacobian order by counting points over the residue field and its quadratic extension. Both ratios remain open.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_reciprocal_ratios.gp` from this folder.
+
 #### The 3-adic quotient stabilizes modulo four when $v_3(ab)=1$
 
 For the ratios $3,6,12,3/2$, the 2-primary torsion of $J(\mathbb Q_3)$ has exponent dividing four. In particular $4J(\mathbb Q_3)=8J(\mathbb Q_3)$, so passing to a higher power of two at 3 gives the same local quotient.
@@ -458,6 +466,8 @@ At lengths five, seven, eight and nine, any collision requires a retained edge a
 Run `python verify_677_all_edges.py` for length five. Pass `--length 7 --cutoff 100 --decay 1`, `--length 8 --cutoff 78 --decay 1`, or `--length 9 --cutoff 100 --decay 1` for the other cases. The optional `--workers` flag parallelizes the auxiliary polynomial and resultant calculations and the searches by ratio.
 
 In particular, a length-nine collision would use every shift from $-8$ to $8$. Each of the nine equal-position pairs needs its own prime base, and all nine corresponding powers divide the gap $m-n$.
+
+At length ten the auxiliary calculation bounds the earlier start of a collision missing a link with maximal prime power greater than 100 by $n<2^{23479}$. The exact search through this bound is pending.
 
 As in the graph construction below, assign every maximal prime power of the common LCM exceeding $C$ to its unique pair of entries. The retained factors are pairwise coprime. Their products at each entry divide that entry, and the product of the residual factors on either side divides $D_k(n)\operatorname{lcm}(1,\ldots,C)$ on the earlier side and $D_k(m)\operatorname{lcm}(1,\ldots,C)$ on the later side. Write $B=\max D_k\cdot\operatorname{lcm}(1,\ldots,C)$ and $T=\operatorname{lcm}(1,\ldots,k-1)$.
 

@@ -1,7 +1,7 @@
 Erdős #677 research checkpoint, 29 November 2026
 
-The research resumed after the 28 November pause. The usage target is
-5% remaining in the five-hour Codex window. Use the live usage reading.
+The user asked to stop at this checkpoint. The usage target, if the
+user resumes it, is 5% remaining in the five-hour Codex window.
 
 The general problem remains open. Disjoint length-five collisions are
 excluded at ratios 3 and 4/3. The five open length-five ratios are 2, 4,
@@ -52,8 +52,21 @@ reproduced. A Néron model argument in RESEARCH.md shows that the
 12 and 3/2. A stronger sieve therefore needs other places or a
 condition beyond the 3-adic Jacobian quotient.
 
-The length-ten all-pairs run was stopped before it printed a bound.
-It can be restarted from this directory with:
+Ratios 6 and 3/2 now have modulo-four restrictions at 3 and at good
+primes. At ratio 6 the 3-adic restriction leaves 128 candidates, and
+the test at 37 leaves 96. At ratio 3/2 the corresponding counts at
+3, 13 and 19 are 32, 20 and 18. Replay with:
+
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_reciprocal_ratios.gp
+
+The length-ten run computed a missing-link bound of 2^23479 for
+cutoff 100. The exhaustive search was interrupted. To finish the
+search without recomputing the polynomial bounds, run from this
+directory:
+
+  python -B -c "from verify_677_all_edges import find_collision; print(find_collision(10, 2**23479, 16))"
+
+To recompute both parts, run:
 
   python -B verify_677_all_edges.py --length 10 --cutoff 100 --decay 1 --workers 16
 
