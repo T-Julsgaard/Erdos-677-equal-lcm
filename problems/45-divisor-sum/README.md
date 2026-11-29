@@ -14,6 +14,24 @@ Read the [paper](paper/paper.pdf) or build it with `tectonic paper.tex` from the
 
 Run `python verify_minimum.py` with Python 3.9 or later to check the full proof locally. The program verifies the colourings for all smaller integers and checks every branch of the [arithmetic certificate](332640-proof.tree.gz). [Proof and research notes](RESEARCH.md)
 
+### Lean proof
+
+The [Lean project](lean/) proves the minimum in Lean 4 using only the core library. [`Main.lean`](lean/Erdos45/Main.lean) states it as `erdos45_minimum`.
+
+```lean
+theorem erdos45_minimum :
+    Forces 332640 1 ∧ ∀ n, 0 < n → n < 332640 → ¬ Forces n 1
+```
+
+Here `Forces n m` says that every red-blue colouring of the proper divisors at least $m$ has distinct divisors of one colour summing to $n$. The companion `erdos45_minimum_without_one` proves the same minimum with divisor 1 omitted. Both halves follow the Python verifiers.
+
+- **Upper bound.** [`Upper.lean`](lean/Erdos45/Upper.lean) replays the decision tree and proves the replay sound. Whenever it accepts, no avoiding colouring exists.
+- **Lower bound.** [`Lower.lean`](lean/Erdos45/Lower.lean) proves once that no distinct reciprocals of the 22 denominators sum to 1. It then checks the blue totals for every smaller integer and the greedy colourings for the rest.
+
+The kernel checks every proof step. The two exhaustive runs, `checkAll_eq_true` and `checkTree_eq_true`, are evaluated with `native_decide`. They therefore also trust Lean's compiler, through the `Lean.ofReduceBool` axiom. The certificate is embedded as hex in `Erdos45/Certificate.lean`. Regenerate it with `node gen_certificate.mjs` from the `lean/` folder.
+
+Build it with `lake build` from the `lean/` folder.
+
 ### Earlier lower-bound scan
 
 The following twelve integers through $1{,}000{,}000$ were left by the lower-bound constructions alone. The first is now known to be the minimum.

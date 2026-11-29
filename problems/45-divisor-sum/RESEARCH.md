@@ -16,6 +16,24 @@ The certificate is a preorder sequence of bytes. Zero denotes a contradiction le
 
 For 332,586 smaller integers, a single list of 22 reciprocal denominators gives a colour class with no target sum and leaves the other class with total below its target. The verifier checks the reciprocal list before using it. For the remaining 53 integers, it constructs individual colourings and checks that the greedy class has no subset summing to its target and the other class has total below its target.
 
+## Lean formalisation
+
+The `lean/` project restates the problem without Mathlib. `Divisor n m d` means $m \le d < n$ and $d \mid n$. `HasMono n m colour` asks for a duplicate-free list of such divisors, all of one colour, summing to $n$. `Forces n m` requires this for every colouring `Nat → Bool`. `Erdos45/Main.lean` proves that 332,640 is the least positive $n$ with `Forces n 1`, and also the least with `Forces n 2`.
+
+### Upper bound
+
+`Upper.checkTree` reads the same certificate bytes as `verify_minimum.py`, from a hex copy in `Certificate.lean`. It replays the propagation passes in the same order and accepts exactly the same tree. Each colour keeps a bitset whose bit $j$ means that some divisors of that colour total $332{,}640-j$. The soundness proof fixes a colouring $c$ with no monochromatic sum. It maintains the following invariant: every set bit is witnessed by distinct divisors of the right colour under $c$, none of them still uncoloured. A forced move then agrees with $c$, because the other colour would complete a sum. A contradiction leaf is impossible, and each decision follows the branch that matches $c$. Any accepting run therefore contradicts the assumption. The colour exchange `HasMono.of_not` reduces every colouring to one with 166,320 red.
+
+### Lower bound
+
+`Lower.shared_red` turns a red sum $\sum n/k = n$ into $\sum 360360/k = 360360$ over distinct denominators $k$. A single bitset over those 22 values rules this out, and the kernel checks it by `decide`. For each $n<332{,}640$, `Lower.check` enumerates the proper divisors by factor pairs below 578. It then confirms that the blue class totals less than $n$. For the remaining integers it checks the greedy colouring, with blue total below $n$ and no red subset sum equal to $n$.
+
+### Trust and verification
+
+Only `Lower.checkAll_eq_true` and `Upper.checkTree_eq_true` use `native_decide`. These two steps trust Lean's compiler and runtime arithmetic through `Lean.ofReduceBool`. The bitset test `bitAt` reads only the low bits of a number and is proved equal to `Nat.testBit`. The evaluated code uses local list functions, each proved equal to the library function it replaces.
+
+On 29 November 2026 the proof was checked with a WebAssembly build of Lean 4.28.0-pre (commit `38f3c0c`) running under Node. That build cannot import separately compiled modules, so the modules were concatenated in import order with the `import` lines removed. The run took 54 minutes and reported no errors and no warnings. The lower-bound evaluation took about 4 minutes and the decision tree about 45. The axiom listing for both main theorems contains neither `sorryAx` nor any declaration from this project. Its only axioms are `propext` and `Lean.ofReduceBool`. The pinned native toolchain, Lean 4.29.1, has not yet run `lake build` on this project.
+
 ## First research pass
 
 Research began on 27 November 2026 with $332{,}640$, the first candidate left by the scan through one million. The scan reproduced the same twelve undecided integers and the bound $n_2 \ge 332{,}640$. The original question includes the divisor 1. [Erdős’s question, item 8](https://revistas.usp.br/resenhasimeusp/article/download/74798/78366/0)
