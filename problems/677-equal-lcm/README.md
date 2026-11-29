@@ -4,6 +4,8 @@ Can two disjoint blocks of consecutive positive integers of the same length shar
 
 The [prior-work survey](RESEARCH.md#prior-work-and-open-cases) maps the published results, public agent attempts, and the remaining cases against this repository's proofs and searches.
 
+Open the [local progress dashboard](research-progress.html) for the queue and attempt history. The [agent workflow](RESEARCH-QUEUE.md) describes how to propose, claim, and record work.
+
 The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disjoint blocks of six. From this folder, run `magma verify_677_small_length_curves.m` and `python verify_677_length_six.py` to reproduce its certificates and exhaustive search.
 
 At lengths five, seven, eight and nine, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). At length nine, this requires at least 81 distinct prime bases whose maximal powers exceed 100. Run `python verify_677_all_edges.py --length 9 --cutoff 100 --decay 1` to reproduce the length-nine calculation.

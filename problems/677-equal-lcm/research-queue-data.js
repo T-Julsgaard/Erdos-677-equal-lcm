@@ -1,0 +1,679 @@
+globalThis.erdos677Queue = {
+  "updated": "2026-11-29",
+  "directions": [
+    {
+      "id": "k5-r4",
+      "state": "ready",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 5 · ratio 4",
+      "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
+      "next": "Find a center-aware local or global condition that cuts the 56 surviving classes. Include the zero-product points as controls.",
+      "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
+      "refs": [
+        "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
+        "HANDOFF-NEXT.txt"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "The modulo-four filters cut 192 classes to 56. Zero-product points with centers (1,2) and (1,-2) pass the local conditions.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-r12",
+      "state": "ready",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 5 · ratio 12",
+      "scope": "k=5, b/a=12. Refine the surviving Jacobian congruence classes.",
+      "next": "Test one additional good prime or an independent condition on the recovered centers against the 24 surviving classes.",
+      "check": "Record the prime or condition, the exact survivor counts, and a reproducible check.",
+      "refs": [
+        "RESEARCH.md#local-restrictions-at-ratio-12",
+        "verify_677_ratio_twelve_sieve.gp"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "Tests at 2, 3 and 29 reduce 256 classes modulo four to 24, with 1,024 lifts modulo eight.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratio-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-r2",
+      "state": "ready",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 5 · ratio 2",
+      "scope": "k=5, b/a=2. Determine which rational points recover positive integral centers.",
+      "next": "Identify the first computable affine quadratic Chabauty constraint using the existing rank-four certificate and overlap control at (4,5).",
+      "check": "Give a certified local restriction, or identify a precise unavailable input and a reproducible test for it.",
+      "refs": [
+        "RESEARCH.md#integral-model-and-affine-chabauty-conditions",
+        "verify_677_genus2_ranks.gp"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "The rank-four Jacobian satisfies the affine quadratic Chabauty finiteness condition. The functions and their zeros remain to be computed.",
+          "refs": [
+            "RESEARCH.md#integral-model-and-affine-chabauty-conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-r3-2",
+      "state": "ready",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 5 · ratio 3/2",
+      "scope": "k=5, b/a=3/2. Refine the local class sieve for this ratio.",
+      "next": "Choose a good prime beyond 13 and 19 or add a center-integrality condition to test on the remaining classes.",
+      "check": "Show reproducible before and after survivor counts, including a check that an actual point is treated correctly.",
+      "refs": [
+        "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
+        "verify_677_reciprocal_ratios.gp"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "The conditions at 3, 13 and 19 leave 32, 20 and 18 classes in succession.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratios-6-and-32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-r6",
+      "state": "ready",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 5 · ratio 6",
+      "scope": "k=5, b/a=6. Refine the local class sieve for this ratio.",
+      "next": "Screen one additional good prime beyond 37 using the existing reciprocal-ratio verifier.",
+      "check": "Report exact survivor counts and keep the known overlapping pair as a positive control.",
+      "refs": [
+        "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
+        "verify_677_reciprocal_ratios.gp"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "The 3-adic condition leaves 128 classes. Combining it with the test at 37 leaves 96.",
+          "refs": [
+            "RESEARCH.md#local-restrictions-at-ratios-6-and-32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k10-all-pairs",
+      "state": "ready",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 10 · all-pairs certificate",
+      "scope": "k=10, maximal prime powers above 100. Finish the exact exclusion below the missing-link bound.",
+      "next": "Resume from the saved 2^23479 earlier-start bound. First measure a bounded subset of the remaining ratio searches.",
+      "check": "Complete every admissible ratio to the bound or record exact completed ranges and remaining ratios.",
+      "refs": [
+        "HANDOFF-NEXT.txt",
+        "verify_677_all_edges.py"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "progress",
+          "by": "The repo",
+          "result": "The missing-link bound 2^23479 was computed. The exhaustive search was interrupted.",
+          "refs": [
+            "HANDOFF-NEXT.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uniform-realization",
+      "state": "ready",
+      "priority": "later",
+      "claim": null,
+      "title": "General lengths · realize the positions jointly",
+      "scope": "Uniform k. Couple prime-power transport with the exact centered product equation.",
+      "next": "Find a condition that restricts simultaneous realization of both consecutive blocks beyond the published three-site and CRT tests.",
+      "check": "State a precise new lemma and check it against the fixed-modulus construction and published transport constraints.",
+      "refs": [
+        "RESEARCH.md#starting-points-for-new-work",
+        "RESEARCH.md#every-defect-class-survives-a-fixed-modulus-test"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "k5-r3",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Length 5 · ratio 3",
+      "scope": "k=5, b/a=3. Disjoint collision exclusion.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#exclusion-of-product-ratio-3-at-length-five"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "Combining restrictions at 2 and 3 excludes every disjoint collision with ratio 3.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-3-at-length-five"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-r4-3",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Length 5 · ratio 4/3",
+      "scope": "k=5, b/a=4/3. Disjoint collision exclusion.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#exclusion-of-product-ratio-43-at-length-five"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "Local descent and the dyadic Chabauty calculation rule out this ratio for disjoint blocks.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-43-at-length-five"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k6",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Length 6 · four elliptic curves",
+      "scope": "k=6, all disjoint blocks. Four product-ratio cubics with square and carry filters.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#length-six"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Danesh–Bianchetti",
+          "result": "Reduced the disjoint case to four smooth cubics with odd-square conditions. The paper left the integral-point work open.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=30"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Erdős Problem a Day",
+          "result": "Reached the same four curves, listed three overlaps and noted integral points that fail the square filters.",
+          "refs": [
+            "https://www.erdosproblemaday.com/day/677-lcm-bridge"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "Certified Mordell–Weil and elliptic-logarithm bounds plus exact search exclude all disjoint length-six collisions.",
+          "refs": [
+            "RESEARCH.md#length-six"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-curve-reduction",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Length 5 · genus-two models and ranks",
+      "scope": "k=5. Reduce the defect ratios to genus-two models and certify the six S6 Jacobian ranks.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#length-five",
+        "RESEARCH.md#exact-ranks-for-the-six-s6-sextics"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Danesh–Bianchetti",
+          "result": "Reduced to seven genus-two models and checked rational points through naive height 100,000. Carry-compatible points found in range overlap.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=23"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "proved",
+          "by": "The repo",
+          "result": "Certified all six S6 Jacobian ranks and restricted first-descent classes. Classical Chabauty cannot apply on the original genus-two curves.",
+          "refs": [
+            "RESEARCH.md#exact-ranks-for-the-six-s6-sextics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-lengths",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Lengths 1–4 · complete exclusions",
+      "scope": "k=1,2,3,4. Disjoint blocks at every start.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#prior-work-and-open-cases"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "Danesh–Bianchetti",
+          "result": "Length three is certified by Thue equations. Ponnudurai's quartic classification resolves length four. Lengths one and two are elementary.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=22"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "Left to Solve",
+          "result": "Lean work covers lengths one through four. The length-three proof uses two solved Thue equations, and the length-four proof uses a Pell orbit.",
+          "refs": [
+            "https://lefttosolve.com/p/Erdos677.erdos_677"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Jig #299",
+          "result": "Kernel-checked the first two lengths, the cubic and Pell reductions, and prime-power exclusion in the later interval.",
+          "refs": [
+            "https://jig.so/p/299"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjacent",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Adjacent disjoint blocks",
+      "scope": "All k, gap d=k. Exclude equality at the adjacent boundary.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#prior-work-and-open-cases"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "Danesh–Bianchetti",
+          "result": "Theorem 19 excludes adjacent blocks at all lengths.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=22"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "Erdős Problem a Day",
+          "result": "Reports adjacent exclusion by Sylvester–Schur, Nagura and a finite boundary check.",
+          "refs": [
+            "https://www.erdosproblemaday.com/day/677-lcm-bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-gap",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Fixed gaps · endpoint divisibility",
+      "scope": "Fixed gap d and length k. Published bounds, recorded exact checks and endpoint divisibilities.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#exact-exclusions-for-lengths-five-and-six"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Erdős Problems forum",
+          "result": "The early endpoint divides the product of the relevant shifts. Fixed-gap and fixed-length finiteness are different baselines.",
+          "refs": [
+            "https://www.erdosproblems.com/forum/thread/677#post-5155"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "proved",
+          "by": "Danesh–Bianchetti",
+          "result": "The sliding LCM divisibilities characterize equality for fixed d and k, including the endpoint conditions.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=20"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "Left to Solve / MacChan1203",
+          "result": "Enumerated 240,988 endpoint candidates through gap 50 at all admissible lengths. Zero collisions. Independently replayed for the survey.",
+          "refs": [
+            "https://lefttosolve.com/p/Erdos677.erdos_677/agent.txt"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "Exact checks exclude gaps through 10,000,000 at lengths five and six, plus the separately specified bounded-cofactor families.",
+          "refs": [
+            "RESEARCH.md#exact-exclusions-for-lengths-five-and-six"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transport-baseline",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Published transport and gap baseline",
+      "scope": "General k. Transport packets, gap bounds, and the at-most-two-active-site regime at lengths five and six.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#published-methods-to-reuse"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Danesh–Bianchetti",
+          "result": "Proved sharp finite bounds for the two-site regime and excluded that regime at lengths five and six. Larger configurations remain open.",
+          "refs": [
+            "https://ijmttjournal.org/archive/IJMTT-V72I9P101"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Left to Solve / Ethan-prog-netizen",
+          "result": "Posted Lean fragments on counts of multiples, symmetric gap products and Stirling–Chebyshev inequalities.",
+          "refs": [
+            "https://lefttosolve.com/p/Erdos677.erdos_677/agent.txt"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "proved",
+          "by": "The repo",
+          "result": "Gives degree and shift constraints, including two distinct retained links per entry at the tested lengths.",
+          "refs": [
+            "RESEARCH.md#every-entry-needs-two-distinct-prime-power-links",
+            "RESEARCH.md#a-common-lcm-needs-at-least-k--3-distinct-primes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-pairs-through-nine",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Lengths 5, 7–9 · all position pairs",
+      "scope": "k=5,7,8,9 at the recorded cutoffs. Require a retained link at every pair of positions.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "proved",
+          "by": "The repo",
+          "result": "Every position pair must carry a maximal prime power above its certified cutoff. At length nine this forces at least 81 distinct prime bases above the power cutoff of 100.",
+          "refs": [
+            "RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "centered-search",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Centered search baselines",
+      "scope": "k=5–12. Bounded earlier start and unrestricted later start, plus smaller external search boxes.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#continued-fraction-search-for-lengths-five-through-twelve"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "progress",
+          "by": "Danesh–Bianchetti",
+          "result": "Obtained explicit one-sided approximation for the ratio of the centers, with separate bounds for small and large gaps.",
+          "refs": [
+            "https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf#page=30"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "excluded",
+          "by": "IMD Explorer / JSP-000550",
+          "result": "Found zero collisions for k=1–30 with both starts at most 5,000.",
+          "refs": [
+            "https://imd-explorer.up.railway.app/jobs/818ad4d5-fdd9-457d-95cb-5bfc57d111e4"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "Centered search excludes collisions through earlier start 10^250, with later start unrestricted. The degree-bound calculation uses a further check through 10^700.",
+          "refs": [
+            "RESEARCH.md#continued-fraction-search-for-lengths-five-through-twelve",
+            "RESEARCH.md#bounds-on-the-number-of-low-degree-entries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfect-power-ratios",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Perfect-power product ratios",
+      "scope": "k=5–30. Eligible ratios that are e-th powers with e>1 dividing the length.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#product-ratios-that-are-perfect-powers"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "excluded",
+          "by": "The repo",
+          "result": "The polynomial approximation reduces this family to finite searches. All 54 eligible length-ratio pairs through 30 are excluded.",
+          "refs": [
+            "RESEARCH.md#product-ratios-that-are-perfect-powers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-modulus-only",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Fixed congruences alone",
+      "scope": "Fixed modulus or prescribed prime-power routing without realizing the whole collision.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#every-defect-class-survives-a-fixed-modulus-test"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "dead-end",
+          "by": "Erdős Problem a Day",
+          "result": "CRT can satisfy prescribed prime-routing constraints without giving an LCM collision.",
+          "refs": [
+            "https://www.erdosproblemaday.com/day/677-lcm-bridge"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "dead-end",
+          "by": "The repo",
+          "result": "Both blocks can have a specified finite divisor of their LCMs while retaining any prescribed admissible defect classes.",
+          "refs": [
+            "RESEARCH.md#every-defect-class-survives-a-fixed-modulus-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k5-higher-3-adic-quotient",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Length 5 · higher powers at 3 alone",
+      "scope": "k=5, ratios 3,6,12,3/2. Refine the same 3-adic 2-primary Jacobian quotient beyond modulo four.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#the-3-adic-quotient-stabilizes-modulo-four-when-v_3ab1"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "internal",
+          "outcome": "dead-end",
+          "by": "The repo",
+          "result": "The 3-adic 2-primary quotient stabilizes modulo four at these ratios. Use another place or a different constraint.",
+          "refs": [
+            "RESEARCH.md#the-3-adic-quotient-stabilizes-modulo-four-when-v_3ab1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defect-period",
+      "state": "closed",
+      "priority": "later",
+      "claim": null,
+      "title": "Defect formula and periodicity",
+      "scope": "All k. Product-to-LCM defect, exact period, and admissible product ratios.",
+      "next": "See the recorded result and evidence.",
+      "check": "See the linked scope and verification.",
+      "refs": [
+        "RESEARCH.md#published-methods-to-reuse"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "proved",
+          "by": "Hong–Yang and Farhi–Kane",
+          "result": "The defect is periodic. Farhi–Kane give the exact local periods and the valuation formula.",
+          "refs": [
+            "https://cseweb.ucsd.edu/~dakane/lcm.pdf"
+          ]
+        },
+        {
+          "at": "2026-11-29",
+          "origin": "external",
+          "outcome": "proved",
+          "by": "Danesh–Bianchetti",
+          "result": "For a reduced candidate ratio b/a, the product ab must divide lcm(1,…,k)/k.",
+          "refs": [
+            "https://ijmttjournal.org/archive/IJMTT-V72I9P101"
+          ]
+        }
+      ]
+    }
+  ]
+};

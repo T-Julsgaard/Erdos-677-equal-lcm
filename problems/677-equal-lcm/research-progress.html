@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erdős 677 · Research progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --surface: #fffefa;
+      --line: #deded3;
+      --ink: #242c24;
+      --muted: #536153;
+      --green: #254b3e;
+      --ready: #82a88e;
+      --active: #c28446;
+      --blocked: #ab6977;
+      --closed: #536a8c;
+      --public: #64719a;
+      --focus: #145c91;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--green); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
+    .project { color: var(--green); font-weight: 720; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: .87rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { padding-block: 42px 70px; }
+    .intro, .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.04em; }
+    h1 { font-size: clamp(2.55rem, 6vw, 4.2rem); line-height: 1.05; }
+    h2 { font-size: 1.8rem; line-height: 1.1; }
+    h3 { font-size: 1.05rem; font-weight: 700; }
+    .intro p { max-width: 58ch; margin-top: 10px; color: var(--muted); }
+    .updated { text-align: right; font-size: .87rem; color: var(--muted); }
+    .small-btn { margin-top: 5px; padding: 5px 10px; background: var(--surface); color: var(--green); border: 1px solid var(--line); border-radius: 6px; }
+    .overview { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; margin-top: 27px; }
+    .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 2px 2px #242c2406; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .metrics > div { min-width: 0; border-inline-start: 2px solid var(--line); padding-inline-start: 10px; }
+    .metrics strong { display: block; font-size: 1.8rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .metrics span { color: var(--muted); font-size: .84rem; }
+    .bar { display: flex; gap: 2px; height: 10px; margin: 0; overflow: hidden; border-radius: 999px; background: var(--paper); }
+    .bar span, .dot { background: var(--color); }
+    .ready { --color: var(--ready); } .active { --color: var(--active); }
+    .blocked { --color: var(--blocked); } .closed { --color: var(--closed); }
+    .internal { --color: var(--green); } .external { --color: var(--public); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 10px; color: var(--muted); font-size: .84rem; }
+    .dot { display: inline-block; flex: 0 0 auto; width: .6em; height: .6em; margin-right: .36em; border-radius: 50%; vertical-align: .06em; }
+    .attempt-summary { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 14px; }
+    .attempt-summary h3 { margin-bottom: 8px; font-size: .92rem; }
+    .next { background: var(--green); color: #fbfaf2; border-color: var(--green); }
+    .next h2 { margin-bottom: 6px; }
+    .next a { color: inherit; }
+    .next p { color: #e0e9df; }
+    .next ol { list-style: none; padding: 0; margin: 12px 0 0; }
+    .next li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 9px; padding: 10px 0; border-top: 1px solid #ffffff36; }
+    .rank { color: #d4e2d3; font-variant-numeric: tabular-nums; }
+    .next li a { font-weight: 720; text-decoration-thickness: 1px; }
+    .next li p { margin-top: 2px; font-size: .87rem; }
+    .work { margin-top: 38px; scroll-margin-top: 14px; }
+    .section-heading p { color: var(--muted); margin-top: 5px; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 14px 0 10px; gap: 10px; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filters button { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 10px; border-radius: 7px; }
+    .filters button:hover { background: var(--surface); }
+    .filters button[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--line); font-weight: 650; }
+    input { min-width: 0; width: min(270px, 100%); padding: 7px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
+    .result-count { color: var(--muted); margin-bottom: 7px; font-size: .85rem; }
+    .directions { display: grid; gap: 7px; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+    details:target { border-color: var(--green); }
+    summary { cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr) 95px 87px; gap: 10px; align-items: center; padding: 11px 14px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+"; color: var(--green); font-size: 1.16rem; }
+    details[open] summary::before { content: "−"; }
+    .row-title { font-weight: 680; }
+    .row-id, .row-priority { color: var(--muted); font-size: .78rem; }
+    .row-id { display: block; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+    .status { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); font-size: .83rem; }
+    .row-detail { border-top: 1px solid var(--line); padding: 10px 14px 13px 44px; }
+    .row-detail p { margin: 4px 0; }
+    .evidence { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; margin-top: 5px; }
+    .row-detail .evidence { margin-top: 9px; }
+    .row-detail .entry { margin-top: 9px; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+    .row-detail .entry .entry-meta { font-size: .83rem; color: var(--muted); }
+    .activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .activity .card { padding: 14px; }
+    .activity .card p { margin: 4px 0; }
+    .outcome { color: var(--muted); font-size: .82rem; }
+    .more { display: block; margin: 13px auto 0; }
+    [hidden] { display: none !important; }
+    .error { padding: 17px; color: #721536; border: 1px solid #d3a3ac; background: var(--surface); border-radius: 8px; }
+    @media (max-width: 750px) {
+      .wrap { width: calc(100% - 30px); }
+      main { padding-block: 28px 48px; }
+      .updated { text-align: left; }
+      .overview, .activity { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .card { padding: 14px; }
+      summary { grid-template-columns: 13px minmax(0, 1fr) 67px; gap: 7px; padding-inline: 9px; }
+      .row-priority { display: none; }
+      .row-detail { padding-inline: 14px; }
+      .work { margin-top: 29px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="project">Erdős Problem #677</span>
+      <nav aria-label="Research references">
+        <a href="#queue">Queue</a>
+        <a href="#history">Attempts</a>
+        <a href="RESEARCH.md#prior-work-and-open-cases">Prior-work survey</a>
+        <a href="RESEARCH-QUEUE.md">Agent workflow</a>
+        <a href="https://www.erdosproblems.com/677">Problem statement ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Research progress</h1>
+        <p>Can two disjoint blocks of consecutive integers of the same length have equal LCMs?</p>
+      </div>
+      <div class="updated">
+        <div id="updated"></div>
+        <button class="small-btn" id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <noscript><p class="error">Enable JavaScript to read the local queue.</p></noscript>
+    <p id="error" class="error" hidden></p>
+    <div id="content" hidden>
+      <section class="overview" aria-label="Research summary">
+        <div class="card">
+          <h2>At a glance</h2>
+          <div class="metrics" id="metrics"></div>
+          <div class="bar" id="status-bar" aria-hidden="true"></div>
+          <div class="legend" id="status-legend"></div>
+          <div class="attempt-summary">
+            <h3>Recorded attempts and findings</h3>
+            <div class="bar" id="attempt-bar" aria-hidden="true"></div>
+            <div class="legend" id="attempt-legend"></div>
+          </div>
+        </div>
+        <div class="card next">
+          <h2>Next in line</h2>
+          <p>Ready directions in claim order.</p>
+          <ol id="next"></ol>
+          <p id="next-empty" hidden>No directions are ready.</p>
+        </div>
+      </section>
+      <section class="work" id="queue">
+        <div class="section-heading">
+          <div>
+            <h2>Research queue</h2>
+            <p>Open a direction to see its scope, next action, and evidence.</p>
+          </div>
+        </div>
+        <div class="tools">
+          <div class="filters" id="queue-filters" role="group" aria-label="Direction status">
+            <button type="button" data-filter="open" aria-pressed="true">Open</button>
+            <button type="button" data-filter="ready" aria-pressed="false">Ready</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="blocked" aria-pressed="false">Blocked</button>
+            <button type="button" data-filter="closed" aria-pressed="false">Closed</button>
+            <button type="button" data-filter="all" aria-pressed="false">All</button>
+          </div>
+          <input id="search" type="search" aria-label="Search directions and attempts" placeholder="Search directions and attempts">
+        </div>
+        <p class="result-count" id="queue-count" aria-live="polite"></p>
+        <div id="directions" class="directions"></div>
+      </section>
+      <section class="work" id="history">
+        <div class="section-heading">
+          <div>
+            <h2>Attempt history</h2>
+            <p>Results, partial progress, and paths already ruled out.</p>
+          </div>
+          <div class="filters" id="history-filters" role="group" aria-label="Attempt origin">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="internal" aria-pressed="false">Our work</button>
+            <button type="button" data-filter="external" aria-pressed="false">Public work</button>
+          </div>
+        </div>
+        <p class="result-count" id="history-count" aria-live="polite"></p>
+        <div class="activity" id="activity"></div>
+        <button class="small-btn more" id="more" type="button" hidden>Show more attempts</button>
+      </section>
+    </div>
+  </main>
+  <script src="research-queue-data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const queue = globalThis.erdos677Queue;
+    const statuses = { ready: "Ready", active: "Active", blocked: "Blocked", closed: "Closed" };
+    const priorities = { high: "High priority", normal: "Normal priority", later: "Later" };
+    const origins = { internal: "Our work", external: "Public work" };
+    const outcomes = { progress: "Progress", excluded: "Excluded", proved: "Proved", "dead-end": "Dead end", blocked: "Blocked", released: "Released" };
+    const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Europe/Copenhagen" });
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function referenceLabel(ref) {
+      if (!ref.startsWith("https://")) return ref.split("#")[0];
+      const url = new URL(ref);
+      if (url.hostname === "github.com" && url.pathname.includes("/pull/")) return "GitHub #" + url.pathname.split("/").at(-1);
+      return url.hostname.replace(/^www\./, "");
+    }
+
+    function evidence(refs) {
+      const row = element("div", undefined, "evidence");
+      for (const ref of refs) {
+        const link = element("a", referenceLabel(ref));
+        link.href = ref;
+        link.title = ref;
+        row.append(link);
+      }
+      return row;
+    }
+
+    function bar(barId, legendId, counts, labels) {
+      for (const key of Object.keys(labels)) {
+        if (counts[key]) {
+          const segment = element("span", undefined, key);
+          segment.style.flexGrow = counts[key];
+          $(barId).append(segment);
+        }
+        const caption = element("span");
+        caption.append(element("span", undefined, "dot " + key), labels[key] + " " + counts[key]);
+        $(legendId).append(caption);
+      }
+    }
+
+    function countsFor(items, field, keys) {
+      const result = Object.fromEntries(Object.keys(keys).map(key => [key, 0]));
+      for (const item of items) result[item[field]]++;
+      return result;
+    }
+
+    function setFilters(id, action) {
+      $(id).addEventListener("click", event => {
+        const selected = event.target.closest("button[data-filter]");
+        if (!selected) return;
+        for (const button of $(id).querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selected));
+        action(selected.dataset.filter);
+      });
+    }
+
+    function formatDate(value) {
+      return dateFormat.format(new Date(value));
+    }
+
+    function attemptEntry(attempt, compact) {
+      const node = element(compact ? "div" : "article", undefined, compact ? "entry" : "card");
+      if (!compact) node.append(element("h3", attempt.title));
+      node.append(
+        element("p", [outcomes[attempt.outcome], attempt.by, formatDate(attempt.at)].join(" · "), compact ? "entry-meta" : "outcome"),
+        element("p", attempt.result)
+      );
+      if (attempt.refs.length) node.append(evidence(attempt.refs));
+      return node;
+    }
+
+    function directionRow(direction) {
+      const details = element("details");
+      details.id = "direction-" + direction.id;
+      const title = element("span", direction.title, "row-title");
+      title.append(element("span", direction.id, "row-id"));
+      const status = element("span", undefined, "status");
+      status.append(element("span", undefined, "dot " + direction.state), statuses[direction.state]);
+      const summary = element("summary");
+      summary.append(title, status, element("span", direction.state === "closed" ? "" : priorities[direction.priority], "row-priority"));
+      const detail = element("div", undefined, "row-detail");
+      detail.append(element("p", direction.scope));
+      if (direction.claim) detail.append(element("p", "Claimed by " + direction.claim.agent + " · " + formatDate(direction.claim.at)));
+      if (direction.state !== "closed") {
+        detail.append(element("p", "Next · " + direction.next), element("p", "Check · " + direction.check));
+      }
+      detail.append(evidence(direction.refs));
+      for (const attempt of direction.attempts.slice().reverse()) detail.append(attemptEntry(attempt, true));
+      details.append(summary, detail);
+      return details;
+    }
+
+    function render() {
+      const priorityOrder = Object.keys(priorities);
+      const directions = [...queue.directions].sort((a, b) => priorityOrder.indexOf(a.priority) - priorityOrder.indexOf(b.priority));
+      const history = directions.flatMap(direction => direction.attempts.map(attempt => ({ ...attempt, title: direction.title })))
+        .sort((a, b) => b.at.localeCompare(a.at));
+      const attempts = history.filter(attempt => attempt.outcome !== "released");
+      const byStatus = countsFor(directions, "state", statuses);
+      const byOrigin = countsFor(attempts, "origin", origins);
+      $("updated").textContent = "Updated " + formatDate(queue.updated);
+      for (const [value, label] of [[byStatus.ready, "Ready"], [byStatus.active, "Active"], [attempts.length, "Attempts logged"]]) {
+        const metric = element("div");
+        metric.append(element("strong", value), element("span", label));
+        $("metrics").append(metric);
+      }
+      bar("status-bar", "status-legend", byStatus, statuses);
+      bar("attempt-bar", "attempt-legend", byOrigin, origins);
+
+      const rows = new Map(directions.map(direction => [direction.id, directionRow(direction)]));
+      let statusFilter = "open";
+      let historyFilter = "all";
+      let historyLimit = 6;
+
+      function updateQueue() {
+        const terms = $("search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const matches = directions.filter(direction =>
+          (statusFilter === "all" || (statusFilter === "open" ? direction.state !== "closed" : direction.state === statusFilter))
+          && terms.every(term => JSON.stringify(direction).toLowerCase().includes(term)));
+        $("directions").replaceChildren(...matches.map(direction => rows.get(direction.id)));
+        $("queue-count").textContent = matches.length ? matches.length + " directions" : "No matching directions.";
+      }
+
+      function updateHistory() {
+        const matches = history.filter(attempt => historyFilter === "all" || attempt.origin === historyFilter);
+        $("activity").replaceChildren(...matches.slice(0, historyLimit).map(attempt => attemptEntry(attempt, false)));
+        $("history-count").textContent = matches.length ? "Showing " + Math.min(historyLimit, matches.length) + " of " + matches.length : "No history for this filter.";
+        $("more").hidden = matches.length <= historyLimit;
+      }
+
+      function showDirection(id) {
+        const row = rows.get(id);
+        if (!row) return;
+        if (!row.isConnected) {
+          $("search").value = "";
+          $("queue-filters").querySelector('[data-filter="all"]').click();
+        }
+        row.open = true;
+        row.scrollIntoView({ block: "nearest" });
+        row.querySelector("summary").focus({ preventScroll: true });
+      }
+
+      const next = directions.filter(direction => direction.state === "ready").slice(0, 3);
+      $("next-empty").hidden = next.length > 0;
+      next.forEach((direction, index) => {
+        const row = element("li");
+        const description = element("div");
+        const link = element("a", direction.title);
+        link.href = "#direction-" + direction.id;
+        link.addEventListener("click", () => showDirection(direction.id));
+        description.append(link, element("p", direction.next));
+        row.append(element("span", String(index + 1).padStart(2, "0"), "rank"), description);
+        $("next").append(row);
+      });
+      setFilters("queue-filters", filter => { statusFilter = filter; updateQueue(); });
+      setFilters("history-filters", filter => { historyFilter = filter; historyLimit = 6; updateHistory(); });
+      $("search").addEventListener("input", () => {
+        if (statusFilter === "open" && $("search").value.trim()) {
+          $("queue-filters").querySelector('[data-filter="all"]').click();
+        } else updateQueue();
+      });
+      $("more").addEventListener("click", () => { historyLimit += 6; updateHistory(); });
+      updateQueue();
+      updateHistory();
+      $("content").hidden = false;
+      if (location.hash.startsWith("#direction-")) showDirection(location.hash.slice("#direction-".length));
+    }
+
+    $("refresh").addEventListener("click", () => location.reload());
+    if (queue && Array.isArray(queue.directions)) render();
+    else {
+      $("error").textContent = "Could not load research-queue-data.js. Open this page from the problem folder with its queue data beside it.";
+      $("error").hidden = false;
+    }
+  </script>
+</body>
+</html>
