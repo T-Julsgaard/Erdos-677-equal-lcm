@@ -1,0 +1,32 @@
+name: Erdős 45 paper
+
+on:
+  push:
+    paths:
+      - 'problems/45-divisor-sum/paper/paper.tex'
+      - 'problems/45-divisor-sum/paper/erdos-paper.sty'
+      - '.github/workflows/erdos45-paper.yml'
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problems/45-divisor-sum/paper
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic --version
+
+      - name: Build the PDF
+        run: ./tectonic paper.tex
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper
+          path: problems/45-divisor-sum/paper/paper.pdf
