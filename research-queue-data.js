@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T19:58:25.077Z",
+  "updated": "2026-11-29T20:13:02.218Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -214,7 +214,7 @@ globalThis.erdos677Queue = {
     },
     {
       "id": "k5-r3-2",
-      "state": "ready",
+      "state": "closed",
       "priority": "normal",
       "claim": null,
       "title": "Length 5 · ratio 3/2",
@@ -245,6 +245,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-at-ratios-6-and-32",
             "verify_677_reciprocal_ratios.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T20:13:02.218Z",
+          "by": "codex-r32-arch",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "The sole integer pair with Y>X>=3 solving 2F(Y)=3F(X) has centers (12,13). It gives the overlapping starts (9,10) with LCM 60060. The certified lattice length is at least 2^3855, forcing X<2^6290, and the exact search covers all X through 2^48000 with unrestricted Y.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-32-for-disjoint-blocks-at-length-five",
+            "verify_677_ratio_three_halves_height.gp",
+            "verify_677_ratio_three_halves_lattice.gp"
           ]
         }
       ]
