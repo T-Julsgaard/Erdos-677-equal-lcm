@@ -2,31 +2,6 @@
 
 read("verify_677_genus2_arithmetic.gp");
 
-factor_square_root_3(value, factor) = {
-    my(w = remainder_3(value,factor));
-    if(poldegree(factor) == 1,
-        my(c = polcoef(w,0));
-        return(if(q3_square(c),[1,sqrt(c)],[0,0]));
-    );
-    my(alpha = polcoef(factor,1), D = poldisc(factor));
-    my(b = polcoef(w,1)/2, a = polcoef(w,0)-alpha*b);
-    my(d = valuation(D,3), v = valuation(a,3), m = valuation(b,3));
-    require(nonzero_3(D) && d%2 == 1, "expected a ramified quadratic factor");
-    if(nonzero_3(b) && 2*m+d < 2*lower_valuation_3(a), return([0,0]));
-    require(nonzero_3(a) && 2*v < 2*lower_valuation_3(b)+d, "ambiguous dominant term");
-    \\ The normalized uniformizer has square D/3^(d-1).
-    if(lift(a/(D/3^(d-1))^v+O(3)) != 1, return([0,0]));
-    my(R = sqrt(a^2-D*b^2));
-    if(lift(R/a+O(3)) != 1, R = -R);
-    my(A, B);
-    if(q3_square(a),
-        A = sqrt((a+R)/2); B = b/(2*A);
-    ,
-        B = sqrt((a+R)/(2*D)); A = b/(2*B);
-    );
-    [1,A+B*(2*x+alpha)];
-};
-
 is_local_double_3(value, factors) = {
     #select(q -> factor_square_root_3(value,q)[1] == 0, factors) == 0;
 };

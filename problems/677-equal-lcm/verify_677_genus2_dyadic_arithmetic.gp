@@ -160,3 +160,78 @@ dy_embed_polynomial(A,root) = {
         dy_eval(vector(if(c==0,1,poldegree(lift(c),y)+1),j,dy_ball(polcoef(lift(c),j-1,y))),root);
     );
 };
+
+dy_degree_twelve_roots(f,data) = {
+    my(z='z);
+    dy_field=nfinit(z^12-6*z^11+27*z^10-88*z^9+222*z^8-402*z^7+563*z^6-756*z^5+714*z^4-554*z^3+519*z^2-120*z+157);
+    my(primes=idealprimedec(dy_field,2));
+    require(#primes==1 && primes[1].e==6 && primes[1].f==2,"wrong dyadic splitting field");
+    dy_place=primes[1]; dy_e=dy_place.e;
+    dy_pi=nfbasistoalg(dy_field,idealappr(dy_field,Mat([dy_place,1])));
+    require(dy_v(dy_pi)==1,"wrong dyadic uniformizer");
+    dy_units=idealstar(dy_field,Mat([dy_place,2*dy_e+1]),2);
+    my(seeds=apply(row->Mod(Polrev(row,z),dy_field.pol),data), dF=deriv(f,x));
+    for(i=1,#seeds,
+        my(v=dy_v(subst(f,x,seeds[i])),d=dy_v(subst(dF,x,seeds[i])));
+        require(v>2*d && v-d>=60,"incorrect dyadic root seed");
+        for(j=1,i-1,
+            require(dy_v(seeds[i]-seeds[j])<60,"overlapping dyadic root disks");
+        );
+    );
+    apply(seed->dy_refine_degree_twelve_root(seed,f,dF),seeds);
+};
+
+dy_refine_degree_twelve_root(seed,f,dF) = {
+    my(r=seed);
+    while(dy_v(subst(f,x,r))<375,
+        r=dy_mod(r-subst(f,x,r)/subst(dF,x,r),80);
+    );
+    my(v=dy_v(subst(f,x,r)),d=dy_v(subst(dF,x,r)));
+    require(v>2*d && v-d>=60 && dy_v(seed-r)>=60,"root left its certified disk");
+    dy_ball(r,v-d);
+};
+
+dy_kummer_class(U,roots) = {
+    my(sign=dy_ball((-1)^(#U-1)));
+    Mod(concat(apply(t->dy_bits(dy_mul(sign,dy_eval(U,t))),roots))~,2);
+};
+
+dy_collision_classes_2(f, data, basis, parities, branch) = {
+    my(chart=(subst(f,x,2+4*x)-16)/128);
+    require(denominator(Vec(chart))==1,"wrong dyadic chart");
+    my(t_roots=dy_degree_twelve_roots(f,data), root=t_roots[1]);
+    my(leading=dy_eval(dy_from_poly(deriv(f,x)),root));
+    my(model=concat(vector(5,i,
+        my(j=7-i);
+        dy_mul(dy_eval(dy_from_poly(derivn(f,j,x)/j!),root),dy_pow(leading,j-2));
+    ),[dy_ball(1)]));
+    my(roots=vector(5,i,dy_div(leading,dy_sub(t_roots[i+1],root))));
+    my(lagrange=vector(5,i,dy_lagrange(roots,i)));
+    my(derivative=vector(5,i,dy_mul(dy_ball(i),model[i+1])));
+    my(torsion=Mod(Mat(vector(4,i,concat(vector(5,j,
+        dy_bits(if(i==j,dy_eval(derivative,roots[i]),dy_sub(roots[i],roots[j])))
+    ))~)),2));
+    my(proj=matker(torsion~)~);
+    my([gK,base,gens]=basis);
+    my(image=proj*Mat(apply(D->dy_kummer_class(dy_embed_polynomial(D[1],root),roots),gens)));
+    my(higher=vector(2^#gens,j,jac_coefficient_bits(j-1,#gens)));
+    my(divisors=apply(c->apply(A->dy_embed_polynomial(A,root),jac_parity_sum(gK,base,gens,c)),parities));
+    my(classes=List());
+    for(u=0,15,
+        my(t=dy_ball(2+4*(16+u)));
+        my(z=dy_sqrt(dy_eval(dy_from_poly(f),t)));
+        if(dy_sub(z,dy_ball(branch))[3]<4*dy_e,z=dy_neg(z));
+        require(dy_sub(z,dy_ball(branch))[3]>=4*dy_e,"wrong sign branch");
+        my(tr=dy_sub(t,root));
+        my(point=[dy_div(leading,tr),dy_div(dy_mul(dy_pow(leading,2),z),dy_pow(tr,3))]);
+        for(j=1,#parities,
+            my([U,V]=dy_subtract_point(divisors[j],point,model));
+            require(#U==3,"unexpected Mumford degree in the dyadic check");
+            if(vecsum(lift(dy_kummer_class(U,roots))),next);
+            my(H=dy_half(U,V,model,roots,lagrange));
+            my(target=proj*dy_kummer_class(H,roots));
+            for(k=1,#higher,if(image*higher[k]~==target,listput(classes,parities[j]+2*higher[k])));
+        );
+    );
+    Set(Vec(classes));
+};

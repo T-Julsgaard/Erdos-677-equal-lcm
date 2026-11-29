@@ -156,6 +156,34 @@ The ratio-four case remains open. For example, $(t,z)=(2,36)$ and $(-2,-12)$ giv
 
 Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_four_local.gp verify_677_ratio_four_dyadic.gp` from this folder.
 
+#### Local restrictions at ratio $12$
+
+The rank-six certificate gives five point classes with slopes $-22,-106/5,-20/11,-34/21,-1$. Use positive ordinates and append the difference of the two infinities to obtain an odd-index subgroup, as at ratio $3$. The fake descent masks $8,17$ allow 256 coefficient vectors modulo four. The restrictions at 2 and 3 leave 32, and reduction at 29 leaves 24.
+
+At 3 the defect residues give $3\mid X$ and $3\nmid Y$. With $w=1/(3t)$ and $v=z/(3t^3)$ the curve has equation
+
+$$v^2=104976w^6+5184w^5-1800w^3+64w+1.$$
+
+The right side reduces to $1+w$, giving three smooth residue disks. The [3-adic verifier](verify_677_ratio_twelve_local.gp) uses representatives with $w=3$ and opposite values of $v$ for the two disks at $w=0\bmod3$. For the third disk it takes $v=3$ and lifts $w=2\bmod3$. A simple root near $t=0$ gives a monic quintic with one linear and two ramified quadratic factors over $\mathbb Q_3$. The verifier computes the half classes modulo the images of local 2-torsion. In each ramified quadratic it uses the parity of the valuation and the square class of the residual unit after dividing by a uniformizer to that valuation. The three disks leave 64 coefficient vectors.
+
+At 2 the defect residues again give $X$ odd and $Y=2\bmod4$. In the formula $z=2(t^5-12)X^2-5(t^3-12)$ this gives $z=12\bmod16$. The chart $t=2+4u$, $z=-4(1+4b)$ is smooth, with $b+2b^2=(f(2+4u)-16)/128$. The [dyadic verifier](verify_677_ratio_twelve_dyadic.gp) lifts the six branch roots in the same degree-12 field as for ratio $4$ and uses the 16 disks of $u\bmod16$. It leaves 128 coefficient vectors. Intersecting with the 3-adic set leaves 32.
+
+The [verifier at 29](verify_677_ratio_twelve_sieve.gp) uses the 2-primary component of the good reduction. To certify the Jacobian order it also counts curve points over $\mathbb F_{29}$ and $\mathbb F_{29^2}$. If the counts are $C_1,C_2$, then $(C_1^2+C_2)/2$ counts effective divisors of degree two over $\mathbb F_{29}$. Each degree-two class has one such divisor except the canonical class, which has a projective line of them. Thus $\#J(\mathbb F_{29})=(C_1^2+C_2)/2-29$.
+
+For finite $t$ modulo 29, the reduction of a collision must have a square $U$ satisfying $(t^5-12)U^2-5(t^3-12)U+4(t-12)=0$, with $z=2(t^5-12)U-5(t^3-12)$. The verifier includes $U=0$ and both points at infinity. It computes Jacobian sums on a monic quintic after adjoining a branch root over a finite field. Multiplying by the odd part of the Jacobian order projects into the 2-primary subgroup. Write $\overline G_i$ for the projected generators. Since the global subgroup has odd index, a coefficient vector modulo $M=4$ or $8$ projects to a point in the coset $\sum c_i\overline G_i+\langle M\overline G_i\rangle$. The verifier keeps a vector only when that coset meets the projected reductions of the admissible points. The test leaves 24 classes modulo four and 1024 lifts modulo eight. Ratio $12$ remains open.
+
+Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_local.gp verify_677_ratio_twelve_dyadic.gp verify_677_ratio_twelve_sieve.gp` from this folder.
+
+#### The 3-adic quotient stabilizes modulo four when $v_3(ab)=1$
+
+For the ratios $3,6,12,3/2$, the 2-primary torsion of $J(\mathbb Q_3)$ has exponent dividing four. In particular $4J(\mathbb Q_3)=8J(\mathbb Q_3)$, so passing to a higher power of two at 3 gives the same local quotient.
+
+In fact set $h=f/3$ and let $J_0$ be the Jacobian of $u^2=h(t)$. The hypothesis $v_3(ab)=1$ gives $h(t)\equiv (ab/3)t(t^2-1)^2\bmod3$. The two nodes are at $t=\pm1$, and $h(\pm1)=3(a\mp b)^2$ has valuation one at both nodes. In the local ring of the ambient chart the equation therefore has a nonzero term of degree one in the uniformizer. The total space is regular there, so the two ordinary nodes have thickness one. The reciprocal chart is smooth at infinity because the linear coefficient of $t^6h(1/t)$ is a unit. The special fibre has rational normalization and the two loops of its geometric dual graph come from its two nodes.
+
+Over $K=\mathbb Q_3(\sqrt3)$ these loops have thickness two. Resolving the nodes inserts one component in each loop, so the reduced Laplacian of the resulting graph is diagonal with entries $2,2$. Raynaud's theorem gives geometric component group $(\mathbb Z/2)^2$. The identity component of the semistable Néron model commutes with base change. Since $K/\mathbb Q_3$ is totally ramified, its nontrivial automorphism acts trivially on the special fibre of that identity component. [Raynaud's graph formula](https://omid.amini.perso.math.cnrs.fr/Publications/hmmcI.pdf) · [Semistable base change, BLR §7.4](https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf)
+
+The change $u=z/\sqrt3$ identifies $J(\mathbb Q_3)$ with the subgroup of $J_0(K)$ on which the nontrivial automorphism acts by negation. If $D$ in that subgroup has 2-power order, then $2D$ lies in the identity component by the graph calculation. Its reduction equals its own negative, so $4D$ lies in the formal subgroup. That subgroup is pro-3 and has no nonzero 2-power torsion. Finally, a compact abelian group with an open pro-3 subgroup has quotient by $2^j$ determined by its finite 2-primary torsion, which proves the stated equality.
+
 #### Integral model and affine Chabauty conditions
 
 On each of the six curves, write $U=(5(at^3-b)+z)/(2(at^5-b))$ as before, and put $V=tU$ and $W=t^2U$. A point from integral centers contributes $(U,V,W)=(X^2,XY,Y^2)$. The common boundary of these functions consists of one point over each root of $at^5-b$, namely where $z=5(at^3-b)$. The numerator is nonzero there and the denominator has a simple zero. At the two points with $t=\infty$, $U$ vanishes to order two, so $V$ and $W$ are regular there. The boundary divisor $D$ is therefore one closed point of degree five. For ratios other than $4$, irreducibility follows by Eisenstein at a prime with valuation one in $b$. At ratio $4$, if $\alpha^5=4$, then $(\alpha^3/2)^5=2$, so the degree is again five. The boundary has one real point and two conjugate pairs of complex points.

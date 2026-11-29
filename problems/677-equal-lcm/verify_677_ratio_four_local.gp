@@ -3,27 +3,12 @@
 read("verify_677_genus2_arithmetic.gp");
 
 ratio_four_basis(f) = {
-    my(root=Mod(y,subst(f,x,y)/9),[g,l]=jac_monic_model(f,root));
-    my(base=[x,3*l^2],negative=jac_neg(base));
-    my(scale=genus2_model(1,4)[1], entry=certificates[3]);
+    my(entry=certificates[3]);
     require(entry[1..2]==[1,4] && #entry[5]==4,"wrong ratio-four rank certificate");
-    my(gens=vector(4,i,
-        my(t=entry[5][i]/scale,z);
-        require(issquare(subst(f,x,t),&z),"invalid ratio-four generator");
-        jac_add(g,jac_point_odd(t,abs(z),root,l),negative);
-    ));
-    [g,base,concat(gens,[jac_add(g,negative,negative)])];
+    jac_collision_basis(f,entry);
 };
 
-ratio_four_parities() = apply(mask->vector(5,i,bittest(mask,i-1)),[2,4,13,18,20,29]);
-
-ratio_four_half_bits() = vector(32,j,vector(5,i,bittest(j-1,i-1)));
-
-ratio_four_parity_sum(g,base,gens,bits) = {
-    my(D=base);
-    for(i=1,5,if(bits[i],D=jac_add(g,D,gens[i])));
-    D;
-};
+ratio_four_parities() = jac_parities([2,4,13],5);
 
 ratio_four_disks_3(f) = {
     my(P=List(), prec=90);
@@ -96,21 +81,6 @@ four_square_root_3(value,factor) = {
     [1,3^(v/2)*(c+e*(2*x+polcoef(factor,1))/3^(valuation(poldisc(factor),3)/2))];
 };
 four_class_vector_3(z,factors) = Mod(concat(apply(q->four_class_bits_3(z,q),factors))~,2);
-four_localize_polynomial_3(A,r) = Polrev(vector(if(A==0,1,poldegree(A)+1),i,subst(lift(polcoef(A,i-1)),y,r)),x);
-four_localize_divisor_3(D,r) = apply(A->four_localize_polynomial_3(A,r),D);
-four_subtract_point_3(D,P,g) = {
-    my([U,V]=D,[S,T]=P);
-    if(poldegree(U)==0,return(jac_neg(P)));
-    if(poldegree(S)==0,return(D));
-    my(t=-polcoef(S,0),val=subst(U,x,t));
-    require(nonzero_3(val),"shared abscissa in point subtraction");
-    my(W=V+U*(-T-subst(V,x,t))/val,U0=U*S);
-    if(poldegree(U0)==2,return([U0,W]));
-    my(A=divrem(g-W^2,U0)[1]);
-    A/=pollead(A);
-    [A,divrem(-W,A)[2]];
-};
-
 ratio_four_classes_3(f) = {
     my(P=ratio_four_disks_3(f),[gK,base,gens]=ratio_four_basis(f));
     my(prec=90, near_zero=select(r->valuation(r,3)>0,polrootspadic(f,3,90)));
@@ -122,16 +92,16 @@ ratio_four_classes_3(f) = {
     my(crt=Mat(vector(5,i,split_coordinates_3(x^(i-1),factors)))^-1);
     my(torsion=Mat(apply(q->four_class_vector_3((-1)^poldegree(q)*(q-divrem(g,q)[1]),factors),factors)));
     my(proj=matker(torsion~)~);
-    my(G=apply(D->four_localize_divisor_3(D,r),gens));
+    my(G=apply(D->jac_localize_divisor_3(D,r),gens));
     my(image=proj*Mat(apply(D->four_class_vector_3((-1)^poldegree(D[1])*D[1],factors),G)));
-    my(parities=ratio_four_parities(), higher=ratio_four_half_bits());
+    my(parities=ratio_four_parities(), higher=vector(32,j,jac_coefficient_bits(j-1,5)));
     my(classes=List(), doubles=0);
     for(j=1,#parities,
         my(c=parities[j]);
-        my(D=four_localize_divisor_3(ratio_four_parity_sum(gK,base,gens,c),r));
+        my(D=jac_localize_divisor_3(jac_parity_sum(gK,base,gens,c),r));
         for(i=1,#P,
             my(point=jac_point_odd(P[i][1],P[i][2],r,l));
-            my(Q=four_subtract_point_3(D,point,g), U=Q[1]);
+            my(Q=jac_subtract_point_3(D,point,g), U=Q[1]);
             require(poldegree(U)==2,"unexpected Mumford degree in the 3-adic check");
             if(vecsum(lift(four_class_vector_3(U,factors))),next);
             my(H=half_polynomial_3(Q,g,factors,crt,four_square_root_3));

@@ -31,6 +31,29 @@ jac_monic_model(f, root) = {
     [x^5+Polrev(vector(5,i,my(j=7-i);subst(derivn(f,j,x)/j!,x,root)*leading^(j-2)),x),leading];
 };
 
+jac_collision_basis(f, entry) = {
+    my(a=entry[1],b=entry[2],scale=genus2_model(a,b)[1]);
+    my(root=Mod(y,subst(f,x,y)/(9*a^2)),[g,l]=jac_monic_model(f,root));
+    my(base=[x,3*a*l^2],negative=jac_neg(base));
+    my(gens=apply(t->my(z);
+        require(issquare(subst(f,x,t),&z),"invalid collision-curve generator");
+        jac_add(g,jac_point_odd(t,abs(z),root,l),negative),
+    entry[5]/scale));
+    [g,base,concat(gens,[jac_add(g,negative,negative)])];
+};
+
+jac_coefficient_bits(mask,rank) = vector(rank,i,bittest(mask,i-1));
+
+jac_parities(masks,rank) = {
+    apply(m->jac_coefficient_bits(m,rank),concat(masks,apply(m->m+2^(rank-1),masks)));
+};
+
+jac_parity_sum(g,base,gens,bits) = {
+    my(D=base);
+    for(i=1,#gens,if(bits[i],D=jac_add(g,D,gens[i])));
+    D;
+};
+
 polynomial_part_3(f, degree) = Polrev(vector(degree+1,i,polcoef(f,i-1)),x);
 remainder_3(f, g) = divrem(f,g)[2];
 coefficients_3(f, count) = vector(count,i,polcoef(f,i-1))~;
@@ -103,4 +126,44 @@ half_polynomial_3(D, f, factors, crt_inverse, factor_square_root) = {
         return(A);
     );
     0;
+};
+
+factor_square_root_3(value, factor) = {
+    my(w = remainder_3(value,factor));
+    if(poldegree(factor) == 1,
+        my(c = polcoef(w,0));
+        return(if(q3_square(c),[1,sqrt(c)],[0,0]));
+    );
+    my(alpha = polcoef(factor,1), D = poldisc(factor));
+    my(b = polcoef(w,1)/2, a = polcoef(w,0)-alpha*b);
+    my(d = valuation(D,3), v = valuation(a,3), m = valuation(b,3));
+    require(nonzero_3(D) && d%2 == 1, "expected a ramified quadratic factor");
+    if(nonzero_3(b) && 2*m+d < 2*lower_valuation_3(a), return([0,0]));
+    require(nonzero_3(a) && 2*v < 2*lower_valuation_3(b)+d, "ambiguous dominant term");
+    \\ The normalized uniformizer has square D/3^(d-1).
+    if(lift(a/(D/3^(d-1))^v+O(3)) != 1, return([0,0]));
+    my(R = sqrt(a^2-D*b^2));
+    if(lift(R/a+O(3)) != 1, R = -R);
+    my(A, B);
+    if(q3_square(a),
+        A = sqrt((a+R)/2); B = b/(2*A);
+    ,
+        B = sqrt((a+R)/(2*D)); A = b/(2*B);
+    );
+    [1,A+B*(2*x+alpha)];
+};
+
+jac_localize_polynomial_3(A,r) = Polrev(vector(if(A==0,1,poldegree(A)+1),i,subst(lift(polcoef(A,i-1)),y,r)),x);
+jac_localize_divisor_3(D,r) = apply(A->jac_localize_polynomial_3(A,r),D);
+jac_subtract_point_3(D,P,g) = {
+    my([U,V]=D,[S,T]=P);
+    if(poldegree(U)==0,return(jac_neg(P)));
+    if(poldegree(S)==0,return(D));
+    my(t=-polcoef(S,0),val=subst(U,x,t));
+    require(nonzero_3(val),"shared abscissa in point subtraction");
+    my(W=V+U*(-T-subst(V,x,t))/val,U0=U*S);
+    if(poldegree(U0)==2,return([U0,W]));
+    my(A=divrem(g-W^2,U0)[1]);
+    A/=pollead(A);
+    [A,divrem(-W,A)[2]];
 };
