@@ -50,10 +50,30 @@ ff_sieve_basis(f,g,p,r,l,one,a,ts,odd) = {
         jac_mul(g,jac_add(g,D,neg),odd),ts));
     concat(G,[jac_mul(g,jac_add(g,neg,neg),odd)]);
 };
-ff_sieve_sum(g,mults,C) = {
-    my(D=[1,0]);
-    for(i=1,#C,if(C[i],D=jac_add(g,D,mults[i][C[i]+1])));
-    D;
+ff_sieve_cosets(g,gens,modulus,order,one,d) = {
+    my(group=ff_sieve_group(g,gens,order,one,d));
+    my(kernel=ff_sieve_group(g,apply(D->jac_mul(g,D,modulus),gens),order,one,d));
+    my(cosets=Map(),representatives=List());
+    for(i=1,#group,
+        my(P=group[i]);
+        if(mapisdefined(cosets,ff_sieve_key(P,one,d)),next);
+        listput(representatives,P);
+        for(j=1,#kernel,
+            mapput(cosets,ff_sieve_key(jac_add(g,P,kernel[j]),one,d),#representatives);
+        );
+    );
+    require(#representatives*#kernel==#group && mapget(cosets,ff_sieve_key([1,0],one,d))==1,
+        "invalid coset enumeration");
+    my(transitions=apply(P->my(multiples=vector(modulus,j,jac_mul(g,P,j-1)));
+        matrix(#representatives,modulus,i,j,
+            mapget(cosets,ff_sieve_key(jac_add(g,representatives[i],multiples[j]),one,d))),gens));
+    [cosets,#representatives,transitions];
+};
+
+ff_sieve_coefficient_coset(transitions,coefficients) = {
+    my(coset=1);
+    for(i=1,#coefficients,coset=transitions[i][coset,coefficients[i]+1]);
+    coset;
 };
 
 ff_sieve_count_points(f,p,d) = {
@@ -114,16 +134,20 @@ jac_integral_class_sieve(f,a,b,ts,classes,modulus,p,controls=[]) = {
     my(N=ff_sieve_certified_order(f,p),S=2^valuation(N,2),odd=N/S);
     my([g,r,l,one,d]=ff_sieve_model(f,p));
     my(G=ff_sieve_basis(f,g,p,r,l,one,a,ts,odd));
-    my(kernel=ff_sieve_group(g,apply(D->jac_mul(g,D,modulus),G),S,one,d));
+    my([cosets,count,transitions]=ff_sieve_cosets(g,G,modulus,S,one,d));
     my(allow=ff_sieve_integral_images(g,p,r,l,one,a,b,odd));
-    my(allowed=Set(concat(apply(D->apply(K->ff_sieve_key(jac_add(g,D,K),one,d),kernel),allow))));
-    my(mults=apply(D->vector(modulus,j,jac_mul(g,D,j-1)),G));
-    my(kept=select(c->setsearch(allowed,ff_sieve_key(ff_sieve_sum(g,mults,c),one,d)),classes));
+    my(allowed=vector(count));
+    for(i=1,#allow,
+        my(coset);
+        if(mapisdefined(cosets,ff_sieve_key(allow[i],one,d),&coset),allowed[coset]=1);
+    );
+    my(kept=select(c->allowed[ff_sieve_coefficient_coset(transitions,c)],classes));
     if(#controls,
-        my(keys=Set(apply(c->ff_sieve_key(ff_sieve_sum(g,mults,c),one,d),kept)));
+        my(represented=Set(apply(c->ff_sieve_coefficient_coset(transitions,c),kept)));
         for(i=1,#controls,
             my(P=ff_sieve_center_control(g,p,r,l,one,a,b,odd,controls[i]));
-            require(sum(j=1,#kernel,setsearch(keys,ff_sieve_key(jac_add(g,P,kernel[j]),one,d))>0),
+            my(coset);
+            require(mapisdefined(cosets,ff_sieve_key(P,one,d),&coset) && setsearch(represented,coset),
                 "integral center control missed the surviving cosets");
         );
     );

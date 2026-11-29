@@ -26,10 +26,15 @@ the subgroup by index five. The certificate checks the exact relation
 5H = -G1 + G2 + G3 + G4 + G5 and proves the enlarged subgroup has index
 coprime to 2, 3 and 5. This permits joint congruence tests in the
 2-, 3- and 5-primary reductions.
+The joint tests leave 42,873,936 coefficient vectors modulo 240,
+with 27,552 projections modulo sixteen and all 1,664 projections
+modulo eight. Both zero-product controls survive.
 
 From this directory, replay with PARI/GP 2.19.1:
 
   gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_four_local.gp verify_677_ratio_four_dyadic.gp verify_677_ratio_four_sieve.gp
+
+Append verify_677_ratio_four_mixed_sieve.gp to replay the joint tests.
 
 The shared arithmetic files are loaded by name from the same directory.
 See the ratio-four section of RESEARCH.md for the disk coverage and the

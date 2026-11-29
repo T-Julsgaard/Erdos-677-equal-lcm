@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T13:31:04.177Z",
+  "updated": "2026-11-29T13:39:13.839Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -8,7 +8,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 4",
       "scope": "k=5, b/a=4. Isolate positive, disjoint integral centers among the surviving local classes.",
-      "next": "Use the enlarged basis to intersect paired 2- and odd-primary good-reduction conditions and check both zero-product controls.",
+      "next": "Establish an effective earlier-start cutoff from the rank certificate and the archimedean logarithm at the real cusp, then determine whether its constants admit a practical exact search.",
       "check": "Report exact classes removed or certify an exclusion. The control points must behave as the argument predicts.",
       "refs": [
         "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
@@ -45,6 +45,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#local-restrictions-modulo-four-at-ratio-4",
             "verify_677_ratio_four_sieve.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T13:39:13.838Z",
+          "by": "codex-r4-mixed",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Paired good-reduction tests leave 42,873,936 coefficient vectors modulo 240, with 27,552 projections modulo sixteen and all 1,664 modulo eight. Both zero-product controls survive as exact vectors in the enlarged basis. The separate 2-primary test at 643 removes none of the 32,000 incoming classes.",
+          "refs": [
+            "RESEARCH.md#joint-good-reduction-conditions-at-ratio-4",
+            "verify_677_ratio_four_mixed_sieve.gp"
           ]
         }
       ]
