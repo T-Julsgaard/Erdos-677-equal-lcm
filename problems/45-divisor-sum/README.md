@@ -30,7 +30,9 @@ Here `Forces n m` says that every red-blue colouring of the proper divisors at l
 
 The kernel checks every proof step. The two exhaustive runs, `checkAll_eq_true` and `checkTree_eq_true`, are evaluated with `native_decide`. They therefore also trust Lean's compiler, through the `Lean.ofReduceBool` axiom. The certificate is embedded as hex in `Erdos45/Certificate.lean`. Regenerate it with `node gen_certificate.mjs` from the `lean/` folder.
 
-Build it with `lake build` from the `lean/` folder.
+Build it with `lake build` from the `lean/` folder, then run `lake env lean CheckAxioms.lean` to list the axioms. The `Erdős 45 Lean proof` workflow does both on GitHub.
+
+The `build/` folder stages a standalone public repository with the paper, the Python verifiers, the certificate and the Lean project. Run `node make_build.mjs` to refresh its copies after editing the originals.
 
 ### Earlier lower-bound scan
 

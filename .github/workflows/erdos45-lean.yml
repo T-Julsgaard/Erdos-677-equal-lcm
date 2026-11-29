@@ -1,0 +1,39 @@
+name: Erdős 45 Lean proof
+
+on:
+  push:
+    paths:
+      - 'problems/45-divisor-sum/lean/**'
+      - 'problems/45-divisor-sum/332640-proof.tree.gz'
+      - '.github/workflows/erdos45-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/45-divisor-sum/lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the embedded certificate matches the gzip file
+        run: |
+          node gen_certificate.mjs
+          git diff --exit-code Erdos45/Certificate.lean
+
+      - name: Build the proof
+        run: time lake build
+
+      - name: List axioms
+        run: |
+          lake env lean CheckAxioms.lean | tee axioms.txt
+          if grep -q sorryAx axioms.txt; then echo "The proof uses sorry"; exit 1; fi
+          grep -q "Lean.ofReduceBool" axioms.txt
