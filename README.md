@@ -10,6 +10,8 @@ The [length-five proof](RESEARCH.md#length-five) rules out equal LCMs for all di
 
 The [length-six proof](RESEARCH.md#length-six) rules out equal LCMs for all disjoint blocks of six. From this folder, run `magma verify_677_small_length_curves.m` and `python verify_677_length_six.py` to reproduce its certificates and exhaustive search.
 
+The [Lean reductions](lean/README.md) state both cases as explicit equations for the Left to Solve proof tree, in separate folders for length five and length six. Lean checks each reduction step but not the curve arithmetic behind the hypotheses.
+
 At lengths five, seven, eight, nine and ten, any collision would need a [prime-power link at every pair of positions](RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link). At length ten, this requires at least 100 distinct prime bases whose maximal powers exceed 100. Run `python verify_677_all_edges.py --length 10 --cutoff 100 --decay 1 --workers 12` to reproduce the length-ten certificate.
 
 At length five and product ratio $4/3$, the [local descent](RESEARCH.md#local-descent-and-the-doubling-coset) puts every candidate collision on a single doubling coset of an elliptic curve of [rank four](RESEARCH.md#exact-rank-of-the-surviving-cover). Run `gp -q verify_677_cover_local_descent.gp verify_677_cover_rank.gp` with PARI/GP 2.17.4 or later to replay the calculation.

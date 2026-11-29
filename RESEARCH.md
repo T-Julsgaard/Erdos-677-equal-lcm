@@ -873,6 +873,15 @@ If $0<L(P)/\omega\le1/S$, rounding each normalized logarithm down gives a lattic
 
 The Python verifier checks the defect ratios and runs the exact continued-fraction search described below with earlier start $n\le 3\cdot10^{510}$ and unrestricted later start. It finds no collision. This completes the proof for length six.
 
+### Lean reductions for lengths five and six
+
+Two Lean reductions put the case analysis above into the Left to Solve proof tree. Lean checks that the hypotheses imply the open step. The hypotheses themselves are the curve statements proved above, which Lean does not check. The [Lean folder](lean/README.md) lists the files and how to check them. Both compile against formal-conjectures `9097e2f90e66` with Lean 4.33.1, depend only on `propext`, `Classical.choice` and `Quot.sound`, and pass Left to Solve's `tools/lint.py`.
+
+- **Length five**, `Erdos677.erdos_677.R2.H2.R1.H1.R1`. The parent step is the equation $R(n+3)P_5(m)\ne R(m+3)P_5(n)$ for $m\ge n+5$, where $R$ is the defect at the centre. The reduction proves that the reduced defect ratio is one of the seven ratios in the table above, and groups them into four hypotheses because the site allows at most four. `H1` covers $2$ and $4$, `H2` covers $3/2$, $6$ and $12$, `H3` covers $3$ and `H4` covers $4/3$. `H1` and `H2` are plain product equations, matching the lattice proofs, which treat every product solution. `H3` and `H4` keep the defect residues of the centres, since the proofs at those two ratios use them. [File](lean/length-five/Erdos677.erdos_677.R2.H2.R1.H1.R1.lean)
+- **Length six**, `Erdos677.erdos_677.R2.H2.R1.H2.R1`. The parent step covers all $k\ge6$. `H1` is the length-six case as the cubic equation $D_6(n)\,F(V)\ne D_6(m)\,F(U)$ with $U=(n+1)(n+6)$, $V=(m+1)(m+6)$ and $F(s)=s(s+4)(s+6)$, and `H2` is $k\ge7$. The file proves $D_6(n)=2^{2+[n\bmod4\ge2]}\cdot3\cdot5^{[n\equiv4\ (5)]}$ in Lean. With the parent's five-window formula $R\,M_5=P_5$, the defect is $\gcd(P_5,R(n+6))$, which divides $120R$ because $P_5+120=(n+6)(n^4+9n^3+31n^2+39n+40)$. A table of 2880 residues checked by `decide` gives its value. Product and defect equations together are equivalent to equal LCMs, so `H1` is exactly the statement proved in [the length-six proof](#length-six). [File](lean/length-six/Erdos677.erdos_677.R2.H2.R1.H2.R1.lean)
+
+Splitting the length-six `H1` into its four ratios $2,5/2,5,10$ needs a further reduction, which the site accepts only after this one is merged. Proving any hypothesis in Lean would need elliptic or genus-two logarithm bounds, Mordell–Weil bases, or Chabauty, none of which Mathlib has.
+
 ## Product ratios that are perfect powers
 
 Fix $k\ge5$. If the reduced product ratio is $b/a=(u/v)^e$ for $e>1$ dividing $k$, an explicit bound on the earlier start reduces the entire ratio case to a finite search. The [verifier](verify_677_power_ratios.py) rules out all 54 eligible length and ratio pairs through length thirty. In particular it excludes ratio $8$ at length nine and ratios $4,9,36,9/4$ at length ten. These exclusions hold for the product equation itself with disjoint blocks.

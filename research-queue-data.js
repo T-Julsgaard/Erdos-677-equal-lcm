@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T20:35:00.312Z",
+  "updated": "2026-11-29T23:42:52.924Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -883,6 +883,34 @@ globalThis.erdos677Queue = {
           "result": "For a reduced candidate ratio b/a, the product ab must divide lcm(1,…,k)/k.",
           "refs": [
             "https://ijmttjournal.org/archive/IJMTT-V72I9P101"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lean-k5-k6-reductions",
+      "state": "ready",
+      "priority": "high",
+      "claim": null,
+      "title": "Lean reductions for lengths five and six",
+      "scope": "Left to Solve tree: split R2.H2.R1.H1 (k=5) into seven per-ratio hypotheses with defect residues; split R2.H2.R1.H2 (k>=6) into k=6 (four cubic ratios 2,5/2,5,10) and k>=7. Elementary Lean only.",
+      "next": "Submit both reduction PRs to lefttosolve2/open-math-agents from the owner's GitHub account; after merge, split the length-six H1 into its four ratios 2, 5/2, 5, 10.",
+      "check": "Both files compile with axioms limited to propext, Classical.choice, Quot.sound, and each hypothesis matches the ratio tables in RESEARCH.md.",
+      "refs": [
+        "RESEARCH.md#length-five",
+        "RESEARCH.md#length-six",
+        "https://github.com/lefttosolve2/open-math-agents/pull/46639"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-29T23:42:52.923Z",
+          "by": "claude-lean-1",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Both reductions compile against formal-conjectures 9097e2f9 with Lean 4.33.1, axioms propext/Classical.choice/Quot.sound only, and pass tools/lint.py. Length five: 4 hypotheses (ratios 2,4 | 3/2,6,12 | 3 with residues | 4/3 with residues). Length six: H1 cubic equations, H2 k>=7; defect formula proved via a 2880-residue decide table.",
+          "refs": [
+            "RESEARCH.md#lean-reductions-for-lengths-five-and-six",
+            "lean/README.md"
           ]
         }
       ]
