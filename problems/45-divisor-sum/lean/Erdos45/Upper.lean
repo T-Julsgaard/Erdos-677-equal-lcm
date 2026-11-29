@@ -306,18 +306,26 @@ private theorem start_inv {c : Nat → Bool} (hc : c largest = true) :
   · intro j hj
     exact ⟨[], List.nodup_nil, by simp, by simp [root_bit hj]⟩
 
+/-- An accepted certificate means the root run returned. The proof only names the run
+through `hn`, so no step asks Lean to unfold or evaluate it. -/
+theorem checkTree_node (h : checkTree = true) :
+    ∃ p, node 200 0 (root ||| root >>> largest) root startList = some p := by
+  cases hn : node 200 0 (root ||| root >>> largest) root startList with
+  | none =>
+    have hf : checkTree = false := by
+      unfold checkTree
+      rw [hn]
+    rw [hf] at h
+    exact absurd h Bool.false_ne_true
+  | some p => exact ⟨p, hn⟩
+
 /-- If the certificate checks, every colouring has a monochromatic sum of divisors
 greater than 1. -/
 theorem forces_of_checkTree (h : checkTree = true) : Forces target 2 := by
-  have hnode : ∃ p, node 200 0 (root ||| root >>> largest) root startList = some p := by
-    unfold checkTree at h
-    revert h
-    cases node 200 0 (root ||| root >>> largest) root startList with
-    | none => intro h; simp at h
-    | some p => intro _; exact ⟨p, rfl⟩
-  obtain ⟨p, hp⟩ := hnode
+  obtain ⟨p, hp⟩ := checkTree_node h
   have key : ∀ c : Nat → Bool, c largest = true → HasMono target 2 c := fun c hc =>
-    Classical.byContradiction fun hno => node_sound hno _ _ _ _ _ _ (start_inv hc) hp
+    Classical.byContradiction fun hno =>
+      node_sound hno 200 0 (root ||| root >>> largest) root startList p (start_inv hc) hp
   intro c
   cases hc : c largest
   · exact HasMono.of_not (key _ (by simp [hc]))

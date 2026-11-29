@@ -35,29 +35,17 @@ jobs:
             echo "$(date +%T) $(free -m | awk "/Mem:/ {print \"used=\"\$3\"MB avail=\"\$7\"MB\"}")" \
               "$(ps -eo rss=,comm= --sort=-rss | head -1)"; sleep 15; done' > /tmp/mem.log 2>&1 &
 
-      - name: Bisect Upper.lean (diagnostic)
-        run: |
-          lake build Erdos45.Sums Erdos45.Certificate
-          for k in 41 45 54 79 93 95 100 277 285 311 999; do
-            head -n $((k - 1)) Erdos45/Upper.lean > /tmp/Prefix.lean
-            if [ $k -gt 103 ] && [ $k -lt 277 ]; then echo "end Soundness" >> /tmp/Prefix.lean; fi
-            if [ $k -lt 999 ]; then printf 'end Upper\nend Erdos45\n' >> /tmp/Prefix.lean; fi
-            echo "=== prefix before line $k"
-            ( ulimit -v 4000000; /usr/bin/time -f "TIME %e s, peak %M KB" timeout 60 lake env lean /tmp/Prefix.lean 2>&1 | tail -5 ) 2>&1 | tail -6
-          done
-          exit 1
-
       - name: Build the definitions and soundness proofs
-        run: time lake build Erdos45.Lower Erdos45.Upper
+        run: ulimit -v 6000000 && time lake build Erdos45.Lower Erdos45.Upper
 
       - name: Check every integer below 332640
-        run: time lake build Erdos45.LowerCheck
+        run: ulimit -v 6000000 && time lake build Erdos45.LowerCheck
 
       - name: Replay the decision tree at 332640
-        run: time lake build Erdos45.UpperCheck
+        run: ulimit -v 6000000 && time lake build Erdos45.UpperCheck
 
       - name: Build the main theorems
-        run: time lake build
+        run: ulimit -v 6000000 && time lake build
 
       - name: List axioms
         run: |
