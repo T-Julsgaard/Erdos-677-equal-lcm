@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T19:35:40.574Z",
+  "updated": "2026-11-29T19:58:25.077Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -104,7 +104,7 @@ globalThis.erdos677Queue = {
     },
     {
       "id": "k5-r12",
-      "state": "ready",
+      "state": "closed",
       "priority": "high",
       "claim": null,
       "title": "Length 5 · ratio 12",
@@ -159,6 +159,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#rational-local-jacobian-quotients-at-11-and-13",
             "verify_677_ratio_twelve_local_quotients.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T19:58:25.077Z",
+          "by": "codex-r12-arch",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "The only integer solution to F(Y)=12F(X) with Y>X>=3 is the overlap (5,8), whose LCMs are 420 and 2520. The certified lattice length is at least 2^4991, forcing X<2^9440. The exact search covers X through 2^48000 with unrestricted Y.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-12-for-equal-lcms-at-length-five",
+            "verify_677_ratio_twelve_height.gp",
+            "verify_677_ratio_twelve_lattice.gp"
           ]
         }
       ]
