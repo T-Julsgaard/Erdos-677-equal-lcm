@@ -33,12 +33,12 @@ DIVISIONS = {"p0": 4, "p1": 4, "r3": 5, "r4": 4, "l2": 4, "l0": 1,
 JOBS = tuple((name, part, parts) for name, parts in DIVISIONS.items() for part in range(parts))
 
 
-def roots_for_integration(bits):
+def roots_for_integration(bits, polynomial=POLYNOMIAL, root_centers=ROOT_CENTERS):
     ctx.prec = bits + 160
     tolerance = arb(2)**(-bits-50)
-    unordered = acb_poly(POLYNOMIAL).roots(tol=tolerance, maxprec=2*ctx.prec)
+    unordered = acb_poly(polynomial).roots(tol=tolerance, maxprec=2*ctx.prec)
     ordered = []
-    for real, imaginary in ROOT_CENTERS:
+    for real, imaginary in root_centers:
         center = acb(arb(real)/1000, arb(imaginary)/1000)
         matches = [root for root in unordered if abs(root-center) < arb(1)/1000]
         assert len(matches) == 1
@@ -61,10 +61,10 @@ def real_half_line_data(roots, left_side):
     return factors, numerators, direction, stops
 
 
-def period_half_data(roots, half):
-    a, b = roots[1:3]
+def period_half_data(roots, half, index=1, leading_root=3):
+    a, b = roots[index:index+2]
     midpoint = (a+b)/2
-    others = [r for j, r in enumerate(roots) if j not in (1, 2)]
+    others = [r for j, r in enumerate(roots) if j not in (index, index+1)]
     midpoint_factors = [midpoint-r for r in others]
     endpoint = (a, b)[half]
     step = midpoint-endpoint
@@ -72,7 +72,7 @@ def period_half_data(roots, half):
     factors.extend(((endpoint-r)/m, acb(0), step/m)
                    for r, m in zip(others, midpoint_factors))
     numerators = [(acb(1), acb(0), acb(0)), (endpoint, acb(0), step)]
-    return factors, numerators, 4/(3*(-prod(midpoint_factors)).sqrt())
+    return factors, numerators, 4/(leading_root*(-prod(midpoint_factors)).sqrt())
 
 
 def enclose_piece(job, bits=INPUT_BITS):
