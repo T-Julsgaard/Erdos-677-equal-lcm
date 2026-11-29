@@ -253,6 +253,29 @@ The rational centers $(27/11,38/11)$ and $(21/13,-34/13)$ satisfy the exact prod
 
 Run `gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_bad_primes.gp` from this folder.
 
+#### Rational local Jacobian quotients at 11 and 13
+
+At each of these primes the reduction has a non-split ordinary node of thickness two. The quadratic $f(t_0+pu)/p^2$ has distinct roots modulo $p$, so completing the square at the node gives thickness two. On the normalization, the smooth curve $y^2=h(t)$ with $h(t)=\overline f(t)/(t-t_0)^2$ has 18 points, including two at infinity. Its non-split torus contributes $p+1$ and the single loop of thickness two contributes a component group of order two. The latter is rational over $\mathbb F_p$, so Lang's theorem gives the finite reduction orders $18(p+1)\cdot2=432,504$ at 11 and 13. The formal subgroup is pro-$p$. [Raynaud's graph formula](https://omid.amini.perso.math.cnrs.fr/Publications/hmmcI.pdf) · [Bruin–Stoll, §5](https://www.mathe2.uni-bayreuth.de/stoll/papers/MWsieve.pdf)
+
+The sextic has unramified factors of degrees $(2,4)$ at 11 and $(1,1,4)$ at 13. Stoll's local formula gives $\dim J(\mathbb Q_p)[2]=1$ and injectivity of the fake descent on $J(\mathbb Q_p)/2J(\mathbb Q_p)$ in both cases. Thus the 2-primary quotients are cyclic of orders 16 and 8. Normalize the cyclic coordinate by assigning $1$ to the fourth basis element, whose fake descent is nonzero at both primes. [Stoll, Lemmas 5.2, 5.7 and 5.8](https://www.impan.pl/shop/publication/transaction/download/product/83397)
+
+The [verifier](verify_677_ratio_twelve_local_quotients.gp) works in the unramified quartic extension. It lifts all six branch roots, uses a simple root to pass to a monic quintic and performs the tangent-and-square-root halving calculation. To descend a half, add each of the 16 geometric 2-torsion classes to it. Apply the Frobenius lift to its Mumford coefficients and return to the original odd-degree chart by the fractional linear change of abscissa. A certified nonzero difference in a normalized coefficient rules out a rational half. When the rational Kummer class was zero, exactly two rational halves exist and the verifier identifies them as the only two candidates remaining. This uses the rational local fields even though the group operations take place over their splitting extensions.
+
+To compute a cyclic coordinate, read its lowest bit from the rational fake descent, subtract the fourth generator when that bit is one, and divide by two by taking a rational half. Repeat to read the remaining bits. The two choices of half differ by the unique local point of order two and give the same remaining bits. The verifier uses translates by multiples of the quotient order to stay in the generic Mumford chart. To evaluate the rational fake descent on a half, transform its monic quadratic back to the sextic chart and evaluate at $\theta/3$ with a certified square class at each factor.
+
+The allowed center disks are the ordinary, blown-up and reciprocal disks from the integral-center test. They are smooth charts, and two points reducing in the same disk differ by a formal Jacobian element, so one representative per disk suffices. The verifier obtains the following rows.
+
+| Prime | Order | Images of the six basis elements | Images of the allowed disks |
+| ---: | ---: | --- | --- |
+| 11 | 16 | $(14,4,14,1,10,14)$ | $0,1,2,4,5,9,10,12,13,14$ |
+| 13 | 8 | $(4,4,4,1,1,2)$ | $0,1,2,4,5,6$ |
+
+Combining the two cyclic quotients with the four good primes leaves 4,374,528 classes modulo 64, with 480 projections modulo eight and 12 projections modulo four. The nonintegral control with denominator 13 still has the same cyclic coordinate as an admissible disk at each prime. Its image at 13 is $2-1=1$, and its image at 11 is $14-1=13$. The ratio remains open.
+
+The verifier also certifies that the basis subgroup has index coprime to $3,5,7,11$. For each prime $q$ it uses six cyclic reduction homomorphisms to show independence modulo $qJ(\mathbb Q)$, as in the ratio-four index check. The witness primes are $(17,37,47,53,59,67)$ for $3$, $(31,47,103,109,137,157)$ for $5$, $(17,29,79,97,101,127)$ for $7$, and $(7,37,83,103,113,131)$ for $11$. This makes additional odd-primary congruences available.
+
+Append `verify_677_ratio_twelve_bad_primes.gp verify_677_ratio_twelve_local_quotients.gp` to the higher-lift command above.
+
 #### Local restrictions at ratios $6$ and $3/2$
 
 Both ratios also force $3\mid X$ and $3\nmid Y$. The chart $w=1/(3t)$, $v=z/(3t^3)$ reduces to $v^2=1+2w$ in both cases. Its three smooth residue disks are $(0,1),(0,-1),(1,0)$. The same ramified-quadratic halving calculation as at ratio $12$ leaves 128 of 512 candidate vectors at ratio $6$ and 32 of 128 at ratio $3/2$.

@@ -115,7 +115,7 @@ dy_quadratic_norm(U,T) = {
     dy_add(dy_sub(dy_pow(a,2),dy_mul(dy_mul(a,b),U[2])),dy_mul(dy_pow(b,2),U[1]));
 };
 
-dy_half(U,V,model,roots,lagrange) = {
+dy_half(U,V,model,roots,lagrange,return_divisor=0) = {
     require(#U==3 && dy_nonzero(dy_sub(dy_pow(U[2],2),dy_mul(dy_ball(4),U[1]))),
         "expected two distinct abscissae");
     my(pieces = apply(t -> dy_sqrt(dy_eval(U,t)),roots));
@@ -137,7 +137,17 @@ dy_half(U,V,model,roots,lagrange) = {
         if(!dy_nonzero(scale) || vecsum(dy_bits(scale)),next);
         my(T = dy_poly_scale(B,dy_sqrt(dy_inv(scale))));
         my(sign = dy_div(dy_quadratic_norm(U,T),dy_quadratic_norm(U,V)));
-        if(dy_sub(sign,dy_ball(1))[3]>dy_e,return(A));
+        if(dy_sub(sign,dy_ball(1))[3]>dy_e,
+            if(!return_divisor,return(A));
+            my(W=dy_rem(T,U));
+            if(#select(dy_nonzero,dy_poly_add(W,V)),
+                require(!#select(dy_nonzero,dy_poly_sub(W,V)),"undecided tangent sign");
+                T=apply(dy_neg,T);
+            ,
+                require(#select(dy_nonzero,dy_poly_sub(W,V)),"undecided tangent sign");
+            );
+            return([A,dy_rem(T,A)]);
+        );
         require(dy_add(sign,dy_ball(1))[3]>dy_e,"insufficient tangent-sign precision");
     );
     error("could not certify a half on the dyadic model");

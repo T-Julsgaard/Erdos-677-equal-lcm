@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T14:09:47.678Z",
+  "updated": "2026-11-29T14:21:33.709Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -78,7 +78,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 5 · ratio 12",
       "scope": "k=5, b/a=12. Refine the surviving Jacobian congruence classes.",
-      "next": "Compute the 2-primary quotient at 11 and 13 over the rational local fields, using Frobenius descent of the halves, and test the surviving coefficient vectors.",
+      "next": "Compare the known denominator-13 control with the admissible disks in the next 2-adic Jacobian quotient at 2, or use the certified odd-index primes to intersect further mixed good-reduction conditions.",
       "check": "Record the prime or condition, the exact survivor counts, and a reproducible check.",
       "refs": [
         "RESEARCH.md#local-restrictions-at-ratio-12",
@@ -117,6 +117,17 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#integral-center-restrictions-at-11-and-13-for-ratio-12",
             "verify_677_ratio_twelve_lifts.gp",
             "verify_677_ratio_twelve_bad_primes.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T14:21:33.708Z",
+          "by": "codex-r12-descent",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Certified the cyclic rational local quotients of orders 16 at 11 and 8 at 13 by descending halves with Frobenius. The joint sieve leaves 4,374,528 vectors modulo 64, with 480 projections modulo eight and 12 modulo four. The control with denominator 13 still survives the quotient tests. The rank-six subgroup has index coprime to 2, 3, 5, 7 and 11.",
+          "refs": [
+            "RESEARCH.md#rational-local-jacobian-quotients-at-11-and-13",
+            "verify_677_ratio_twelve_local_quotients.gp"
           ]
         }
       ]

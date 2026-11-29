@@ -79,9 +79,13 @@ Append verify_677_ratio_twelve_lifts.gp for the tests at 29, 43, 101 and
 modulo 16, 32 and 64, respectively, with 960 projections modulo eight.
 The verifier at 11 and 13 forces Y/X = -1 modulo 13. At 11 the disk
 Y/X = 1 is necessary for mask 8 and impossible for mask 17. It excludes
-the rational-center controls with denominators 11 and 13. Compute the
-2-primary quotient over Q_11 and Q_13, with Frobenius descent, to test
-whether the quotient can distinguish their global coefficient classes.
+the rational-center controls with denominators 11 and 13. Append
+verify_677_ratio_twelve_bad_primes.gp and
+verify_677_ratio_twelve_local_quotients.gp after the four-prime test.
+The Frobenius calculation gives cyclic quotients of order 16 at 11
+and 8 at 13. The combined tests leave 4,374,528 classes modulo 64,
+with 480 projections modulo eight and 12 modulo four. The control with
+denominator 13 still matches admissible disks in the cyclic quotients.
 
 The shared arithmetic changes were replayed on ratios 3 and 4 as
 well. The ratio-three exclusion and all 56 ratio-four classes were

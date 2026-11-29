@@ -63,7 +63,9 @@ for(i=1,3,
         "unexpected projection on the old ratio-twelve classes");
     if(i==1,projections=kept,require(kept==projections,"projection changed at a higher modulus"));
     counts[i]=total;
+    if(modulus==64,twelve_good_conditions_64=conditions);
     print("Ratio twelve at ",primes," modulo ",modulus,": ",total,
         " lifts, 960 projections modulo eight, ",images," joint increment images.");
 );
-require(counts==[27840,527872,10371072],"unexpected ratio-twelve lift counts");}
+require(counts==[27840,527872,10371072],"unexpected ratio-twelve lift counts");
+twelve_good_classes_8=projections;}
