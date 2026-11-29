@@ -133,3 +133,45 @@ h is the difference between the selected counts on the two sides.
 The proof and fixed-modulus control are in RESEARCH.md.
 
 The pre-existing working-copy edits in HANDOFF.txt were preserved.
+
+Ratio-four numerical cutoff checkpoint
+======================================
+
+John Richard Vogler, Linear Forms in Logarithms and Integer Points on
+Genus-two Curves (2006), Theorem 1.6, printed pages 12–13, gives an
+explicit Philippon–Waldschmidt specialization for sextic genus-two
+Jacobians. The table after the theorem covers ten Jacobian factors.
+Chapters 4 and 7 give the arithmetic constants, and §9.2 works through
+the theta-function estimates for the analytic constants.
+https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download
+
+Use ten copies of the ratio-four Jacobian, one for each of the five
+generator logarithms, one for the cusp class, and four for periods.
+The periods are logarithms of the Jacobian identity. The cusp has
+slope alpha = 4^(1/5) and ordinate 5(alpha^3 - 4). Its class is over
+Q(alpha), which has degree five since alpha^3/2 = 2^(1/5).
+Choose E = e and start with the nonzero first coordinate of the
+scaled path integral from the cusp. The shape of Vogler's lower
+bound then has coefficient dependence (log B)(log log B)^21,
+with natural logarithms. See RESEARCH.md, “Effective finiteness for
+the five open ratios,” for the path integral and coarse cutoff
+inequality. The ratio-four height estimates there use binary logs.
+
+The remaining calculation is to bound the analytic growth constants
+A_i^+, B_i^+, C_i^+ in Vogler's coordinates and certify the arithmetic
+heights for his Jacobian embedding, group law, and fixed point classes.
+If converting to normalized theta coordinates, also transport the
+linear functional and bound the heights of its coefficients in the
+algebraic tangent basis used by the theorem. Start with the existing
+entrywise period bound 120 and inverse real period-matrix norm bound
+2^40. Check all of Theorem 1.6's inequalities for B and the V_i.
+Compare the resulting lower bound with 3I/X^2, using the existing
+index bound and coefficient bound
+2^52 I sqrt(3 log_2 X + 22). A later lattice reduction also needs
+rigorous enclosures of the periods and point logarithms. The current
+index bound may need substantial sharpening before that computation.
+
+The theorem and its required inputs were located. No new numerical
+cutoff was evaluated, no local classes were removed, and neither
+zero-product control was retested. Ratio four remains open. Queue
+item k5-r4 is available for a later session.

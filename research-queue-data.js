@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T14:21:33.709Z",
+  "updated": "2026-11-29T18:23:49.502Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -68,6 +68,14 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#effective-finiteness-for-the-five-open-ratios",
             "verify_677_ratio_four_height.gp"
           ]
+        },
+        {
+          "at": "2026-11-29T18:23:49.501Z",
+          "by": "codex-r4-bound",
+          "origin": "internal",
+          "outcome": "released",
+          "result": "Stopped at the user's request after locating Vogler's explicit genus-two theorem. HANDOFF-NEXT.txt records the theorem inputs and remaining cutoff calculation. No classes were removed.",
+          "refs": []
         }
       ]
     },
