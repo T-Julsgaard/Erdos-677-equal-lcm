@@ -1,9 +1,9 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T18:58:23.191Z",
+  "updated": "2026-11-29T19:35:40.574Z",
   "directions": [
     {
       "id": "k5-r4",
-      "state": "ready",
+      "state": "closed",
       "priority": "high",
       "claim": null,
       "title": "Length 5 · ratio 4",
@@ -86,6 +86,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#a-numerical-cutoff-at-ratio-four",
             "verify_677_ratio_four_height.gp"
+          ]
+        },
+        {
+          "at": "2026-11-29T19:35:40.574Z",
+          "by": "codex-r4-arch-lattice",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "For F(X)=X(X^2-1)(X^2-4), no integer solution of F(Y)=4F(X) has Y>X>=3. The certified lattice minimum is at least 2^3775 and forces X<2^6138. The exact centered search covers X through 2^23479 with unrestricted Y. The F=0 controls have X=1 and fail the positive-center condition.",
+          "refs": [
+            "RESEARCH.md#exclusion-of-product-ratio-4-at-length-five",
+            "verify_677_ratio_four_lattice.py",
+            "verify_677_ratio_four_lattice.gp"
           ]
         }
       ]
