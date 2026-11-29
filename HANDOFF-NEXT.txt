@@ -1,8 +1,8 @@
 Erdős #677 handoff completion, 29 November 2026
 
 The general problem remains open. Disjoint length-five collisions are
-excluded at ratios 3, 4/3 and 4. The open length-five ratios are
-2, 6, 12 and 3/2. Length six is excluded. At length nine, commit 7c30f5c
+excluded at ratios 3, 4/3, 4 and 12. The open length-five ratios are
+2, 6 and 3/2. Length six is excluded. At length nine, commit 7c30f5c
 requires a prime-power link at all 81 position pairs, with maximal
 powers greater than 100. The bound and exact search covered all 31
 ratios through earlier start 2^14832.
@@ -154,3 +154,23 @@ run the two lattice and search verification stages:
 
   python -B verify_677_ratio_four_lattice.py --workers 8 --matrix-out tmp/ratio-four-lattice.gp
   gp -q tmp/ratio-four-lattice.gp verify_677_ratio_four_lattice.gp
+
+Exclusion of ratio twelve for length-five LCM collisions
+=========================================================
+
+The equation F(Y) = 12 F(X), with F(X) = X(X^2-1)(X^2-4), has exactly
+one integer solution with Y > X >= 3, the overlap (X,Y) = (5,8).
+Its block LCMs are 420 and 2520.
+
+The initial height calculation gives log X < 2^7100. The certified
+lattice minimum is at least 2^4991, which forces X < 2^9440 for any
+solution with X >= 32. The exact centered search through X = 2^48000
+has unrestricted later center and finds only (5,8).
+
+See "Exclusion of product ratio 12 for equal LCMs at length five" in
+RESEARCH.md. Replay the height and lattice certificates with PARI/GP
+and python-flint 0.9.0.
+
+  gp -q verify_677_genus2_ranks.gp verify_677_genus2_collision_classes.gp verify_677_ratio_twelve_local.gp verify_677_ratio_twelve_height.gp
+  python -B verify_677_ratio_twelve_lattice.py --workers 12 --matrix-out tmp/ratio-twelve-lattice.gp
+  gp -q tmp/ratio-twelve-lattice.gp verify_677_ratio_twelve_lattice.gp
