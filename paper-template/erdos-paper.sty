@@ -24,9 +24,13 @@
 
 \newcommand{\erdos@context}{}
 \newcommand{\erdos@runningtitle}{}
+% Separate several authors with \and. It prints as "and" in the byline
+% and the running head, which also drops any \thanks footnotes.
+\newcommand{\erdos@and}{\unskip\space and\space\ignorespaces}
+\pdfstringdefDisableCommands{\def\and{and }}
 % The even-page head repeats the full \author names unless \runningauthor
 % overrides it, for example to shorten a long author list.
-\newcommand{\erdos@runningauthor}{\@author}
+\newcommand{\erdos@runningauthor}{{\let\thanks\@gobble\let\and\erdos@and\@author}}
 \newcommand{\papercontext}[1]{\gdef\erdos@context{#1}}
 \newcommand{\runningtitle}[1]{\gdef\erdos@runningtitle{#1}}
 \newcommand{\runningauthor}[1]{\gdef\erdos@runningauthor{#1}}
@@ -53,8 +57,9 @@
       \centering
       {\LARGE\bfseries\@title\par}%
       \vspace{10pt}%
-      {\normalsize By \textsc{\@author}\par}%
+      {\normalsize\let\and\erdos@and By \textsc{\@author}\par}%
     \end{minipage}\par
   }%
+  \@thanks\global\let\@thanks\@empty
   \vspace{42pt}%
 }
