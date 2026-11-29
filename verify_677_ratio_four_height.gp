@@ -131,7 +131,7 @@ ratio_four_check_period_bounds(f) = {
 };
 
 ratio_four_check_logarithm_parameters(forms) = {
-    my(k=10,D=5,growth=2^12,constant=168,log_V=2^36,logarithm_norm=960);
+    my(k=8,D=5,growth=2^12,constant=168,log_V=2^36,logarithm_norm=960);
     require(substvec(forms[2..5],[k1,k2,k3,k4],[0,0,0,1])==[0,0,0,1],
         "Kummer duplication must fix the normalized origin");
     require(2*(22/7)*481/3<1024 && 33+135==constant,
@@ -142,17 +142,10 @@ ratio_four_check_logarithm_parameters(forms) = {
     require(2048>200 && 36<11*D && 135<(2*k+1)!*2^(4*k),
         "unexpected coefficient height threshold");
 
-    \\ Substitute log(23)<4 in the upper bounds for Chapter 7 constants.
-    my(C16=4*(4*k^2+23*k+27)+16*(16*k^2+34*k+14));
-    my(C11=(k+1)*(11/4+2*(2*k+3)*4)*C16+1);
-    my(C3=C11+4*k^3+63*k^2+99*k+43+4*(48*k^3+150*k^2+136*k+34));
-    my(log_C2_upper=16*k+4+4*(16*k^2+34*k+8));
-    require(C3<2^32 && 2*log_C2_upper+32<16000,
-        "unexpected value of the logarithm theorem prefactor");
-    require(2^16000*D^(4*k+2)*log_V^(2*k)<2^16850,
+    require(46*10^1447<2^4820 && 2^4820*D^(4*k+2)*log_V^(2*k)<2^5500,
         "unexpected total prefactor");
-    require(17000/2>2049 && 2*17000<2^16 && 16850+16+4*21<17000
-        && 3*2^17001+22<2^(2*(9492-990)), "unexpected cutoff arithmetic");
+    require(5600/2>2049 && 2*5600<2^14 && 5500+14+4*17<5600
+        && 3*2^5601+22<2^(2*(3745-943)), "unexpected cutoff arithmetic");
 };
 
 {my(f=four_sextic,[g,base,G]=ratio_four_enlarged_basis(f),r=Mod(y,subst(f,x,y)/9));
@@ -205,4 +198,4 @@ ratio_four_check_logarithm_parameters(forms);
 print("Ratio four: trivial torsion, height pairing lower bound 1/4 and subgroup covolume less than 4 and index less than 2^938, with base-two heights.");
 print("Ratio four: Flynn height error less than 135 and all ten fixed canonical heights less than 64.");
 print("Ratio four: period entries less than 120, inverse real period matrix row sums less than 2^40.");
-print("Ratio four: natural log of the earlier center less than 2^17000 and coefficient magnitudes less than 2^9492 for X >= 32.");}
+print("Ratio four: natural log of the earlier center less than 2^5600 and enlarged-basis coefficients less than 2^3745 in magnitude for X >= 32.");}

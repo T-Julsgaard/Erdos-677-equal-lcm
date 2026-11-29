@@ -391,6 +391,22 @@ To bound the cusp height, put $S=[Q-\infty_+]$ and $R=[2Q-\infty_+-\infty_-]$, s
 $$\kappa(R)=[4F:8\alpha F:4\alpha^2 F:f'(\alpha)^2-4FT].$$
 These coordinates are algebraic integers. Substitution in $\mathbb Z[\alpha]$ and the bound $|\sigma(\alpha)|<2$ at every embedding give $h_K(R)<29$. Also $\kappa(G_5)=[0:0:9:1024]$. The upper comparison $\widehat h_K\le h_K+12$ holds over $K$, since the same integral duplication forms bound the height at every place. Thus $\widehat h_K(R)<41$, $\widehat h_K(G_5)\le22$, and the height-pairing inequality gives $\widehat h_K(S)<(41+22)/2$. All ten canonical heights in Theorem 1.6 are consequently less than $64$. [Vogler, Lemma 9.3](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
 
+#### Real logarithms and the two relevant periods
+
+Keep the chain of four cycles used in the period estimate. Let $r_1,r_2$ be the real roots and let $r_3,r_4$ and $r_5,r_6$ be the conjugate pairs, in the same projection order. The first period is purely imaginary because the polynomial is negative between $r_1$ and $r_2$. The third period is also purely imaginary. On the straight segment from $r_3$ to $r_4$, choose the square root real at its midpoint, where the polynomial is positive. Conjugation preserves the branch and reverses the path. These statements hold for both differential coordinates. Denote the four complex periods by $\pi_1,\ldots,\pi_4$ and put $p=\operatorname{Re}\pi_2$, $q=\operatorname{Re}\pi_4$.
+
+All five original enlarged generators and the cusp class have real logarithms obtained by paths in the real locus. For $t\ge r_2$, define the two-component tail
+$$R(t)=\int_t^\infty\frac{(1,v)^T\,dv}{\sqrt{f(v)}}.$$
+For $t\le r_1$, define $L(t)=\int_{-\infty}^t (1,v)^T\,dv/\sqrt{f(v)}$. The positive-ordinate generator at a right-hand abscissa has log $-R(t)$, and the positive-ordinate generator at a left-hand abscissa has log $L(t)-2L(r_1)$. Here $\infty_+$ is on the positive sheet to the right and the negative sheet to the left. The infinity difference has log $-2R(r_2)$ and the cusp, which has negative ordinate, has log $R(\alpha)-2R(r_2)$.
+
+Each coordinate of these logs has magnitude less than $512$. On either half-line, the four nonreal roots contribute factors with absolute imaginary parts greater than $1/2,1/2,1/4,1/4$, and the other real root is at least $4$ away. Up to $|t|=14$ this gives $\sqrt{f(t)}\ge(3/4)\sqrt{|t-r_i|}$. The integral of $1/\sqrt{f(t)}$ in this part is at most $(8/3)\sqrt{21}<13$. For the second coordinate multiply by $14$. For $|t|\ge14$, use $\sqrt{f(t)}\ge3(|t|/2)^3$, giving tails of magnitude less than one in either coordinate. The paths for our logs cover each half-line at most twice.
+
+Let $g_i$ be these real logarithms in enlarged basis order and $g_S$ the cusp logarithm. If $ID=\sum a_iG_i$ in the original enlarged basis, the row sums of the change-of-basis matrix above give $|a_i|\le32I\sqrt{3\log_2 X+22}$. Applying $M^{-1}$ to the real vector $I\int_Q^P\omega-\sum_i a_i g_i+I g_S$ gives integer period coefficients $k_j$, each of magnitude less than $2^{57} I\sqrt{3\log_2 X+22}$. Indeed the real vector has sup norm at most $(1+5\cdot32\cdot512+512)I\sqrt{3\log_2 X+22}<2^{17}I\sqrt{3\log_2 X+22}$.
+
+Taking real parts now gives
+$$I\int_Q^P\omega=\sum_i a_i g_i-Ig_S+k_2p+k_4q.$$
+Both $2p$ and $2q$ are periods because the lattice is invariant under complex conjugation. Doubling the identity on real parts therefore expresses the first coordinate of $2I\int_Q^P\omega$ as a linear form in eight fixed logarithms. All eight are in the same algebraic tangent basis as before. The integer coefficients are $2a_i,-2I,k_2,k_4$ and the two period logarithms exponentiate to the identity.
+
 #### A numerical cutoff at ratio four
 
 Let $\mathcal H$ denote the Hermitian matrix $\frac{i}{2}\int_C\omega\wedge\overline\omega^{\,T}$ for the column of differentials $\omega=(dt/z,t\,dt/z)^T$. In a symplectic period basis with matrices $A,B$ and $\Omega=A^{-1}B$, the bilinear relation gives $\mathcal H=A(\operatorname{Im}\Omega)A^*$. By Appell–Humbert, a base-point-free coordinate system for a line bundle of numerical class $m\Theta$ has an entire lift $U$ on $\mathbb C^2$ for which
@@ -407,15 +423,24 @@ The Flynn coordinate line bundle has class $4\Theta$ since the quadratic Kummer 
 $$2q(u)-33\log 2\le\log\|X(u)\|_\infty\le2q(u)+135\log 2.$$
 The certified Hodge lower bound $\mathcal H\succ(3/481)\operatorname{Id}$ implies $2q(u)<1024\|u\|_2^2$ for $u\ne0$. Multiplying the entire lift by $e^{33}$ gives the constant lower bound $H^-=0$ and permits the upper constants $A^+=4096$, $B^+=0$, $C^+=168$ in Vogler's theorem. The projective coordinates and algebraic tangent basis are unchanged.
 
-Take $E=e$, $D=5$, and $\log V_i=2^{36}$ for all ten factors. The fixed logarithms have norm at most $960$ by the coordinate bounds above, and their canonical heights are less than $64$. These estimates satisfy the three inequalities for $V_i$ in Theorem 1.6, even if the denominators on the right are dropped. For each $X\ge32$, choose
+Take $E=e$, $D=5$, and $\log V_i=2^{36}$ for all eight factors of the doubled real form. The fixed logarithms have Euclidean norm at most $960$ and their canonical heights are less than $64$. These estimates satisfy the three inequalities for $V_i$ in Theorem 1.6, even if the denominators on the right are dropped. For each $X\ge32$, choose
 $$\log B=2048+\log(1+\log X).$$
-Every coefficient of the linear form has magnitude at most $2^{990}\sqrt{3\log_2 X+22}$, using the new index bound. Since $3\log_2 X+22\le32(1+\log X)$, this choice of $B$ bounds the coefficient heights. It also gives $\log\log B\ge\log 2048$, which dominates $1,1/5,(36/5)\log 2,\log 200$ and $\hbar/(21!2^{40})$.
+Every coefficient of the linear form has magnitude at most $2^{995}\sqrt{3\log_2 X+22}$, using the index bound. Since $3\log_2 X+22\le32(1+\log X)$, this choice of $B$ bounds the coefficient heights. It also gives $\log\log B\ge\log 2048$, which dominates $1,1/5,(36/5)\log 2,\log 200$ and $\hbar/(17!2^{32})$.
 
-Chapter 7 of Vogler gives $C_1=C_2C_3$. At ten factors, $\log C_2<164+1948\log 23<7956$ and its formula for $C_3$ gives $C_3<2^{32}$ using $\log 23<4$. Thus $C_1<2^{16000}$. The total prefactor, including $5^{42}$ and $\prod_i(\log V_i)^2$, is less than $2^{16850}$. With the cusp-integral upper bound this yields
-$$2\log X<\log(3I)+2^{16850}(\log B)(\log\log B)^{21}.$$
-If $x=\log X\ge2^{17000}$, then $t=\log x\ge8500$ and $\log B\le2049+t<2t$. The function $2t(\log(2t))^{21}e^{-t}$ decreases for $t\ge8500$, by its logarithmic derivative. At $x=2^{17000}$, $2t<2^{16}$ and $\log(2t)<2^4$, so the second term divided by $x$ is at most $2^{16950-17000}$. Also $\log(3I)<940$. The displayed inequality is therefore impossible in this range.
+At eight factors, Vogler gives $C_1\le4.6\cdot10^{1448}<2^{4820}$. The total prefactor, including $5^{34}$ and $\prod_i(\log V_i)^2$, is less than $2^{5500}$. With the doubled cusp-integral upper bound this yields
+$$2\log X<\log(6I)+2^{5500}(\log B)(\log\log B)^{17}.$$
+If $x=\log X\ge2^{5600}$, then $t=\log x\ge2800$ and $\log B\le2049+t<2t$. The function $2t(\log(2t))^{17}e^{-t}$ decreases for $t\ge2800$, by its logarithmic derivative. At $x=2^{5600}$, $2t<2^{14}$ and $\log(2t)<2^4$, so the second term divided by $x$ is at most $2^{5582-5600}$. Also $\log(6I)<941$. The displayed inequality is therefore impossible in this range.
 
-Every positive ratio-four solution has $X<2^{2^{17001}}$, including the small values $X<32$. At $X\ge32$ the coefficients of the logarithm form have magnitude less than $2^{9492}$. This gives a finite numerical upper bound on the earlier start $n=X-3$. A lattice reduction or a stronger obstruction is still needed to decide the ratio. [Vogler, Theorem 1.6 and Chapter 7](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
+Every positive ratio-four solution has $X<2^{2^{5601}}$, including the small values $X<32$. At $X\ge32$ the five enlarged-basis coefficients have magnitude less than $2^{3745}$. This gives a finite numerical upper bound on the earlier start $n=X-3$. [Vogler, Theorem 1.6 and Chapter 7](https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download)
+
+The centered progression search found no solution of $F(Y)=4F(X)$ with $3\le X\le2^{23479}$ and integer $Y>X$. It uses the general [exact centered search](#continued-fraction-search-for-lengths-five-through-twelve) on doubled centers and checks the product equation directly, so the later center is unrestricted and the search includes overlapping blocks. Both zero-product controls satisfy $F(1)=F(2)=F(-2)=0$ and lie outside the search domain. Reproduce the search with:
+
+~~~powershell
+python -B -c "from search_677_centered import product_residue_candidates; F = lambda x: x*(x*x-1)*(x*x-4); assert F(1)==F(2)==F(-2)==0; print([(x//2,y//2) for x,y in product_residue_candidates(5,1,4,2**23480) if 6<=x<y and x%2==y%2==0 and F(y//2)==4*F(x//2)])"
+~~~
+
+It returns an empty list. The gap between this exact range and the analytic cutoff is the remaining ratio-four problem.
+
 
 #### Elliptic covers for the ratio $4/3$
 

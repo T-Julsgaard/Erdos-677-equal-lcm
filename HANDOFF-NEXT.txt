@@ -137,10 +137,10 @@ Ratio-four numerical cutoff checkpoint
 ======================================
 
 Every positive ratio-four solution at length five has centered
-earlier start X < 2^(2^17001), where the block start is n = X - 3.
-More precisely log X < 2^17000 with natural logarithms. For X >= 32
-the absolute values of the Abelian logarithm coefficients are below
-2^9492. The enlarged rank-five subgroup has index I < 2^938.
+earlier start X < 2^(2^5601), where the block start is n = X - 3.
+More precisely log X < 2^5600 with natural logarithms. For X >= 32
+the absolute values of the five enlarged-basis coefficients are below
+2^3745. The enlarged rank-five subgroup has index I < 2^938.
 
 See the "Algebraic inputs for the ratio-four logarithm bound" and
 "A numerical cutoff at ratio four" sections of RESEARCH.md. The
@@ -151,7 +151,9 @@ avoids numerical theta evaluation. It supplies all fixed inputs for
 Vogler's Theorem 1.6.
 https://drum.lib.umd.edu/bitstreams/9cc248bf-3e1d-438e-be4c-07b1547ed3a9/download
 
-The cutoff is an input to lattice reduction. The next step is to
+The centered search gives an empty list for all positive integral
+solutions with X <= 2^23479 and unrestricted later center. The
+analytic cutoff is an input to lattice reduction. The next step is to
 enclose the fixed point logarithms and periods rigorously, reduce
 the resulting integer lattice, and compare the reduced cutoff with
 the certified centered search range. Ratio four remains open and
