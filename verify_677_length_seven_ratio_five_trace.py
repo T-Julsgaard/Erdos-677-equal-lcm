@@ -12,10 +12,11 @@ ORDERS = {11: 10494744, 13: 20803743, 17: 88811768, 19: 120323308,
           53: 38461617989}
 
 
-def traces(prime, precision):
-    """Compute the six trace sums with tau=1 in Harvey's formula."""
+def traces(prime, precision, extensions=6, odd=False):
+    """Compute the trace sums, using odd powers of 1/x for the Prym."""
     modulus = prime**precision
-    sums = [1]*6                    # The d=0 matrix is (1).
+    # At d=0 only the constant monomial occurs, in the even part.
+    sums = [int(not odd)]*extensions
     for d in range(1, precision+1):
         exponent = (prime-1)*d
         width = 7*exponent+1
@@ -23,20 +24,21 @@ def traces(prime, precision):
         for (i, j), coefficient in TERMS.items():
             polynomial[i+width*j] = coefficient
         power = polynomial**exponent
-        lattice = [(i, j) for j in range(3*d+1) for i in range(7*d-2*j+1)]
+        lattice = [(i, j) for j in range(3*d + 1 - odd)
+                   for i in range(7*d - 2*j + 1 - odd)]
         entries = []
         for i, j in lattice:
             for u, v in lattice:
-                x, y = prime*i-u, prime*j-v
+                x, y = prime*i-u, prime*j-v + odd*((prime-1)//2)
                 entries.append(int(power[x+width*y]) if 0 <= x < width
                                and 0 <= y <= 3*exponent else 0)
         size = len(lattice)
         matrix = nmod_mat(size, size, entries, modulus)
         running = matrix
-        for r in range(6):
+        for r in range(extensions):
             trace = sum(int(running[i, i]) for i in range(size))
             sums[r] = (sums[r] + (-1)**d*comb(precision, d)*trace) % modulus
-            if r < 5:
+            if r < extensions-1:
                 running = running*matrix
     return sums
 
@@ -60,15 +62,41 @@ def point_counts(prime):
     return counts
 
 
-def jacobian_order(prime, counts):
-    power_sums = [prime**r+1-count for r, count in enumerate(counts, 1)]
+def frobenius_coefficients(prime, power_sums):
+    genus = len(power_sums)
     coefficients = [1]
-    for j in range(1, 7):
+    for j in range(1, genus+1):
         numerator = -sum(coefficients[j-i]*power_sums[i-1] for i in range(1, j+1))
         assert numerator % j == 0
         coefficients.append(numerator//j)
-    coefficients += [coefficients[12-i]*prime**(i-6) for i in range(7, 13)]
-    return sum(coefficients)
+    coefficients += [coefficients[2*genus-i]*prime**(i-genus)
+                     for i in range(genus+1, 2*genus+1)]
+    return coefficients
+
+
+def jacobian_order(prime, counts):
+    power_sums = [prime**r+1-count for r, count in enumerate(counts, 1)]
+    return sum(frobenius_coefficients(prime, power_sums))
+
+
+def prym_frobenius(prime):
+    """Recover the degree-eighteen Frobenius polynomial of the Prym."""
+    critical = nmod_poly(CRITICAL, prime)
+    scaled = nmod_poly([a*pow(5, i, prime) for i, a in enumerate(CRITICAL)], prime)
+    assert prime > 7 and critical.gcd(scaled).degree() == 0
+    precision = 6
+    modulus = prime**precision
+    assert modulus**2 > 36**2*prime**9
+    power_sums = []
+    for r, trace in enumerate(traces(prime, precision, extensions=9, odd=True), 1):
+        q = prime**r
+        # The septic has thirteen points with xy=0, the quotient seven.
+        # Their rational cusps have matching counts at every extension.
+        residue = -(q-1)**2*trace - 6
+        power_sum = (residue+modulus//2) % modulus - modulus//2
+        assert power_sum**2 <= 324*q
+        power_sums.append(power_sum)
+    return power_sums, frobenius_coefficients(prime, power_sums)
 
 
 if __name__ == "__main__":

@@ -54,12 +54,13 @@ if(#ratios != 22, error("ratio count"));
 
 \\ Replay the point counts with verify_677_length_seven_frobenius.cjs.
 read("length_seven_frobenius_data.gp");
-frobenius_from_counts(p, counts) = {
-  my(trace = vector(6,j,p^j+1-counts[j]), coefficients = vector(13,j,j==1));
-  for(j=1,6, coefficients[j+1] = -sum(k=1,j,trace[k]*coefficients[j+1-k])/j);
-  for(j=7,12, coefficients[j+1] = p^(j-6)*coefficients[13-j]);
+frobenius_from_traces(p, traces) = {
+  my(g = #traces, coefficients = vector(2*g+1,j,j==1));
+  for(j=1,g, coefficients[j+1] = -sum(k=1,j,traces[k]*coefficients[j+1-k])/j);
+  for(j=g+1,2*g, coefficients[j+1] = p^(j-g)*coefficients[2*g+1-j]);
   Pol(coefficients,x);
 }
+frobenius_from_counts(p, counts) = frobenius_from_traces(p, vector(#counts,j,p^j+1-counts[j]));
 {
   if(apply(data -> data[1], length_seven_counts) != [11,13,17,19], error("point count primes"));
   for(i = 1, #length_seven_counts,
@@ -100,5 +101,22 @@ frobenius_from_counts(p, counts) = {
     if(expected_cusp_bound % cusp_bound, error(Str("cusp splitting field torsion at ", c)));
     print(c, ": geometric Neron-Severi rank one, rational torsion order divides ", torsion_bound,
           ", cusp splitting field torsion order divides ", cusp_bound);
+  );
+}
+
+\\ Replay the two Prym traces with verify_677_length_seven_ratio_five_prym.py.
+{
+  my(traces = [[-19,-11,-37,-507,1066,-4691,9158,53797,-45244],
+               [-22,16,-148,-88,-2802,-7706,46150,143744,192884]]);
+  for(i=1,2,
+    my(p = [11,13][i], frob = frobenius_from_traces(p, traces[i]));
+    my(factors = factor(frob), ratio_factors = factor(polresultant(frob,subst(frob,x,z*x),x)));
+    if(vecsort(Vec(apply(poldegree, factors[,1]))) != if(p==11,[18],[2,16])
+        || vecmin(factors[,2]) != 1 || vecmax(factors[,2]) != 1,
+      error(Str("Prym Frobenius factors at ", p)));
+    if(Vec(select(n -> n > 0, apply(poliscyclo, ratio_factors[,1]))) != [1],
+      error(Str("Prym Frobenius eigenvalue ratios at ", p)));
+    print("5: Prym at ", p, " has geometric Frobenius factor degrees ",
+          vecsort(Vec(apply(poldegree, factors[,1]))));
   );
 }

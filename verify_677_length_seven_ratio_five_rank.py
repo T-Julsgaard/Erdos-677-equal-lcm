@@ -17,26 +17,26 @@ DIFFERENTIALS = [(1, 0), (0, 1), (3, 0), (2, 1), (1, 2), (0, 3)]
 
 
 def multiply_jet(f, g, p):
-    return [sum(f[i]*g[k-i] for i in range(k+1)) % p for k in range(JET)]
+    return [sum(f[i]*g[k-i] for i in range(k+1)) % p for k in range(len(f))]
 
 
-def product_poly(f, g, p):
+def product_poly(f, g, p, jet=JET):
     """Multiply in the product of truncated local rings."""
     result = []
-    for i in range(0, len(f), JET):
-        result.extend(multiply_jet(f[i:i+JET], g[i:i+JET], p))
+    for i in range(0, len(f), jet):
+        result.extend(multiply_jet(f[i:i+jet], g[i:i+jet], p))
     return result
 
 
 def power_jet(f, n, p):
-    value = [1, 0, 0, 0]
+    value = [1] + [0]*(len(f)-1)
     for _ in range(n):
         value = multiply_jet(value, f, p)
     return value
 
 
 def block_product(f, p):
-    value = [1, 0, 0, 0]
+    value = [1] + [0]*(len(f)-1)
     for r in ROOTS:
         value = multiply_jet(value, [(f[0]-r) % p, *f[1:]], p)
     return value
@@ -50,14 +50,14 @@ def derivative(y, p):
     return result
 
 
-def branches(p):
+def branches(p, points=GRID, jet=JET):
     results = []
-    for x0, y0 in GRID:
-        x = [x0 % p, 1, 0, 0]
-        y = [y0 % p, 0, 0, 0]
+    for x0, y0 in points:
+        x = [x0 % p, 1] + [0]*(jet-2)
+        y = [y0 % p] + [0]*(jet-1)
         product = block_product(x, p)
         inverse = pow(derivative(y0, p), -1, p)
-        for k in range(1, JET):
+        for k in range(1, jet):
             y[k] = (5*product[k] - block_product(y, p)[k]) * inverse % p
         assert block_product(y, p) == [5*z % p for z in product]
         results.append((x, y))

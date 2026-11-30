@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T01:28:05.983Z",
+  "updated": "2026-11-30T01:51:19.100Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,8 +949,8 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Investigate the dimension-nine Prym of the double cover from the septic to its quotient. Compute its point-count traces and the formal images of anti-invariant grid classes to test projective Chabauty on this Prym quotient.",
-      "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank and generalized Jacobian data that constrain every integral center at a good prime.",
+      "next": "Every Chabauty or Baker route on the quotient, the Prym or the septic needs a certified upper bound on a Mordell-Weil rank. Seek a computable rank upper bound or a different reduction for length seven.",
+      "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
         "https://www.impan.pl/shop/en/publication/transaction/download/product/83210"
@@ -1000,6 +1000,18 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#eleven-independent-divisor-classes-at-ratio-five",
             "verify_677_length_seven_generalized_rank.py",
             "verify_677_length_seven_ratio_five_trace.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T01:51:19.100Z",
+          "by": "codex-k7-prym",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The ratio-five Prym A of the septic over its genus-six quotient is geometrically simple of dimension nine, with nine grid classes [P-iota(P)] spanning its 11-adic Lie algebra, so rank A(Q)>=9. The septic Jacobian has geometric Neron-Severi rank two and rank at least 20, outside the affine linear and quadratic Chabauty inequalities 18-r>0 and 20-r>0.",
+          "refs": [
+            "RESEARCH.md#the-ratio-five-prym-and-the-septic-jacobian",
+            "verify_677_length_seven_ratio_five_prym.py",
+            "verify_677_length_seven_curves.gp"
           ]
         }
       ]
