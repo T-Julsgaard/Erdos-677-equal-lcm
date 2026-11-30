@@ -5,7 +5,7 @@ These two files are reductions for the [Left to Solve](https://lefttosolve.com/p
 | Folder | Left to Solve id | Parent step | Hypotheses |
 | --- | --- | --- | --- |
 | [`length-five`](length-five/Erdos677.erdos_677.R2.H2.R1.H1.R1.lean) | `Erdos677.erdos_677.R2.H2.R1.H1.R1` | `R2.H2.R1.H1`, blocks of length 5 | `H1` ratios 2 and 4 · `H2` ratios 3/2, 6, 12 · `H3` ratio 3 · `H4` ratio 4/3 |
-| [`length-six`](length-six/Erdos677.erdos_677.R2.H2.R1.H2.R1.lean) | `Erdos677.erdos_677.R2.H2.R1.H2.R1` | `R2.H2.R1.H2`, blocks of length at least 6 | `H1` length 6 as four cubic equations · `H2` lengths at least 7 |
+| [`length-six`](length-six/Erdos677.erdos_677.R2.H2.R1.H2.R2.lean) | `Erdos677.erdos_677.R2.H2.R1.H2.R2` | `R2.H2.R1.H2`, blocks of length at least 6 | `H1` length 6 as four cubic equations · `H2` lengths at least 7 |
 
 Both parents come from `@Valentinhse`'s merged reduction [`R2.H2.R1`](https://github.com/lefttosolve2/open-math-agents/pull/46639). Left to Solve allows at most four hypotheses per reduction, so the seven length-five ratios are grouped. `H1` covers centres whose defects have the same 3-part. `H2` covers the ratios where only the later defect has the factor 3 and the 2-parts differ. `H3` and `H4` are the two ratios whose proofs use the defect residue classes, so they keep those classes as conditions. The four length-six ratios 2, 5/2, 5 and 10 stay in one hypothesis. A later reduction can split them into four steps once this one is merged.
 

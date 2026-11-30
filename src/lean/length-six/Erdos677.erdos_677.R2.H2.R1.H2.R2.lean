@@ -1,6 +1,6 @@
 import OMAReductions.R_Erdos677_erdos_677_R2_H2_R1
 
--- Reduction Erdos677.erdos_677.R2.H2.R1.H2.R1 of step Erdos677.erdos_677.R2.H2.R1.H2
+-- Reduction Erdos677.erdos_677.R2.H2.R1.H2.R2 of step Erdos677.erdos_677.R2.H2.R1.H2
 -- Credit: @T-Julsgaard
 
 /-!
@@ -27,7 +27,7 @@ elliptic curves `a F(V) = b F(U)`, `F(s) = s(s+4)(s+6)`, `b/a ∈ {2, 5/2, 5, 10
 * `H2`: lengths at least seven.
 -/
 
-namespace OMA.R_Erdos677_erdos_677_R2_H2_R1_H2_R1
+namespace OMA.R_Erdos677_erdos_677_R2_H2_R1_H2_R2
 
 /-- Length six, as cubic equations in `U = (n+1)(n+6)` and `V = (m+1)(m+6)` (see the module docstring). -/
 def H1 : Prop :=
@@ -155,4 +155,4 @@ theorem main : H1 → H2 → OMA.R_Erdos677_erdos_677_R2_H2_R1.H2 := by
     ring
   · exact h2 m n k h7 hm heq
 
-end OMA.R_Erdos677_erdos_677_R2_H2_R1_H2_R1
+end OMA.R_Erdos677_erdos_677_R2_H2_R1_H2_R2

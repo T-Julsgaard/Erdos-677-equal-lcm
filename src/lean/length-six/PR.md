@@ -1,11 +1,11 @@
 # Pull request draft: length six
 
-Not submitted yet. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H2.R1.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H2` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
+Not submitted yet. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H2.R2.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H2` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
 
 **Title**
 
 ```
-Erdos677.erdos_677.R2.H2.R1.H2.R1
+Erdos677.erdos_677.R2.H2.R1.H2.R2
 ```
 
 **Body**
