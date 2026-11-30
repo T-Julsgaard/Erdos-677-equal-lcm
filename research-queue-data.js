@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T13:13:14.251Z",
+  "updated": "2026-11-30T13:24:47.869Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Seek a small cover giving an effective bound across the other Prym classes. Test whether a family of abelian varieties of GL2-type with good reduction on the affine septic can arise from the trigonal projection.",
+      "next": "Test the homogeneous discriminant-five Hilbert modular model, allowing the weight-one form to vanish at finite points. Seek a polynomial substitution of weighted degrees 1,2,5,5 with constant nonzero weight-five form and check extension to an abelian scheme.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1080,6 +1080,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#division-covers-of-degree-a-power-of-three-at-ratio-five",
             "verify_677_length_seven_ratio_five_division.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T13:24:47.868Z",
+          "by": "codex-k7-hilbert",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At ratio five small cyclic covers over fields of degree supported on 2,3,5 are excluded. Consequently an affine GL2-type family with a degree-one residue field at 2 or 3 is isotrivial, and RM by Q(sqrt(5)) requires geometric A5 on its 2-torsion. For all 22 ratios the regular Elkies-Kumar discriminant-five chart with h invertible admits no nonconstant map, since its fixed-h fibers have genus one or two.",
+          "refs": [
+            "RESEARCH.md#hilbert-modular-families-on-the-affine-curves",
+            "verify_677_length_seven_hilbert.py"
           ]
         }
       ]
