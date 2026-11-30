@@ -1,0 +1,1460 @@
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage{research-paper}
+\usepackage{booktabs}
+
+\title{Disjoint blocks of five or six consecutive integers have distinct
+least common multiples}
+\author{Thomas Julsgaard}
+\authorinfo{Thomas Julsgaard}{0009-0002-2074-6320}
+\paperlicense{\copyright\ 2026 Thomas Julsgaard. This work is licensed
+  under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\papercontext{Erd\H{o}s Problem \#677}
+
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\hh}{\widehat{h}}
+\newcommand{\repourl}{\url{https://github.com/T-Julsgaard/Erdos677-equal-lcm}}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+For \(n\geq 0\) and \(k\geq 1\) let \(M_k(n)\) be the least common
+multiple of \(n+1,\ldots,n+k\). Erd\H{o}s asked whether
+\(M_k(m)\neq M_k(n)\) whenever \(m\geq n+k\). We prove this for \(k=5\)
+and \(k=6\). Together with known results for \(k\leq 4\), the answer is
+therefore yes for every \(k\leq 6\). An equality of least common
+multiples is equivalent to an equality of block products with a ratio
+fixed by congruence data. At length six this gives integral points on
+four elliptic curves, which we determine with the elliptic logarithm
+method, David's lower bound and lattice reduction. At length five it
+gives seven curves of genus two. We exclude one ratio by a local
+obstruction modulo four at the primes \(2\) and \(3\), and another by
+elliptic Chabauty at \(2\) on a cover of rank four over a sextic field.
+For the remaining five ratios, Vogler's explicit lower bound for linear
+forms in abelian logarithms gives an upper bound on the solutions,
+which lattice reduction lowers into the range of an exact
+continued-fraction search. The computations are certified and
+published with the paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For integers \(n\geq 0\) and \(k\geq 1\) write
+\begin{equation}\label{eq:M}
+  M_k(n)=\lcm(n+1,n+2,\ldots,n+k).
+\end{equation}
+In 1979 Erd\H{o}s asked whether \(M_k(m)\neq M_k(n)\) for all
+\(m\geq n+k\), that is, whether two disjoint blocks of \(k\) consecutive
+integers can have the same least common multiple
+\cite[item~2]{erdos79}. The question is Problem~\#677 in Bloom's
+collection \cite{bloom}, where it is open. The case of adjacent blocks,
+\(m=n+k\), is settled for every \(k\) \cite[\S6.1]{db}. Danesh and
+Bianchetti also settle all disjoint blocks of lengths three and four
+\cite[\S6]{db}. Lengths one and two are immediate, since
+\(M_1(n)=n+1\) and \(M_2(n)=(n+1)(n+2)\) increase strictly. Our main
+result treats the next two lengths.
+
+\begin{theorem}[Main result]\label{thm:main}
+Let \(k\in\{5,6\}\). For all integers \(n\geq 0\) and \(m\geq n+k\),
+\[
+  M_k(m)\neq M_k(n).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:six}
+For \(1\leq k\leq 6\), two disjoint blocks of \(k\) consecutive
+positive integers have distinct least common multiples.
+\end{corollary}
+
+Overlapping blocks can share a least common multiple. For example
+\(M_5(4)=M_5(5)=2520\) and \(M_6(3)=M_6(4)=2520\). The hypothesis
+\(m\geq n+k\) is therefore needed, and several of these overlaps
+appear below as the only solutions of the equations we study.
+
+\subsection*{History and relation to earlier work}
+
+Erd\H{o}s \cite[item~2]{erdos79} stated the question together with
+a stronger inequality for blocks of different lengths. Erd\H{o}s and
+Graham \cite[p.~76]{eg} recorded that the equation has only finitely
+many solutions for each fixed \(k\), by the Thue--Siegel theorem.
+Rakaczki \cite[Theorem~2]{rakaczki} proved finiteness for a class of
+equations that includes the block-product equations below, even over
+the rationals. Neither result gives a bound that a computation could
+reach.
+
+Danesh and Bianchetti \cite{db} developed the arithmetic of the defect
+\(P_k(n)/M_k(n)\), where \(P_k(n)\) is the block product. They proved
+the cases \(k=3,4\) and \(m=n+k\), and they excluded the
+configurations at lengths five and six in which at most two prime
+powers carry the excess. They reduced length five to seven curves of
+genus two and searched their rational points to naive height
+\(10^5\). They reduced length six to four elliptic curves
+\cite[\S\S6.4, 8.2]{db}. The length-four case also follows from
+Ponnudurai's solution of the corresponding quartic equation
+\cite{ponnudurai}. We complete both reductions.
+
+\subsection*{Proof strategy}
+
+Section~\ref{sec:defect} turns an equality \(M_k(m)=M_k(n)\) into an
+equation \(aP_k(m)=bP_k(n)\) together with congruence conditions on
+\(n\) and \(m\). Here \(b/a>1\) is a ratio of defects, and only
+finitely many occur: seven at length five and four at length six.
+Section~\ref{sec:search} describes an exact search that lists every
+solution of such an equation with the earlier block below a given
+bound. The rest of the paper bounds the solutions.
+
+At length six (Section~\ref{sec:six}) the product equation becomes an
+integral point on a plane cubic. We use the elliptic logarithm method
+of Stroeker and de~Weger \cite{sdw}. A certified Mordell--Weil basis,
+David's lower bound for linear forms in elliptic logarithms
+\cite{david} and lattice reduction give \(n<3\cdot 10^{510}\), and the
+search covers this range.
+
+At length five (Sections~\ref{sec:genus2}--\ref{sec:fourthirds})
+each ratio gives a curve of genus two whose Jacobian has rank between
+four and six. Chabauty's method in its classical form does not apply.
+We use a different argument for each kind of ratio.
+\begin{itemize}
+\item Ratio \(3\) (Section~\ref{sec:three}). The defect congruences
+  determine the class of a solution in \(J(\Q)/4J(\Q)\) up to eight
+  possibilities. Local computations at \(2\) exclude all of them.
+\item Ratios \(2,3/2,4,6,12\) (Section~\ref{sec:arch}). An integral
+  solution lies extremely close to a real cusp of the curve. Vogler's
+  explicit lower bound for linear forms in abelian logarithms
+  \cite{vogler} and certified canonical heights bound the earlier
+  centre by \(\exp(2^{7100})\). Lattice reduction lowers this to below
+  \(2^{9440}\), and the search covers that range.
+\item Ratio \(4/3\) (Section~\ref{sec:fourthirds}). Two-cover descent
+  places every relevant point on one elliptic curve over a sextic
+  field. That curve has rank four, and elliptic Chabauty at \(2\)
+  determines the points.
+\end{itemize}
+Section~\ref{sec:proof} assembles the proof and
+Appendix~\ref{app:verification} lists the commands that verify each
+computation.
+
+\subsection*{Computations}
+
+The proof depends on substantial computer calculations. Every step
+whose correctness rests on a computation is stated as a numbered
+claim with the certificate that verifies it. We use PARI/GP
+\cite{pari}, Magma \cite{magma}, and Python with python-flint, which
+provides the ball arithmetic of Arb \cite{arb}. Magma is used for the
+Weierstrass models and Mordell--Weil bases at length six, for
+two-cover descent and a class-group computation at ratio \(4/3\), and
+for lower bounds on ranks that the PARI/GP verifiers later make exact.
+All other steps, including every rank upper bound, height bound,
+lattice reduction and search, are checked by the PARI/GP and Python
+verifiers in exact or interval arithmetic.
+
+\section{Defects and product equations}\label{sec:defect}
+
+Throughout, write
+\[
+  P_k(n)=\prod_{i=1}^{k}(n+i),\qquad D_k(n)=\frac{P_k(n)}{M_k(n)}.
+\]
+We call \(D_k(n)\) the \emph{defect} of the block \(n+1,\ldots,n+k\).
+For an integer \(q\geq 1\) let \(N_q(n)\) be the number of
+\(i\in\{1,\ldots,k\}\) with \(q\mid n+i\).
+
+\begin{lemma}\label{lem:defect}
+For every prime \(p\),
+\[
+  v_p\bigl(D_k(n)\bigr)=\sum_{j\geq 1}\max\bigl(0,N_{p^j}(n)-1\bigr).
+\]
+Only powers \(p^j<k\) contribute, so \(D_k(n)\) depends only on
+\(n\) modulo \(\lcm(1,\ldots,k-1)\).
+\end{lemma}
+
+\begin{proof}
+Counting the factors of \(p\) in \(P_k(n)\) power by power gives
+\(v_p(P_k(n))=\sum_{j\geq1}N_{p^j}(n)\). The valuation
+\(v_p(M_k(n))\) is the largest \(j\) with \(N_{p^j}(n)\geq 1\), which
+equals the number of \(j\geq1\) with \(N_{p^j}(n)\geq1\). Subtracting
+gives the formula. A block of \(k\) consecutive integers contains at
+most one multiple of \(q\) when \(q\geq k\). The count \(N_q(n)\) for
+\(q<k\) depends on \(n\) modulo \(q\).
+\end{proof}
+
+\begin{lemma}\label{lem:collision}
+Let \(m>n\geq 0\). Then \(M_k(m)=M_k(n)\) if and only if
+\(D_k(n)P_k(m)=D_k(m)P_k(n)\). In that case \(D_k(m)>D_k(n)\), and the
+reduced fraction \(b/a=D_k(m)/D_k(n)\) satisfies
+\(aP_k(m)=bP_k(n)\).
+\end{lemma}
+
+\begin{proof}
+The first statement follows from \(P_k=D_kM_k\). If the least common
+multiples agree, then \(D_k(m)/D_k(n)=P_k(m)/P_k(n)>1\), since
+\(P_k\) increases strictly.
+\end{proof}
+
+Conversely, any solution of \(aP_k(m)=bP_k(n)\) in which the defects
+of the two blocks have ratio exactly \(b/a\) is an equality of least
+common multiples.
+
+\subsection{Length five}
+
+Two of five consecutive integers that share a prime factor \(p\)
+differ by at most four, so only \(p=2,3\) contribute to \(D_5\). We
+use the centres \(X=n+3\) and \(Y=m+3\). Then
+\begin{equation}\label{eq:F5}
+  P_5(n)=F(X),\qquad F(z)=z(z^2-1)(z^2-4).
+\end{equation}
+
+\begin{lemma}\label{lem:d5}
+For every \(n\geq 0\), with \(y=n+3\),
+\[
+  D_5(n)=2^{e(y)}3^{c(y)},\qquad
+  e(y)=\begin{cases}1,&y\text{ odd},\\3,&y\equiv2\pmod4,\\
+  2,&y\equiv0\pmod4,\end{cases}
+  \qquad c(y)=\begin{cases}0,&3\mid y,\\1,&3\nmid y.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:defect} with the prime powers \(2,4,3\). The block
+\(y-2,\ldots,y+2\) contains three even numbers if \(y\) is even and
+two otherwise, and it contains two multiples of \(4\) exactly when
+\(y\equiv2\pmod 4\). It contains two multiples of \(3\) exactly when
+\(3\nmid y\).
+\end{proof}
+
+The defect takes the values \(2,4,8,6,12,24\). The ratios greater than
+one between two of these values, written in lowest terms, are
+\(2,3/2,4/3,3,4,6,12\). Table~\ref{tab:d5} records the congruence
+conditions that each ratio imposes on the centres.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(b/a\) & Conditions on \(X=n+3\) and \(Y=m+3\)\\
+\midrule
+\(2\) & \(3\mid X\Leftrightarrow 3\mid Y\), and \(2^{e(Y)}=2\cdot 2^{e(X)}\)\\
+\(4\) & \(3\mid X\Leftrightarrow 3\mid Y\), \(X\) odd, \(Y\equiv2\pmod4\)\\
+\(3/2\) & \(3\mid X\), \(3\nmid Y\), and \(2^{e(X)}=2\cdot2^{e(Y)}\)\\
+\(3\) & \(3\mid X\), \(3\nmid Y\), and \(e(X)=e(Y)\)\\
+\(6\) & \(3\mid X\), \(3\nmid Y\), and \(2^{e(Y)}=2\cdot2^{e(X)}\)\\
+\(12\) & \(3\mid X\), \(3\nmid Y\), \(X\) odd, \(Y\equiv2\pmod4\)\\
+\(4/3\) & \(3\nmid X\), \(3\mid Y\), \(X\) odd, \(Y\equiv2\pmod4\)\\
+\bottomrule
+\end{tabular}
+\caption{The seven defect ratios at length five.}\label{tab:d5}
+\end{table}
+
+\begin{corollary}\label{cor:five}
+Suppose \(M_5(m)=M_5(n)\) with \(m\geq n+5\). Then for one of the seven
+reduced ratios \(b/a\) of Table~\ref{tab:d5}, the centres satisfy
+\begin{equation}\label{eq:prod5}
+  aF(Y)=bF(X),\qquad X\geq 3,\qquad Y\geq X+5,
+\end{equation}
+together with the conditions listed in that row.
+\end{corollary}
+
+\subsection{Length six}
+
+At length six the primes \(2,3,5\) contribute. Pair the outer, middle
+and inner factors of the block. With \(U=(n+1)(n+6)\) the three
+products are \(U\), \(U+4\) and \(U+6\), so
+\begin{equation}\label{eq:F6}
+  P_6(n)=G(U),\qquad G(s)=s(s+4)(s+6).
+\end{equation}
+
+\begin{lemma}\label{lem:d6}
+For every \(n\geq0\),
+\[
+  D_6(n)=2^{2+\epsilon_4(n)}\cdot 3\cdot 5^{\epsilon_5(n)},
+\]
+where \(\epsilon_4(n)=1\) if \(n\equiv 2,3\pmod 4\) and \(0\)
+otherwise, and \(\epsilon_5(n)=1\) if \(n\equiv4\pmod5\) and \(0\)
+otherwise.
+\end{lemma}
+
+\begin{proof}
+Six consecutive integers contain three even numbers and two multiples
+of \(3\). They contain two multiples of \(4\) exactly when the first
+one is \(n+1\) or \(n+2\), that is, when \(n\equiv3\) or
+\(2\pmod 4\). They contain two multiples of \(5\) exactly when
+\(5\mid n+1\). The powers \(8\) and \(9\) occur at most once.
+Lemma~\ref{lem:defect} gives the formula.
+\end{proof}
+
+The defect therefore takes the values \(12,24,60,120\), and the
+ratios greater than one are \(2,5/2,5,10\).
+
+\begin{corollary}\label{cor:sixeq}
+Suppose \(M_6(m)=M_6(n)\) with \(m\geq n+6\). Put \(U=(n+1)(n+6)\) and
+\(V=(m+1)(m+6)\). Then for one of the reduced ratios
+\(b/a\in\{2,5/2,5,10\}\),
+\begin{equation}\label{eq:prod6}
+  aG(V)=bG(U),
+\end{equation}
+and \(4U+25=(2n+7)^2\), \(4V+25=(2m+7)^2\).
+\end{corollary}
+
+\begin{remark}
+The elementary reductions in Corollaries~\ref{cor:five}
+and~\ref{cor:sixeq}, including the defect formula of
+Lemma~\ref{lem:d6}, have also been checked in the Lean~4 proof
+assistant. These are the only parts of the proof that have been
+formalised.
+\end{remark}
+
+\section{An exact search for solutions with a bounded earlier block}\label{sec:search}
+
+The arguments in Sections~\ref{sec:six} and~\ref{sec:arch} end with an
+explicit upper bound on the earlier block. This section explains how
+we list all solutions below such a bound, with the later block
+unrestricted. Fix \(k\geq 2\) and a ratio \(b/a>1\), and put
+\(\alpha=(b/a)^{1/k}\). We use the doubled centres
+\(x=2n+k+1\) and \(y=2m+k+1\), and the set
+\(J=\{k-1,k-3,\ldots\}\cap\Z_{>0}\). Then
+\[
+  2^kP_k(n)=x^k\Gamma(x),\qquad \Gamma(x)=\prod_{j\in J}\Bigl(1-\frac{j^2}{x^2}\Bigr).
+\]
+
+\begin{lemma}\label{lem:centred}
+Let \(H=\sum_{j\in J}j^2\). If \(aP_k(m)=bP_k(n)\) with \(m>n\geq 0\),
+then
+\[
+  0<\alpha x-y\leq \frac{\alpha H}{x},
+\]
+and \(\alpha x-y\leq 2\alpha H/(kx)\) when \(x^2\geq 2H\).
+\end{lemma}
+
+\begin{proof}
+Put \(u=y/(\alpha x)\). The product equation gives
+\(u^k=\Gamma(x)/\Gamma(y)\). On \(x\geq k+1\) the function \(\Gamma\)
+increases and stays below one. Hence \(u^k<1\) and
+\(u^k\geq\Gamma(x)\geq 1-H/x^2\). Since \(1-u\leq 1-u^k\), this gives
+the first bound. When \(x^2\geq 2H\), the factor
+\(1+u+\cdots+u^{k-1}\) is at least \(k/2\), which gives the second.
+\end{proof}
+
+The search takes rational bounds \(t/S\leq\alpha<(t+1)/S\) obtained
+by comparing integer powers, with \(S\) a power of two and
+\(S\geq 4x_{\max}^2\). For each dyadic interval \(L\leq x\leq U\), it
+chooses a continued-fraction convergent \(p/q\) of \(t/S\) with
+\(q\leq L\), and an integer \(C\) with \(\alpha x-y<C/x\) on the
+interval. Every solution then has
+\[
+  \Bigl(p-q\frac{t+1}{S}\Bigr)x<z<\Bigl(p-q\frac{t}{S}\Bigr)x+\frac{qC}{x},
+  \qquad z=px-qy.
+\]
+The left side is linear in \(x\) and the right side is convex, so
+evaluating both at the endpoints bounds every possible \(z\). For each
+such \(z\) the previous convergent gives a particular solution of
+\(px-qy=z\), and all solutions form one arithmetic progression with
+step \((q,p)\). The program tests the product equation along each
+progression modulo the prime \(1009\), where the test is periodic in
+the progression index, and tests the surviving pairs exactly. The
+endpoint inequalities are checked in exact rational arithmetic, so the
+enumeration is complete even when a convergent gives poor bounds.
+
+\begin{proposition}\label{prop:search}
+The search gives the following complete lists.
+\begin{enumerate}
+\item[(a)] For each ratio \(b/a\) in Table~\ref{tab:d5} other than
+  \(3\) and \(4/3\), the solutions of \(aF(Y)=bF(X)\) in integers
+  \(Y>X\geq 3\), with \(X\leq 2^{48000}\) and, for \(b/a=4\),
+  \(X\leq 2^{23479}\), are
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+  \toprule
+  \(b/a\) & \(2\) & \(3/2\) & \(4\) & \(6\) & \(12\)\\
+  \midrule
+  \((X,Y)\) & \((7,8)\) & \((12,13)\) & none & \((3,4)\), \((5,7)\) & \((5,8)\)\\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+\item[(b)] There are no integers \(0\leq n\leq 3\cdot 10^{510}\) and
+  \(m\geq n+6\) with \(M_6(m)=M_6(n)\).
+\end{enumerate}
+\end{proposition}
+
+All the solutions in~(a) have \(Y-X<5\), so they come from overlapping
+blocks.
+
+\section{Length six}\label{sec:six}
+
+By Corollary~\ref{cor:sixeq} and Proposition~\ref{prop:search}(b), it
+suffices to show that every solution of~\eqref{eq:prod6} coming from
+disjoint blocks has \(n<3\cdot 10^{510}\). We follow the method of
+Stroeker and de~Weger for integral points on cubic curves \cite{sdw}.
+
+\subsection{The four elliptic curves}
+
+For each \(b/a\in\{2,5/2,5,10\}\), the projective closure of
+\(aG(V)=bG(U)\) is a smooth plane cubic containing the rational point
+\([U:V:W]=[0:0:1]\). Taking this point as origin gives an elliptic
+curve \(E_{b/a}\) over \(\Q\).
+
+\begin{proposition}\label{prop:mw6}
+Each \(E_{b/a}\) has the minimal Weierstrass model and Mordell--Weil
+group listed in Table~\ref{tab:mw6}. In each case \(E_{b/a}(\Q)\cong\Z^3\)
+with the basis shown.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(b/a\) & \([a_1,a_2,a_3,a_4,a_6]\) & Basis of \(E_{b/a}(\Q)\)\\
+\midrule
+\(2\) & \([0,-1,0,-65,261]\) & \((13,-38)\), \((-4,21)\), \((-1,-18)\)\\
+\(5/2\) & \([0,1,0,-1633,32963]\) & \((-7,210)\), \((23,-90)\), \((839/25,16338/125)\)\\
+\(5\) & \([0,-1,0,-408,6912]\) & \((12,-60)\), \((-18,-90)\), \((-3,-90)\)\\
+\(10\) & \([0,1,0,-1633,97763]\) & \((-13,342)\), \((14,279)\), \((-37,-330)\)\\
+\bottomrule
+\end{tabular}
+\caption{Minimal models and Mordell--Weil bases at length six.}\label{tab:mw6}
+\end{table}
+
+The Magma verifier computes the models and the isomorphisms
+\(\varphi\) in both directions, certifies the full Mordell--Weil
+group, and checks that each listed basis differs from the basis Magma
+returns by an integer matrix of determinant \(\pm1\).
+
+For an integral point on the cubic, \(\varphi\) is defined by a pair
+of homogeneous quadratic forms. The real point
+\([1:\sqrt[3]{b/a}:0]\) at infinity is the limit of the branch with
+\(V>U\to\infty\). Write \(Q_\infty\) for its image on \(E_{b/a}\), and
+\(P=\varphi([U:V:1])\) for the image of a solution with \(V>U\geq6\).
+Each real curve \(E_{b/a}(\R)\) is connected, since its discriminant is
+negative.
+
+\subsection{An upper bound for the elliptic logarithm}
+
+The invariant differential \(dx/(2y)\) pulls back to
+\(2\,dU/(aG'(V))\) on all four cubics. Both are regular on a smooth
+curve of genus one, so their ratio is a constant, which the verifier
+evaluates at \((U,V)=(-4,-6)\). Integrating along the branch from
+\(P\) to \(Q_\infty\) gives a real lift \(L(P)\) of the difference of
+elliptic logarithms. Along the branch \(G'(V)=3V^2+20V+24>3U^2\), so
+\begin{equation}\label{eq:Lupper}
+  0<L(P)=\int_U^\infty\frac{2\,ds}{aG'(V(s))}<\frac{2}{3aU}.
+\end{equation}
+
+Since \(V^3<G(V)=(b/a)G(U)<10\cdot(10/3)U^3\), we have \(V<4U\). The
+two quadratic forms defining \(x(P)\) can be scaled to have integer
+coefficients. At \((U,V,1)\) they are bounded by \(HU^2\), where \(H\)
+is the larger of their coefficient sums with each term weighted by
+\(4^{\deg_V}\). The values of \(H\) for \(b/a=2,5/2,5,10\) are
+\(510,18417,5436,90618\). The denominator does not vanish because
+\(G(V)/G(U)>V/U\). With \(h_x\) the logarithmic height of the
+\(x\)-coordinate,
+\begin{equation}\label{eq:hxupper}
+  h_x(P)\leq 2\log U+\log H,\qquad
+  L(P)<\frac{2\sqrt H}{3a}\exp\bigl(-h_x(P)/2\bigr).
+\end{equation}
+
+\subsection{Heights and the group coefficients}
+
+For a nontorsion point with \(x=A/B\) in lowest terms, let
+\(f_h(A,B)\) and \(g_h(A,B)\) be the homogeneous duplication
+polynomials of degree four. The Magma verifier writes \(dB^7\) and
+\(dA^7\) as combinations of \(f_h,g_h\) with integral cubic coefficients, for
+a common denominator \(d\). These identities bound the common divisor
+of the duplicated coordinates by \(d\), and with the coefficient sums
+they give
+\[
+  \bigl|h_x(2P)-4h_x(P)\bigr|\leq q\log 2,\qquad q=33,56,48,60
+\]
+in the order of Table~\ref{tab:mw6}. Telescoping gives
+\(|h_x-h_\infty|\leq(q/3)\log 2\), where
+\(h_\infty(P)=\lim_j4^{-j}h_x(2^jP)\). Estimating \(h_\infty\) after
+five doublings for the basis points and their pairwise sums gives the
+height pairing matrix with an error of operator norm at most
+\(4(1+q/3)/4^5\). The verifier checks that the pairing matrix exceeds
+\(1/100\) times the identity, in units of \(\log 2\), by testing the
+leading principal minors in exact rational arithmetic.
+
+\begin{lemma}\label{lem:Lcoef}
+If \(P=\sum_{i=1}^3m_iP_i\) in the basis of Table~\ref{tab:mw6}, then
+\[
+  0<L(P)<2^{18-\sum_i m_i^2/200}.
+\]
+\end{lemma}
+
+\begin{proof}
+The height bound gives
+\(h_x(P)\geq(\sum_im_i^2/100-q/3)\log2\). Substitute this
+in~\eqref{eq:hxupper} and use \(q\leq60\) and \(H\leq 90618\).
+\end{proof}
+
+\subsection{David's lower bound}
+
+Let \(\omega\) be the real period. With \(e\) the real root of the
+Weierstrass cubic and \(r\pm is\) the others, the Python verifier
+certifies
+\(e<100\), \(|e-r|<200\) and \(s>1\). The substitution \(x=e+t^2\)
+gives
+\[
+  \omega=2\int_0^\infty\frac{dt}{\sqrt{(t^2+e-r)^2+s^2}},
+\]
+so \(\sqrt2/10<\omega<41\). In particular \(0<L(P)<1/9<\omega\). Choose
+real elliptic logarithms \(\lambda_\infty,\lambda_1,\lambda_2,\lambda_3\)
+in \([-\omega/2,\omega/2]\) for \(Q_\infty\) and the basis. Then
+\[
+  L(P)=\lambda_\infty-\sum_{i=1}^3m_i\lambda_i-m_0\omega
+\]
+for an integer \(m_0\) with \(|m_0|\leq4M+2\), where
+\(M=\max_i|m_i|\).
+
+\begin{proposition}\label{prop:david}
+Every solution of~\eqref{eq:prod6} with \(V>U\geq6\) has \(M<10^{250}\).
+\end{proposition}
+
+\begin{proof}
+Apply David's Theorem~2.1 \cite{david} to the model
+\(y'^2=4x'^3-g_2x'-g_3\), with five logarithms, each divided by \(128\).
+The corresponding algebraic points are preimages under multiplication
+by \(128\). They lie in a common field of degree
+\(D\leq 3\cdot128^{10}<10^{22}\) over \(\Q\), the cubic field of
+\(Q_\infty\) being the base. The coefficients of the linear form are
+\(1,-m_1,-m_2,-m_3,-m_0\) and the additive coefficient is zero. Take
+\(E=e\), \(\log V_i=300\) and \(\log B=\max(300,\log(4M+2))\).
+
+The verifier checks \(|j|<5000\) and \(h(1,g_2,g_3)<100\). A reduced
+period basis has \(\Im\tau<2\) by David's estimate
+\(\Im\tau\leq\log(|j|+1193)/(2\pi)\) \cite[\S6.5]{david}. Each divided
+logarithm therefore satisfies the analytic conditions of the theorem.
+The duplication identities bound canonical heights by naive heights
+over any number field, with the factor \(d\) cancelling by the product
+formula. The basis points and \(Q_\infty\) have \(h_x<\log 1000\), so
+each undivided point has David's canonical height below \(68\). These
+estimates satisfy the four conditions of Theorem~2.1, whose constant
+for five terms is below \(10^{160}\). With \(\log(DE)<53\) it gives
+\[
+  -\log|L(P)/128|<10^{439}(\log B+53)(\log\log B+153)^6.
+\]
+If \(M\geq10^{250}\), put \(t=\log M\). Then \(\log B+53<2t\) and
+\(\log\log B+153<t\). Comparing with Lemma~\ref{lem:Lcoef} gives
+\(M^2/500<2\cdot10^{439}t^7\), which fails at \(M=10^{250}\) and
+beyond, since \(e^{2t}/t^7\) increases for \(t>7/2\).
+\end{proof}
+
+\subsection{Lattice reduction}
+
+Put \(S=10^{1020}\) and normalise \(\ell_i=\lambda_i/\omega\),
+\(\ell_\infty=\lambda_\infty/\omega\). With \(d=e-r\),
+\(R=\sqrt{d^2+s^2}\) and \(\mu=(1-d/R)/2\), the normalised logarithm of
+a point with abscissa \(x\) is, up to the sign of \(-y\),
+\[
+  \frac{1}{4K(\sqrt\mu)}\int_\theta^\pi\frac{du}{\sqrt{1-\mu\sin^2u}},
+  \qquad \tan^2(\theta/2)=\frac{x-e}{R}.
+\]
+The verifier evaluates these integrals through Carlson's symmetric
+integral \(R_F\) by the duplication formula \cite[\S19.26]{dlmf},
+with outward-rounded dyadic intervals, and computes
+\(A_i=\lfloor S\ell_i\rfloor\) and \(A_\infty=\lfloor S\ell_\infty\rfloor\).
+
+Consider the lattice of vectors
+\((m_1,m_2,m_3,\sum_im_iA_i+m_0S)\) in \(\Z^4\) and the target
+\(T=(0,0,0,A_\infty)\). The certificate gives for each ratio a
+multiplier \(\kappa\). Let \(\mathbf d\) have last coordinate \(\kappa\)
+and first three coordinates the least absolute residues of
+\(-\kappa A_i\) modulo \(S\). Its inner product with every lattice
+vector is a multiple of \(S\). The verifier checks the integer
+inequality
+\[
+  \operatorname{dist}(\kappa A_\infty,S\Z)^2>(6\cdot10^{250})^2\|\mathbf d\|^2,
+\]
+so by the Cauchy--Schwarz inequality the target lies at distance more
+than \(6\cdot10^{250}\) from the lattice. The multipliers were found
+with LLL. Only the displayed inequality is needed to check them.
+
+\begin{proposition}\label{prop:six}
+Every solution of~\eqref{eq:prod6} with \(m\geq n+6\geq6\) has
+\(n<3\cdot10^{510}\).
+\end{proposition}
+
+\begin{proof}
+Suppose \(0<L(P)/\omega\leq1/S\). Rounding each normalised logarithm
+down gives a lattice vector whose first three coordinates are bounded
+by \(10^{250}\), by Proposition~\ref{prop:david}, and whose last
+coordinate lies within \(2+3\cdot10^{250}\leq5\cdot10^{250}\) of
+\(A_\infty\). Its distance to \(T\) would be below \(6\cdot10^{250}\),
+a contradiction. Hence \(L(P)>\omega/S>1/(10S)\), and
+\eqref{eq:Lupper} gives \(U<7S\). Since \(U=(n+1)(n+6)\), this gives
+\(n<3\cdot10^{510}\).
+\end{proof}
+
+\section{Curves of genus two at length five}\label{sec:genus2}
+
+Fix one of the seven ratios \(b/a\) of Table~\ref{tab:d5}. Put
+\(t=Y/X\) and \(U=X^2\). Dividing~\eqref{eq:prod5} by \(X\) gives
+\begin{equation}\label{eq:quadU}
+  (at^5-b)U^2-5(at^3-b)U+4(at-b)=0.
+\end{equation}
+Its discriminant in \(U\) defines the curve
+\begin{equation}\label{eq:C}
+  C_{b/a}\colon\ z^2=f(t)=25(at^3-b)^2-16(at^5-b)(at-b),
+\end{equation}
+and a rational point gives
+\begin{equation}\label{eq:Uz}
+  U=\frac{5(at^3-b)+z}{2(at^5-b)},\qquad z=2(at^5-b)X^2-5(at^3-b).
+\end{equation}
+None of the ratios is a rational fifth power, so the denominator does
+not vanish for rational \(t\). The sextic \(f\) is squarefree, so
+\(C_{b/a}\) has genus two. Its leading coefficient \(9a^2\) is a
+square, so the two points \(\infty_\pm\) at infinity are rational. For
+example, at \(b/a=2\),
+\[
+  f(t)=9t^6+32t^5-100t^3+32t+36.
+\]
+A solution of~\eqref{eq:prod5} gives the rational point \((t,z)\) on
+\(C_{b/a}\) with \(z\) from~\eqref{eq:Uz}. We write \(J\) for the
+Jacobian and \(D=[P-\infty_+]\) for the class of a point \(P\).
+
+Magma's \texttt{PointsGenus2} with a height bound of \(20\,000\) finds
+many rational points on each curve. Lifting them to
+\eqref{eq:prod5} gives only overlapping pairs of blocks. This search
+is not complete and plays no role in the proof.
+
+\subsection{Ranks}
+
+\begin{proposition}\label{prop:ranks}
+The ranks of \(J(\Q)\) are
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\(b/a\) & \(2\) & \(3\) & \(4\) & \(6\) & \(12\) & \(3/2\)\\
+\midrule
+\(\operatorname{rank}J(\Q)\) & \(4\) & \(4\) & \(5\) & \(6\) & \(6\) & \(5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+and \(\operatorname{rank}J(\Q)\geq2\) for \(b/a=4/3\).
+\end{proposition}
+
+For the six ratios in the table, \(f\) has Galois group \(S_6\). After
+the substitution \(x=st\) with \(s=9a/\gcd(b,9)\), the sextic becomes
+a monic integral polynomial \(h\). Let \(L=\Q(\theta)\) for a root of
+\(h\). The verifier proves the Galois group is \(S_6\) by factoring
+modulo good primes to find a \(5\)-cycle and a transposition. Then
+\(J(\Q)[2]=0\), and the fake \(2\)-descent map
+\[
+  \delta\colon J(\Q)/2J(\Q)\to L^\times/\Q^\times L^{\times2}
+\]
+has one-dimensional kernel, generated by the class of
+\(\infty_--\infty_+\) \cite[Lemmas~5.1 and~5.6]{stoll2descent}. The
+upper bounds come from Stoll's \(2\)-descent
+\cite[\S5]{stoll2descent}, with local images at the primes
+\(\{2,3,5\}\), together with \(7\) at ratio \(6\) and \(11,13\) at
+ratio \(12\). The verifier certifies the class group and units of
+\(L\) with \texttt{bnfcertify}, checks that the \(S\)-class group has
+odd order, and determines every local image by explicit local points.
+For the lower bounds, the classes \(x-\theta\) of the listed rational
+points are independent in local square-class groups. The two bounds
+agree. For the six ratios, the listed points together with
+\(\infty_--\infty_+\) generate a subgroup of \(J(\Q)\) of finite odd
+index, since their images span \(J(\Q)/2J(\Q)\). The bound at ratio
+\(4/3\) comes from Magma.
+
+\subsection{Descent classes of a collision}\label{sec:masks}
+
+For a collision, the defects fix the valuations of \(X\) and \(Y\) at
+\(2\) and \(3\) in a way that constrains \(\delta(D)\). Let
+\(d=\min(v_p(X),v_p(Y))\) and write \(X=p^dA\), \(Y=p^dB\). Then
+\(aG_d(B)=bG_d(A)\) with \(G_d(u)=4u-5p^{2d}u^3+p^{4d}u^5\). For
+\(d<8\) the verifier lifts residue pairs of this equation to precision
+\(2^9\) or \(3^6\), keeping only pairs whose defects differ by
+\(v_p(b/a)\). On each resulting disk it checks by Hensel's lemma that
+the square class of \(st-\theta\) is constant. For \(d\geq8\), the
+congruence \(aB\equiv bA\pmod{p^{2d-v_p(4)}}\) places \(B/A\) or
+\(A/B\) in a single disk. Writing \(\delta(D)\) in the basis given by
+the rational points of the rank certificate gives the possible masks
+\(1,2\) at ratio \(2\), \(4\) at ratio \(3\), \(2,4,13\) at ratio
+\(4\), \(0,8,17,25\) at ratio \(6\), \(8,17\) at ratio \(12\) and
+\(0,12\) at ratio \(3/2\). Only the mask at ratio \(3\) is used below.
+
+\section{The ratio three}\label{sec:three}
+
+At ratio \(3\), Table~\ref{tab:d5} requires \(3\mid X\), \(3\nmid Y\)
+and \(e(X)=e(Y)\). Let \(G_1,G_2,G_3\) be the classes
+\([P_i-\infty_+]\) of the points with abscissae \(-29/5,-5,-7/3\) from
+the rank certificate, and \(G_4=[\infty_--\infty_+]\). These four
+classes generate a subgroup \(\Lambda\) of odd index.
+
+\begin{lemma}\label{lem:three3}
+If \(D=[P-\infty_+]\) comes from a solution of~\eqref{eq:prod5} at
+ratio \(3\) satisfying the conditions of Table~\ref{tab:d5}, then
+\(D\equiv\epsilon G_3+cG_4\pmod{4J(\Q)}\) with \(\epsilon\in\{1,3\}\)
+and \(0\leq c\leq 3\).
+\end{lemma}
+
+\begin{proof}
+Since the index of \(\Lambda\) is odd, \(D\equiv\sum_ic_iG_i\) modulo
+\(4J(\Q)\) for integers \(c_i\) determined modulo four. The mask \(4\)
+of Section~\ref{sec:masks} gives \((c_1,c_2,c_3)\equiv(0,0,1)\pmod2\).
+
+At \(3\) put \(w=X/(3Y)=1/(3t)\) and \(v=z/(3t^3)\). The curve becomes
+\[
+  v^2=1+16w-450w^3+1296w^5+6561w^6,
+\]
+which is smooth over \(\Z_3\) with residue points
+\((0,\pm1)\) and \((2,0)\). Two points in the same residue disk differ
+by an element of the formal group, on which doubling is bijective, so
+each disk has a constant image in \(J(\Q_3)/4J(\Q_3)\). The verifier
+checks that the differences of \(G_3\) with representatives of the
+three disks lie in \(4J(\Q_3)\), that
+\(J(\Q_3)[2]\subseteq2J(\Q_3)\), and that \(G_1,G_2\) are independent
+in \(J(\Q_3)/2J(\Q_3)\). It computes halves by solving for a monic
+quadratic \(A\) such that \(wA\bmod h\) is a monic cubic, where \(w\)
+is assembled from local square roots, and tests square classes in the
+local factors of a monic quintic model. These checks force
+\(c_1\equiv c_2\equiv0\) and \(c_3\) odd modulo four.
+\end{proof}
+
+At \(2\), write \(X=2^dA\), \(Y=2^dB\). The square-class sieve of
+Section~\ref{sec:masks} rejects \(d\leq1\). For \(d\geq2\), both
+\(A\) and \(B\) are odd, and from
+\[
+  4(t-3)=5X^2(t^3-3)-X^4(t^5-3)
+\]
+one obtains \(t\equiv3\pmod{32}\) and \(v_2(t-3)=2d+1\). Hence
+\(t=3+32u\) with \(u\) in one of eleven classes modulo \(16\): the
+eight odd classes and \(0,4,12\). On the branch with
+\(z\equiv120\pmod{32}\) put \(\zeta=(z-120)/32\). The chart
+\(15\zeta+2\zeta^2=(f(3+32u)-f(3))/512\) is smooth over \(\Z_2\), so
+\(\zeta\) is determined modulo \(16\) by \(u\) modulo \(16\). The
+Néron mapping property then places the difference of two points in
+the same disk in the fourth formal subgroup, which lies in
+\(4J(\Q_2)\). The other branch is the hyperelliptic conjugate, which
+takes \(D\) to \(G_4-D\) and preserves the classes of
+Lemma~\ref{lem:three3}.
+
+\begin{proposition}\label{prop:three}
+Equation~\eqref{eq:prod5} has no solution at ratio \(3\) satisfying
+the conditions of Table~\ref{tab:d5}.
+\end{proposition}
+
+\begin{proof}
+Work over \(E=\Q_2(\zeta_{12})\), where the sextic splits. For each of
+the eight classes of Lemma~\ref{lem:three3} and each of the eleven
+disks, the verifier computes the difference of \(\epsilon G_3+cG_4\) and the
+disk representative \([P_u-\infty_+]\) by exact Cantor arithmetic over
+the global root field. It then computes one half of this difference
+and checks that its Kummer class lies outside the span of the images
+of the five finite Weierstrass points, which generate the image of
+\(J(E)[2]\). Any two halves differ by \(2\)-torsion, so no half is a
+double, and the difference is not in \(4J(E)\). A solution would give
+a difference in \(4J(\Q_2)\subseteq4J(E)\). All \(88\) cases pass, with
+certified precision in every valuation used.
+\end{proof}
+
+\section{The ratios two, three halves, four, six and twelve}\label{sec:arch}
+
+For these five ratios we bound the centre \(X\) by an archimedean
+argument. An integral solution lies extremely close to a real cusp of
+the affine curve. A lower bound for linear forms in abelian
+logarithms makes this proximity impossible for large \(X\).
+
+\subsection{Closeness to the cusp}
+
+Put \(\alpha=(b/a)^{1/5}\). The point \(Q=(\alpha,B(\alpha))\), where
+\(B(s)=5(as^3-b)\), is the real point on \(C_{b/a}\) at which \(U\)
+in~\eqref{eq:Uz} has a pole.
+
+\begin{lemma}\label{lem:cusp}
+Let \(Y>X\geq32\) satisfy \(aF(Y)=bF(X)\), and let \(P=(t,z)\) be the
+corresponding point. Then \(1<t<\alpha<2\), \(0<\alpha-t\leq b/(aX^2)\)
+and \(z<0\). Along the real path from \(Q\) to \(P\) on the branch with
+negative ordinate,
+\[
+  0<\Bigl|\int_Q^P\frac{dt}{z}\Bigr|\leq\frac{3}{aX^2},\qquad
+  \Bigl|\int_Q^P\frac{t\,dt}{z}\Bigr|<\frac{6}{X^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(A(s)=as^5-b\) and \(C(s)=4(as-b)\). The factors \(1-X^{-2}\) and
+\(1-4X^{-2}\) in \(F(X)/X^5\) increase with \(X\), so \(1<t<\alpha\).
+The quadratic~\eqref{eq:quadU} gives \(0<b-at^5\leq5b/X^2\), hence
+\(0<\alpha-t\leq b/(aX^2)\) since \(s^5\) has derivative at least \(5\)
+for \(s\geq1\). Also \(z=B(t)-2C(t)/X^2\) with \(C(t)<0\). For
+\(t\leq s\leq\alpha\) we have \(|B(s)|>b/2\), because
+\((14/13)^5<3/2\leq b/a\) and \(5(1-(13/14)^2)>1/2\), while
+\(|A(s)|\leq5b/X^2\) and \(|C(s)|\leq4b\). Thus
+\(f(s)=B(s)^2-4A(s)C(s)>b^2/9\) on the interval, using
+\(1/4-80/32^2>1/9\). The formula for \(z\) makes it negative, and
+integrating \(1/\sqrt{f}<3/b\) over an interval of length at most
+\(b/(aX^2)\) gives the bounds.
+\end{proof}
+
+Write \(D=[P-\infty_+]\). In the Cassels--Flynn coordinates of the
+Kummer surface \cite{cf,muller}, the image of \(D\) is
+\[
+  \kappa(D)=\bigl(0:1:t:16abt^2+18a^2t^3+6az\bigr).
+\]
+Indeed, represent \(D\) by \(P+\infty_--(\infty_++\infty_-)\), take
+the two-point formula with a second finite point \((s,v)\), and let
+\(s\to\infty\) using \(v/s^3\to-3a\). Since \(zX^3\in\Z\), \(|z|\leq6b\)
+and \(t<2\), clearing denominators gives the naive Kummer height bound
+\begin{equation}\label{eq:hK}
+  h_K(D)\leq 3\log X+\log(100ab+144a^2).
+\end{equation}
+
+\subsection{Heights, generators and the index}
+
+For each ratio the verifier certifies, using Flynn's duplication forms
+\cite{flynn,flynnweb}, constants \(c^-,c^+\) with
+\[
+  h_K-c^-\leq\hh\leq h_K+c^+
+\]
+for the canonical height \(\hh\), all in base-two logarithms. It
+expresses \(dk_j^8\) as a combination of the duplication forms for
+each Kummer coordinate \(k_j\) and telescopes the resulting bounds.
+It certifies trivial rational torsion by reduction at two good primes,
+checks the duplication formulas on the generators against Cantor
+arithmetic, and certifies a lower bound for the height pairing matrix
+on the generators by interval estimates after six or seven doublings.
+Table~\ref{tab:heights} lists the data. The sextics are
+\begin{align*}
+  b/a=3/2:&\quad f=36t^6+96t^5-300t^3+96t+81,\\
+  b/a=4:&\quad f=9t^6+64t^5-200t^3+64t+144,\\
+  b/a=6:&\quad f=9t^6+96t^5-300t^3+96t+324,\\
+  b/a=12:&\quad f=9t^6+192t^5-600t^3+192t+1296,
+\end{align*}
+together with the sextic at \(b/a=2\) given in Section~\ref{sec:genus2}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\(b/a\) & Generators (slopes \(t\)) & \((c^-,c^+)\) & Torsion primes & Index \(I\) \\
+\midrule
+\(2\) & \(-4,-16/5,-1\) & \((51,10)\) & \(7,17\) & \(<2^{655}\)\\
+\(3/2\) & \(-21,-31/10,-23/10,-5/4\) & \((63,12)\) & \(7,19\) & \(<2^{1001}\)\\
+\(4\) & \(1,-38/5,-34/5,-1\) & \((59,12)\) & \(7,19\) & \(<2^{938}\)\\
+\(6\) & \(-56/5,-11,-52/5,-16/9,-10/7\) & \((65,13)\) & \(11,13\) & \(<2^{1238}\)\\
+\(12\) & \(-22,-106/5,-20/11,-34/21,-1\) & \((74,15)\) & \(7,19\) & \(<2^{1398}\)\\
+\bottomrule
+\end{tabular}
+\caption{Generators, height constants and index bounds. The generators
+are the classes \([P-\infty_+]\) of the points with the listed slopes
+and positive ordinate, together with \(\infty_--\infty_+\). At ratio
+\(4\) the point with slope \(1\) is \((1,9)\), which replaces the point
+with slope \(-20\) of the rank certificate. Its class \(H\) satisfies
+\(5H=-G_1+G_2+G_3+G_4+G_5\) in the original basis.}\label{tab:heights}
+\end{table}
+
+\begin{lemma}\label{lem:index}
+Let \(\Lambda\) be the subgroup of \(J(\Q)\) generated by the
+generators of Table~\ref{tab:heights}. Its index \(I\) satisfies the
+bound in the table.
+\end{lemma}
+
+\begin{proof}
+We explain the case \(b/a=4\). The others are identical with the
+constants of the table. After a unimodular change of basis the
+certified height pairing exceeds \((1/4)\operatorname{Id}\), and the
+generators have canonical heights below \(1,2,2,2,2\), so
+\(\Lambda\) has covolume below \(4\) in the height lattice. The nonzero
+Kummer quartic has at most \(4(2^{61}+1)^3<2^{186}\) integral zeros in
+the coordinate box of naive height at most \(60\), by induction on the
+number of variables. If a nontorsion class \(E\) had
+\(\hh(E)\leq2^{-372}\), the points \(\kappa(jE)\) for
+\(1\leq j\leq2^{186}\) would be distinct and lie in this box, since
+\(h_K-\hh\leq59\). Hence every nonzero vector of \(J(\Q)\) in the
+height lattice has length greater than \(2^{-186}\). Disjoint balls of
+radius \(2^{-187}\) bound the covolume of \(J(\Q)\) below by the volume
+of a cube of side \(2^{-186}/\sqrt5\), so
+\(I<4\cdot5^{5/2}\cdot2^{930}<2^{938}\). This is the method of Stoll
+\cite[Theorem~4]{stollheight}.
+\end{proof}
+
+By~\eqref{eq:hK} and the height constants, a solution with \(X\geq32\)
+has \(\hh(D)\leq3\log_2X+c_D\) with \(c_D=19,23,22,23,26\) for
+\(b/a=2,3/2,4,6,12\). Since \(ID\in\Lambda\), positive definiteness of
+the height pairing gives the coefficients \(a_i\) of \(ID\) in the
+generators the bound
+\begin{equation}\label{eq:abound}
+  |a_i|\leq\gamma I\sqrt{3\log_2X+c_D},\qquad
+  \gamma=2^3,2^3,2^5,2^4,2^7.
+\end{equation}
+
+\subsection{Periods and real logarithms}
+
+The verifier certifies disks of radius \(10^{-3}\) around the six roots
+of \(f\) by Rouché's theorem. Joining the roots in the order of a
+suitable real projection by straight segments gives four cycles whose
+intersection matrix has determinant one, hence a basis of integral
+homology. It bounds the periods of \(dt/z\) and \(t\,dt/z\) along these
+cycles, and bounds the Hermitian form
+\(\frac{i}{2}\int\omega\wedge\overline\omega\) from below by integrating
+over the unit disk. By the Riemann bilinear relations this bounds the
+determinant of the real \(4\times4\) period matrix, and the adjugate
+then bounds its inverse.
+
+Complex conjugation preserves the period lattice. In each case the
+first and third cycles have purely imaginary periods, so the real
+parts \(p\) and \(q\) of the second and fourth periods span the real
+projection of the lattice, and \(2p,2q\) are periods. The generators
+and the cusp class \(S=[Q-\infty_+]\) have real logarithms
+\(g_i,g_S\in\R^2\), computed by integrals along the real locus from the
+points at infinity. Every coordinate of these logarithms is smaller
+than \(512\). Writing \(ID=\sum_ia_iG_i\), the real parts of the period
+relation give
+\begin{equation}\label{eq:reallog}
+  I\int_Q^P\omega=\sum_ia_ig_i-Ig_S+k_2p+k_4q,
+  \qquad \omega=\Bigl(\frac{dt}{z},\frac{t\,dt}{z}\Bigr)^T,
+\end{equation}
+with integers \(k_2,k_4\) bounded linearly in
+\(I\sqrt{3\log_2X+c_D}\) through the inverse period matrix.
+
+\subsection{An explicit lower bound}
+
+Doubling~\eqref{eq:reallog} expresses the first coordinate of
+\(2I\int_Q^P\omega\) as a linear form in abelian logarithms of
+\(J\), with integer coefficients \(2a_i,-2I,k_2,k_4\). The
+logarithms are those of the generators, of the cusp class over
+\(\Q(\alpha)\), and of the two periods, which exponentiate to the
+identity. The form is nonzero by Lemma~\ref{lem:cusp}. We apply
+Vogler's Theorem~1.6 \cite{vogler}, an explicit lower bound for such
+forms on the Jacobian of a curve of genus two. Its inputs are a
+projective embedding of \(J\) with explicit analytic growth, canonical
+heights of the fixed points, the degree of the field, and the heights
+of the coefficients.
+
+We use Flynn's embedding of \(J\) in \(\mathbb P^{15}\)
+\cite{flynn}. The verifier compares it with the Kummer coordinates
+and obtains Vogler's constant \(\hbar\) for the difference between
+naive and canonical heights. For the analytic growth, the
+Appell--Humbert theorem gives an entire lift of the Kummer coordinates
+whose logarithmic norm differs from \(\pi u^*\mathcal H^{-1}u\) by a
+bounded periodic function, where \(\mathcal H\) is the Hodge form above
+\cite{chai}. The duplication identities show that this lift commutes
+with doubling, and telescoping gives the bound on the periodic part.
+The Flynn coordinates are handled the same way. The cusp class has
+canonical height below \(64\), from \(2S=R+[\infty_--\infty_+]\) with
+\(R=[2Q-\infty_+-\infty_-]\) and the integral Kummer coordinates of
+\(R\). Taking \(\log B=2048+\log(1+\log X)\), the theorem combined with
+Lemma~\ref{lem:cusp} gives
+\[
+  2\log X<\log(6I)+C^*(\log B)(\log\log B)^{2k+1},
+\]
+where \(k\) is the number of logarithms and \(C^*\) is listed in
+Table~\ref{tab:vogler}. Each inequality fails beyond the cutoff in
+the table, since \(t(\log t)^{2k+1}e^{-t}\) decreases there.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\(b/a\) & \(k\) & \(\log V_i\) & \(C^*\) & Cutoff & \(|a_i|\) for \(X\geq32\)\\
+\midrule
+\(2\) & \(7\) & \(2^{33}\) & \(2^{4200}\) & \(\log X<2^{4300}\) & \(<2^{2810}\)\\
+\(3/2\) & \(8\) & \(2^{38}\) & \(2^{5510}\) & \(\log X<2^{5620}\) & \(<2^{3816}\)\\
+\(4\) & \(8\) & \(2^{36}\) & \(2^{5500}\) & \(\log X<2^{5600}\) & \(<2^{3745}\)\\
+\(6\) & \(9\) & \(2^{36}\) & \(2^{6950}\) & \(\log X<2^{7050}\) & \(<2^{4769}\)\\
+\(12\) & \(9\) & \(2^{38}\) & \(2^{7000}\) & \(\log X<2^{7100}\) & \(<2^{4957}\)\\
+\bottomrule
+\end{tabular}
+\caption{Inputs to Vogler's theorem and the resulting bounds.}\label{tab:vogler}
+\end{table}
+
+\subsection{Lattice reduction}
+
+Let \(P_0=(p\ q)\) be the real \(2\times2\) period matrix. The verifier
+certifies \(\|P_0^{-1}\|_\infty<16\), and encloses the normalised
+logarithms \(v_i=P_0^{-1}g_i\) and \(v_S=P_0^{-1}g_S\) in balls. For a
+scale \(C\) it takes integer vectors \(w\) with
+\(\|w-Cv\|_\infty<2\), and forms the lattice spanned by the rows
+\((e_i,w_i)\), \((e_{r+1},w_S)\) and \((0,Ce_j)\) for \(j=1,2\). By
+\eqref{eq:reallog}, a solution with \(X\geq32\) gives the nonzero
+lattice vector
+\[
+  \sum_ia_i(e_i,w_i)-I(e_{r+1},w_S)+k_2(0,Ce_1)+k_4(0,Ce_2),
+\]
+whose last two coordinates differ from \(CP_0^{-1}I\int_Q^P\omega\)
+by the rounding error. The verifier checks the unimodular
+transformation returned by LLL and uses exact Gram determinants to
+bound every Gram--Schmidt length from below. Every nonzero lattice
+vector is at least as long as the shortest of these.
+
+\begin{proposition}\label{prop:arch}
+For each ratio \(b/a\in\{2,3/2,4,6,12\}\), every solution of
+\(aF(Y)=bF(X)\) with \(Y>X\geq3\) has \(X\) below the bound in
+Table~\ref{tab:lattice}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(b/a\) & Scale \(C\) & Dimension & Error & Shortest vector & Bound on \(X\)\\
+\midrule
+\(2\) & \(2^{10000}\) & \(7\) & \(<2^{2815}\) & \(\geq2^{2856}\) & \(2^{3904}\)\\
+\(3/2\) & \(2^{15424}\) & \(8\) & \(<2^{3821}\) & \(\geq2^{3855}\) & \(2^{6290}\)\\
+\(4\) & \(2^{15104}\) & \(8\) & \(<2^{3750}\) & \(\geq2^{3775}\) & \(2^{6138}\)\\
+\(6\) & \(2^{21664}\) & \(9\) & \(<2^{4774}\) & \(\geq2^{4814}\) & \(2^{9049}\)\\
+\(12\) & \(2^{22464}\) & \(9\) & \(<2^{4962}\) & \(\geq2^{4991}\) & \(2^{9440}\)\\
+\bottomrule
+\end{tabular}
+\caption{Lattice reduction. The error bounds the Euclidean distance
+between the lattice vector and \(CP_0^{-1}I\int_Q^P\omega\) together
+with the first coordinates.}\label{tab:lattice}
+\end{table}
+
+\begin{proof}
+Let \(X\geq32\). By Table~\ref{tab:vogler} the first coordinates of the
+lattice vector, \(a_i\) and \(-I\), are bounded as listed, and so is
+the rounding error in the last two. The shortest-vector bound
+therefore gives
+\(\|CP_0^{-1}I\int_Q^P\omega\|_2>2^{\lambda-1}\), where \(2^\lambda\) is
+the bound in Table~\ref{tab:lattice}. Lemma~\ref{lem:cusp} and
+\(\|P_0^{-1}\|_\infty<16\) give the upper bound \(256CI/X^2\). Combined
+with Lemma~\ref{lem:index} this gives the bound on \(X\). For example,
+at ratio \(4\), \(2^{3774}<2^{8+15104+938}/X^2\) gives
+\(X<2^{6138}\). Values \(X<32\) are below every bound.
+\end{proof}
+
+\section{The ratio four thirds}\label{sec:fourthirds}
+
+At ratio \(4/3\), Table~\ref{tab:d5} forces \(X\) to be a unit modulo
+\(12\) and \(Y\equiv6\pmod{12}\), so \(t=Y/X\equiv6\pmod{12}\). The
+sextic \(f\) is irreducible with Galois group of order \(72\). Over
+\(\Q(\sqrt{-5})\) it factors as \(81g_3\overline{g_3}\) with
+\[
+  g_3(t)=t^3+\frac{32-20\sqrt{-5}}{27}t^2+\frac{-56+8\sqrt{-5}}{27}t
+  +\frac{-4+16\sqrt{-5}}{27}.
+\]
+Let \(K\) be the sextic field generated by a root of \(f\). Over \(K\)
+the sextic has factors of degrees \(1,2,3\). Let \(g_4\) be the product
+of the linear and the cubic factor.
+
+\subsection{Elliptic covers}
+
+\begin{lemma}\label{lem:covers}
+Every rational point of \(C_{4/3}\) coming from a solution
+of~\eqref{eq:prod5} has a coordinate \(t\) such that
+\(\gamma_0g_4(t)\) is a square in \(K\), where
+\(\gamma_0=g_4(18/17)\).
+\end{lemma}
+
+\begin{proof}
+Magma's two-cover descent \cite{bruinstoll} computes a fake
+\(2\)-Selmer set of \(C_{4/3}\) that contains the class of every
+rational point. Projecting its representatives to
+\(K[t]/(g_4)\) and taking norms gives eight square classes \(\gamma\)
+in \(K\). The norm of a rational scalar in this degree-four algebra is
+a fourth power, so the square class of the norm is well defined.
+Hence every rational \(t\) lies on one of the eight covers
+\(y^2=\gamma g_4(t)\). For each cover and each prime
+\(\mathfrak p\) of \(K\) above \(2\) and \(3\), the verifier partitions
+the condition \(t\equiv6\pmod{12}\) into residue disks modulo \(2^8\)
+and \(3^5\), and checks by Hensel's lemma where \(g_4(t)\) has constant
+square class. A nonsquare \(\gamma g_4(t)\) excludes the disk. Only the
+cover with \(\gamma\) in the class of \(g_4(18/17)\) survives.
+\end{proof}
+
+The surviving cover \(y^2=\gamma_0g_4(t)\) has the \(K\)-point at the
+root of the linear factor of \(g_4\), so it is an elliptic curve
+\(E\) over \(K\). Write \(P\) for its point at \(t=18/17\) and \(Q\)
+for a point at \(t=6\).
+
+\subsection{The Mordell--Weil group of the cover}
+
+\begin{proposition}\label{prop:rank43}
+\(\operatorname{rank}E(K)=4\). Four explicit points generate a subgroup
+of \(E(K)\) of finite odd index.
+\end{proposition}
+
+\begin{proof}
+A \(2\)-torsion point of \(E\) corresponds to one of the remaining
+branch points, so its field \(L\) contains roots of both cubic
+factors of the sextic over \(\Q(\sqrt{-5})\). The verifier shows that
+\(L\) has degree \(18\), with \(L=F(\sqrt{-5})\) for a nonic field
+\(F\) of class number one. The quadratic extension \(L/F\) ramifies at
+three real places and at one prime each over \(2\) and \(5\).
+Chevalley's ambiguous class number formula \cite{lemmermeyer}, with
+the norm index of the units computed by Hilbert symbols, gives four
+classes of order dividing two in the class group of \(L\). Two
+explicit unramified quadratic characters, distinguished by Frobenius
+at primes above \(3\) and \(7\), show that the class group of \(L\)
+becomes odd after inverting the primes above \(3\) and \(7\).
+
+The cover has bad reduction only above \(2,3,5,7,181\). Let \(S\)
+consist of the \(33\) primes of \(L\) above these. Then \(L(S,2)\) has
+dimension \(42\), and the norm to the corresponding group \(K(S_K,2)\)
+of dimension \(18\) is split surjective, leaving a space of dimension
+\(24\) that contains the image of \(E(K)/2E(K)\). The verifier
+determines the local images of the Kummer map at all \(15\) primes of
+\(K\) above the bad primes, using
+\[
+  \dim_{\F_2}E(K_{\mathfrak p})/2E(K_{\mathfrak p})=m-1+
+  \begin{cases}[K_{\mathfrak p}:\Q_2],&\mathfrak p\mid2,\\0,&\mathfrak p\nmid2,\end{cases}
+\]
+where \(m\) is the number of primes of \(L\) above \(\mathfrak p\), and
+finding enough local points to span each image. The intersection, the
+\(2\)-Selmer group, has dimension four. Reduction at a prime above
+\(41\), where the cubic factor of the cover stays irreducible, shows
+\(E(K)[2]=0\). Hence the rank is at most four.
+
+For the lower bound, the verifier solves \(2R=P-Q\). Two further
+points were found on two-coverings obtained from Selmer classes by
+minimisation and reduction \cite{cfs}. The four points \(P\), \(R\)
+and these two have independent dyadic Kummer classes. Since
+\(E(K)[2]=0\), they are independent, span \(E(K)/2E(K)\), and generate
+a subgroup of finite odd index.
+\end{proof}
+
+\subsection{Elliptic Chabauty at two}
+
+Since \(t\equiv2\pmod4\), every relevant \(t\) lies in one of the disks
+\(t\equiv2\) or \(6\pmod8\), with centres \(c=18/17\) and \(c=6\). The
+prime \(2\) has a single prime \(\mathfrak p\) above it in \(K\), of
+degree six, and we use Bruin's elliptic Chabauty method
+\cite{bruin} with the logarithm on \(E(K_{\mathfrak p})\).
+
+\begin{proposition}\label{prop:chabauty}
+The only rational \(t\equiv2\pmod4\) on the cover
+\(y^2=\gamma_0g_4(t)\) are \(t=18/17\) and \(t=6\).
+\end{proposition}
+
+\begin{proof}
+Normalise \(v(2)=6\) on \(K_{\mathfrak p}\). Let \(P_c\) be the point
+\(P\) or \(Q\) at the centre \(c\), and for \(u\in8\Z_2\) let
+\(D_c(u)\) be the difference between the point at \(t=c+u\) on the
+branch through \(P_c\) and \(P_c\). The verifier checks valuations
+showing that \(D_c(u)\) lies in the formal group and that
+\[
+  \frac{8\log D_c(u)}{u}=8\lambda_c\sum_{n\geq0}\frac{b_n2^{jn}}{n+1}s^n,
+  \qquad u=2^js,\ s\in\Z_2^\times,\ j\geq3,
+\]
+where \(\lambda_c\) is the value of the invariant differential at
+\(c\) and \(f_c(u)^{-1/2}=\sum_nb_nu^n\) with
+\(f_c(u)=g_4(c+u)/g_4(c)\). The coefficient of \(s^n\) for \(n>0\) has
+valuation at least \(16+n(6j-17)-6v_2(n+1)\geq5\), and the terms of
+degree above \(128\) vanish modulo \(2^{12}\).
+
+The four generators of Proposition~\ref{prop:rank43} have
+logarithms spanning the logarithms of \(E(K)\). The verifier computes
+them to precision \(2^{12}\) in an integral basis of
+\(\mathcal O_{K_{\mathfrak p}}\), a six-dimensional space, through
+deep multiples in the formal group. A rational point in a disk has
+\(\log D_c(u)\) in the span of these four logarithms, so all five-row
+minors of the \(6\times5\) matrix with the candidate appended vanish.
+For \(j=3,4\) the verifier tests every odd residue of \(s\) modulo
+\(2^{12}\), lifting one bit at a time, and finds no candidate at
+either centre. For \(j\geq5\) the candidate agrees with the tangent
+\(8\lambda_c\) modulo \(2^3\), and the least valuation of the minors at
+the tangent is \(2\). So \(u=0\).
+\end{proof}
+
+\begin{corollary}\label{cor:fourthirds}
+Equation~\eqref{eq:prod5} has no solution at ratio \(4/3\) with
+\(Y\geq X+5\).
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:covers} and Proposition~\ref{prop:chabauty},
+\(t\in\{18/17,6\}\). At \(t=18/17\) the two roots of~\eqref{eq:quadU}
+are \(U=289\) and \(U=578/383\). The first gives \((X,Y)=(17,18)\),
+the overlapping starts \(14,15\), and the second is not a square of an
+integer. At \(t=6\) the roots are \(2/17\) and \(1/49\).
+\end{proof}
+
+\section{Proof of the main result}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(k=6\) and suppose \(M_6(m)=M_6(n)\) with \(m\geq n+6\). By
+Corollary~\ref{cor:sixeq} the pair gives a solution
+of~\eqref{eq:prod6}. Proposition~\ref{prop:six} gives
+\(n<3\cdot10^{510}\), and Proposition~\ref{prop:search}(b) shows that
+no such pair exists in this range.
+
+Let \(k=5\) and suppose \(M_5(m)=M_5(n)\) with \(m\geq n+5\). By
+Corollary~\ref{cor:five} the centres satisfy~\eqref{eq:prod5} for one
+of the seven ratios, with the conditions of Table~\ref{tab:d5}. The
+ratio \(3\) is impossible by Proposition~\ref{prop:three}, and the
+ratio \(4/3\) by Corollary~\ref{cor:fourthirds}. For the other five
+ratios, Proposition~\ref{prop:arch} bounds \(X\) by \(2^{9440}\) at
+most and by \(2^{6138}\) at ratio \(4\). These ranges are covered by
+Proposition~\ref{prop:search}(a), whose solutions all have
+\(Y-X\leq3\). This contradicts \(Y\geq X+5\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:six}]
+The cases \(k=1,2\) follow because \(M_1\) and \(M_2\) increase
+strictly. Danesh and Bianchetti prove \(k=3,4\)
+\cite[Theorems~20 and~21]{db}, and Theorem~\ref{thm:main} gives
+\(k=5,6\).
+\end{proof}
+
+The method of Section~\ref{sec:arch} applies in principle to every
+ratio at every fixed length, since the integral points of the affine
+curves are close to a real cusp. The obstacle at larger lengths is
+the growth of the genus and of the ranks, which makes the explicit
+constants and the lattice computations much larger.
+
+\subsection*{Data and code availability}
+
+The accompanying repository \repourl{} contains the manuscript
+source, the certificates, the Magma, PARI/GP and Python verifiers for
+every computational claim, and the search program. The code is
+released under the MIT License; the paper and data are released under
+CC BY 4.0.
+
+\subsection*{AI assistance}
+
+OpenAI Codex and Anthropic Claude provided substantial assistance in
+literature searches, in developing the arguments, in writing the
+verification programs and in drafting the manuscript. The
+computational claims are checked by the verifiers described in
+Appendix~\ref{app:verification}, which use exact or certified interval
+arithmetic, and the elementary reductions of Section~\ref{sec:defect}
+were also checked in Lean. This manuscript has not yet undergone
+independent human peer review.
+
+\appendix
+\section{Verification details}\label{app:verification}
+
+Run the commands below from \path{src/verification} in the
+repository. They use Python~3.9 or later, python-flint~0.9.0,
+PARI/GP~2.17.4 or later and Magma~2.29. Each PARI/GP command loads its
+files into a single session, in the order given, and the later files
+use the results of the earlier ones. Each command stops with an error
+if any check fails. The lattice commands write a matrix to the
+untracked folder \path{tmp/}, which the following PARI/GP command
+reads.
+
+\subsection*{Length six}
+
+\begin{quote}
+  \verb|magma curves/verify_677_small_length_curves.m|\\
+  \verb|python -B length_six/verify_677_length_six.py|
+\end{quote}
+The Magma script computes the Weierstrass models, the maps
+\(\varphi\), the certified Mordell--Weil bases of
+Proposition~\ref{prop:mw6}, the Jacobian rank lower bounds of
+Proposition~\ref{prop:ranks} and the covers of
+Lemma~\ref{lem:covers}, together with the unimodular basis changes,
+the constants \(H\) and \(q\) and the height pairing bounds of
+Section~\ref{sec:six}. The Python script checks the defect ratios, the
+discriminant, \(j\)-invariant, height and period bounds used with
+David's theorem, and the lattice certificate in
+\path{length_six/length_six_dual_vectors.json}. It then runs the
+search of Proposition~\ref{prop:search}(b) and reports that no
+disjoint length-six blocks have equal least common multiples.
+
+\subsection*{Length five: ranks and descent classes}
+
+\begin{quote}
+  \verb|gp -q length_five/verify_677_genus2_ranks.gp|\\
+  \verb|   length_five/verify_677_genus2_collision_classes.gp|
+\end{quote}
+These certify Proposition~\ref{prop:ranks} for the six \(S_6\)
+sextics and the masks of Section~\ref{sec:masks}. Every command below
+for ratios \(2,3,3/2,4,6,12\) begins with these two files.
+
+\subsection*{Ratio three}
+
+Append the files
+\begin{quote}
+  \path{length_five/verify_677_ratio_three_local.gp}\\
+  \path{length_five/verify_677_ratio_three_dyadic.gp}
+\end{quote}
+to the command above. They check Lemma~\ref{lem:three3} and the \(88\) exclusions of
+Proposition~\ref{prop:three}.
+
+\subsection*{Ratios two, three halves, four, six and twelve}
+
+For each ratio, run the height verifier after the two files above.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(b/a\) & Additional PARI/GP files\\
+\midrule
+\(2\) & \path{verify_677_ratio_two_height.gp}\\
+\(3/2\) & \path{verify_677_ratio_three_halves_height.gp}\\
+\(4\) & \path{verify_677_ratio_four_local.gp}, \path{verify_677_ratio_four_height.gp}\\
+\(6\) & \path{verify_677_ratio_six_height.gp}\\
+\(12\) & \path{verify_677_ratio_twelve_local.gp}, \path{verify_677_ratio_twelve_height.gp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All files are in \path{length_five/}. These certify
+Table~\ref{tab:heights}, Lemma~\ref{lem:index}, the period and
+logarithm bounds and the inputs of Table~\ref{tab:vogler}. Then run the
+lattice verifier and its exact check. For ratio two,
+\begin{quote}
+  \verb|python -B length_five/verify_677_ratio_two_lattice.py|\\
+  \verb|   --workers 12 --matrix-out tmp/ratio-two-lattice.gp|\\
+  \verb|gp -q tmp/ratio-two-lattice.gp|\\
+  \verb|   length_five/verify_677_ratio_two_lattice.gp|
+\end{quote}
+and likewise with \path{three_halves}, \path{four}, \path{six} and
+\path{twelve} in place of \path{two}. The Python verifiers compute the
+logarithms and periods in ball arithmetic and write the rounded
+lattice basis. The PARI/GP checks verify the unimodular reduction and
+the shortest-vector bounds of Table~\ref{tab:lattice}. Each Python
+lattice verifier also runs the search of
+Proposition~\ref{prop:search}(a) for its ratio, through
+\(X=2^{48000}\) or, at ratio four, \(X=2^{23479}\), and prints the
+solutions it finds.
+
+\subsection*{Ratio four thirds}
+
+\begin{quote}
+  \verb|magma length_five/verify_677_cover_class_group.m|\\
+  \verb|python -B length_five/verify_677_cover_rank_lower.py|\\
+  \verb|gp -q length_five/verify_677_cover_local_descent.gp|\\
+  \verb|   length_five/verify_677_cover_dyadic_halves.gp|\\
+  \verb|   length_five/verify_677_cover_rank.gp|\\
+  \verb|   length_five/verify_677_cover_chabauty.gp|
+\end{quote}
+The Magma script checks the class-group and \(S\)-unit computations in
+the proof of Proposition~\ref{prop:rank43}. The Python script, which
+uses only the standard library, checks the finite-field computations
+at \(41\) and \(29\) showing that \(E(K)[2]=0\) and
+\(P\notin2E(K)\). The PARI/GP session determines the local
+images and the Selmer rank, verifies the four generators, and runs the
+Chabauty computation of Proposition~\ref{prop:chabauty}, including the
+lifts in Corollary~\ref{cor:fourthirds}.
+
+\begin{thebibliography}{99}
+
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s Problem \#677},
+\url{https://www.erdosproblems.com/677}.
+
+\bibitem{magma}
+W. Bosma, J. Cannon and C. Playoust,
+\emph{The Magma algebra system. I. The user language},
+J. Symbolic Comput. \textbf{24} (1997), 235--265.
+\href{https://doi.org/10.1006/jsco.1996.0125}{doi:10.1006/jsco.1996.0125}.
+
+\bibitem{bruin}
+N. Bruin,
+\emph{Chabauty methods using elliptic curves},
+J. Reine Angew. Math. \textbf{562} (2003), 27--49.
+\href{https://doi.org/10.1515/crll.2003.076}{doi:10.1515/crll.2003.076}.
+
+\bibitem{bruinstoll}
+N. Bruin and M. Stoll,
+\emph{Two-cover descent on hyperelliptic curves},
+Math. Comp. \textbf{78} (2009), 2347--2370.
+\href{https://doi.org/10.1090/S0025-5718-09-02255-8}{doi:10.1090/S0025-5718-09-02255-8}.
+
+\bibitem{cf}
+J. W. S. Cassels and E. V. Flynn,
+\emph{Prolegomena to a Middlebrow Arithmetic of Curves of Genus 2},
+London Math. Soc. Lecture Note Ser. \textbf{230},
+Cambridge University Press, Cambridge, 1996.
+
+\bibitem{chai}
+C.-L. Chai, \emph{Appell--Humbert and theta functions}, lecture notes,
+\url{https://www2.math.upenn.edu/~chai/papers_pdf/riemann_combined_v2.pdf}.
+
+\bibitem{cfs}
+J. E. Cremona, T. A. Fisher and M. Stoll,
+\emph{Minimisation and reduction of 2-, 3- and 4-coverings of elliptic
+curves}, Algebra Number Theory \textbf{4} (2010), 763--820.
+\href{https://doi.org/10.2140/ant.2010.4.763}{doi:10.2140/ant.2010.4.763}.
+
+\bibitem{db}
+P. Danesh and R. Bianchetti,
+\emph{Prime-power transport and a three-site reduction},
+Int. J. Math. Trends Technol. \textbf{72}(9) (2026), 1--33.
+\href{https://doi.org/10.14445/22315373/IJMTT-V72I9P101}{doi:10.14445/\allowbreak 22315373/\allowbreak IJMTT-V72I9P101}.
+
+\bibitem{david}
+S. David,
+\emph{Minorations de formes linéaires de logarithmes elliptiques},
+Mém. Soc. Math. France (N.S.) \textbf{62} (1995).
+\href{https://doi.org/10.24033/msmf.376}{doi:10.24033/msmf.376}.
+
+\bibitem{dlmf}
+\emph{NIST Digital Library of Mathematical Functions}, Chapter~19,
+\url{https://dlmf.nist.gov/19}.
+
+\bibitem{erdos79}
+P. Erd\H{o}s,
+\emph{Some unconventional problems in number theory},
+Math. Mag. \textbf{52} (1979), 67--70.
+
+\bibitem{eg}
+P. Erd\H{o}s and R. L. Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Mathématique \textbf{28},
+Université de Genève, Geneva, 1980.
+
+\bibitem{flynn}
+E. V. Flynn,
+\emph{The group law on the Jacobian of a curve of genus 2},
+J. Reine Angew. Math. \textbf{439} (1993), 45--69.
+
+\bibitem{flynnweb}
+E. V. Flynn, \emph{Files for the Kummer surface of a curve of genus 2},
+\url{https://people.maths.ox.ac.uk/flynn/genus2/kummer/}.
+
+\bibitem{arb}
+F. Johansson,
+\emph{Arb: efficient arbitrary-precision midpoint-radius interval
+arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+
+\bibitem{lemmermeyer}
+F. Lemmermeyer,
+\emph{The ambiguous class number formula revisited},
+J. Ramanujan Math. Soc. \textbf{28} (2013), 415--421.
+\href{https://arxiv.org/abs/1309.1071}{arXiv:1309.1071}.
+
+\bibitem{muller}
+J. S. Müller,
+\emph{Explicit Kummer surface formulas for arbitrary characteristic},
+LMS J. Comput. Math. \textbf{13} (2010), 47--64.
+\href{https://doi.org/10.1112/S1461157008000156}{doi:10.1112/S1461157008000156}.
+
+\bibitem{pari}
+The PARI~Group, \emph{PARI/GP}, Univ. Bordeaux,
+\url{https://pari.math.u-bordeaux.fr/}.
+
+\bibitem{ponnudurai}
+T. Ponnudurai,
+\emph{The Diophantine equation \(Y(Y+1)(Y+2)(Y+3)=3X(X+1)(X+2)(X+3)\)},
+J. London Math. Soc. (2) \textbf{10} (1975), 232--240.
+\href{https://doi.org/10.1112/jlms/s2-10.2.232}{doi:10.1112/jlms/s2-10.2.232}.
+
+\bibitem{rakaczki}
+Cs. Rakaczki,
+\emph{On the Diophantine equation
+\(x(x-1)\cdots(x-(m-1))=\lambda y(y-1)\cdots(y-(n-1))+l\)},
+Acta Arith. \textbf{110} (2003), 339--360.
+\href{https://doi.org/10.4064/aa110-4-3}{doi:10.4064/aa110-4-3}.
+
+\bibitem{stollheight}
+M. Stoll,
+\emph{On the height constant for curves of genus two},
+Acta Arith. \textbf{90} (1999), 183--201.
+\href{https://doi.org/10.4064/aa-90-2-183-201}{doi:10.4064/aa-90-2-183-201}.
+
+\bibitem{stoll2descent}
+M. Stoll,
+\emph{Implementing 2-descent for Jacobians of hyperelliptic curves},
+Acta Arith. \textbf{98} (2001), 245--277.
+
+\bibitem{sdw}
+R. J. Stroeker and B. M. M. de~Weger,
+\emph{Solving elliptic diophantine equations: the general cubic case},
+Acta Arith. \textbf{87} (1999), 339--365.
+\href{https://doi.org/10.4064/aa-87-4-339-365}{doi:10.4064/aa-87-4-339-365}.
+
+\bibitem{vogler}
+J. R. Vogler,
+\emph{Linear Forms in Logarithms and Integer Points on Genus-two
+Curves}, PhD thesis, University of Maryland, College Park, 2006.
+\url{http://hdl.handle.net/1903/4180}.
+
+\end{thebibliography}
+\end{document}
