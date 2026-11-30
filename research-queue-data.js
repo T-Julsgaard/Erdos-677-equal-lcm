@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T01:08:58.402Z",
+  "updated": "2026-11-30T01:28:05.983Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Seek arithmetic on the generalized Jacobian of the ratio-five quotient with reduced cusp modulus. Compute the toric logarithms of the known integral grid classes and the degree-seven cusp field units to test the affine linear Chabauty route, and seek a certified rank upper bound.",
+      "next": "Investigate the dimension-nine Prym of the double cover from the septic to its quotient. Compute its point-count traces and the formal images of anti-invariant grid classes to test projective Chabauty on this Prym quotient.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank and generalized Jacobian data that constrain every integral center at a good prime.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -988,6 +988,18 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#seven-independent-divisor-classes-at-ratio-five",
             "RESEARCH.md#affine-chabauty-thresholds-for-the-length-seven-quotients",
             "RESEARCH.md#no-nonconstant-units-on-the-affine-curves-at-any-ratio"
+          ]
+        },
+        {
+          "at": "2026-11-30T01:28:05.982Z",
+          "by": "codex-k7-generalized",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "The ratio-five generalized grid subgroup has rank at least 16 by formal coordinates at 13 and finite reductions at 11, 17 and 53. Its torus kernel has rank at most five, so the quotient Jacobian has rank at least 11 and exceeds both standard affine Chabauty thresholds.",
+          "refs": [
+            "RESEARCH.md#eleven-independent-divisor-classes-at-ratio-five",
+            "verify_677_length_seven_generalized_rank.py",
+            "verify_677_length_seven_ratio_five_trace.py"
           ]
         }
       ]

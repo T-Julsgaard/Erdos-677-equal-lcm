@@ -134,8 +134,8 @@ class SectionArithmetic:
             conditions.extend(rows(equations.transpose()))
         return conditions
 
-    def lift_section(self, section_basis, residue):
-        """Choose a section with the specified evaluation vector modulo p."""
+    def section_weights(self, section_basis, residue):
+        """Solve for weights with the specified evaluation vector modulo p."""
         field_matrix = nmod_mat(section_basis, self.prime)
         echelon, rank = field_matrix.rref()
         assert rank == len(section_basis)
@@ -143,7 +143,7 @@ class SectionArithmetic:
         block = nmod_mat([[row[j] for j in pivots] for row in section_basis], self.prime)
         coordinates = rows(nmod_mat([[residue[j] for j in pivots]], self.prime)*block.inv())
         assert nmod_mat(coordinates, self.prime)*field_matrix == nmod_mat([residue], self.prime)
-        return rows(self.matrix(coordinates)*self.matrix(section_basis))[0]
+        return coordinates
 
 
 class Jacobian:
@@ -181,8 +181,7 @@ class Jacobian:
         assert len(kernel) == 9
         return rows(arithmetic.matrix(kernel)*arithmetic.matrix(self.l2))
 
-    def flip(self, left, right, section_residue=None):
-        """Return the negative of the sum using multiplication and division of sections."""
+    def flip_sections(self, left, right):
         arithmetic = self.arithmetic
         modulus = arithmetic.modulus
         products = [product_poly(f, g, modulus) for f in left for g in right]
@@ -190,15 +189,27 @@ class Jacobian:
         assert len(product_space) == 23
         common = arithmetic.kernel(arithmetic.conditions(self.l3, self.identity, product_space))
         assert len(common) == 9
-        section_basis = rows(arithmetic.matrix(common)*arithmetic.matrix(self.l3))
-        if section_residue is None:
-            section = section_basis[0]
-        else:
-            section = arithmetic.lift_section(section_basis, section_residue)
+        return product_space, common
+
+    def finish_flip(self, product_space, section):
+        arithmetic = self.arithmetic
+        modulus = arithmetic.modulus
         multiplied_l3 = [product_poly(section, g, modulus) for g in self.l3]
         kernel = arithmetic.kernel(arithmetic.conditions(self.l2, product_space, multiplied_l3))
         assert len(kernel) == 9
         return rows(arithmetic.matrix(kernel)*arithmetic.matrix(self.l2))
+
+    def flip(self, left, right, section_residue=None):
+        """Return the negative of the sum using multiplication and division of sections."""
+        arithmetic = self.arithmetic
+        product_space, common = self.flip_sections(left, right)
+        section_basis = rows(arithmetic.matrix(common)*arithmetic.matrix(self.l3))
+        if section_residue is None:
+            section = section_basis[0]
+        else:
+            weights = arithmetic.section_weights(section_basis, section_residue)
+            section = rows(arithmetic.matrix(weights)*arithmetic.matrix(section_basis))[0]
+        return self.finish_flip(product_space, section)
 
     def is_zero(self, value):
         assert self.prime == self.arithmetic.modulus
@@ -208,13 +219,16 @@ class Jacobian:
         return rank == 8
 
     def neg(self, value):
-        return self.flip(value, self.identity)
+        return self.flip(value, self.zero())
+
+    def zero(self):
+        return self.identity
 
     def add(self, left, right):
         return self.neg(self.flip(left, right))
 
     def times(self, scalar, value):
-        result = self.identity
+        result = self.zero()
         while scalar:
             if scalar % 2:
                 result = self.add(result, value)
@@ -223,25 +237,37 @@ class Jacobian:
                 value = self.add(value, value)
         return result
 
+    def trivializing_section(self, value):
+        field = SectionArithmetic(self.prime)
+        constraints = field.conditions(self.identity, self.identity, value)
+        coefficients = field.kernel(constraints)
+        assert len(coefficients) == 1
+        return rows(field.matrix(coefficients)*field.matrix(self.identity))[0]
+
+    def reference_section(self, modulus):
+        """Evaluate (x^2 - 1)^2, whose divisor is 2E - 2H."""
+        section = []
+        for x, _ in self.local_branches:
+            x_squared = power_jet(x, 2, modulus)
+            x_squared[0] = (x_squared[0]-1) % modulus
+            section.extend(power_jet(x_squared, 2, modulus))
+        return section
+
     def tangent(self, value):
         """Pair a class reducing to zero with the six regular differentials."""
         p = self.prime
         assert self.arithmetic.modulus == p*p
         field = SectionArithmetic(p)
-        constraints = field.conditions(self.identity, self.identity, value)
-        coefficients = field.kernel(constraints)
-        assert len(coefficients) == 1
-        trivialization = rows(field.matrix(coefficients)*field.matrix(self.identity))[0]
-        h = []
-        for x, _ in self.local_branches:
-            x_squared = power_jet(x, 2, p)
-            x_squared[0] = (x_squared[0]-1) % p
-            h.extend(power_jet(x_squared, 2, p))
+        trivialization = self.trivializing_section(value)
+        h = self.reference_section(p)
         representative = self.flip(value, self.identity, product_poly(trivialization, h, p))
         expected = [product_poly(h, f, p) for f in self.identity]
         assert field.echelon(representative) == field.echelon(expected)
+        return self.pair_deformation(representative, DIFFERENTIALS)
 
-        result = [0]*len(DIFFERENTIALS)
+    def pair_deformation(self, representative, differentials):
+        p = self.prime
+        result = [0]*len(differentials)
         for index, ((x0, y0), (x, y)) in enumerate(zip(GRID, self.local_branches)):
             if x0 != 1:
                 continue
@@ -252,7 +278,7 @@ class Jacobian:
             derivative_change = (42*y0**5 - 280*y0**3 + 294*y0)*y[1]
             reciprocal = [pow(f_prime, -1, p),
                           -derivative_change*pow(f_prime, -2, p) % p, 0, 0]
-            for k, (i, j) in enumerate(DIFFERENTIALS):
+            for k, (i, j) in enumerate(differentials):
                 monomial = multiply_jet(power_jet(x, i, p), power_jet(y, j, p), p)
                 constant, linear, *_ = multiply_jet(monomial, reciprocal, p)
                 result[k] = (result[k] + a*constant + b*linear) % p

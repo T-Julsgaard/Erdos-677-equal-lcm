@@ -4,6 +4,24 @@ F = x * (x^2-1) * (x^2-4) * (x^2-9);
 R = polresultant(deriv(F), F-z, x);
 if(R != 823543*z^6 - 8131898880*z^4 + 5276639821824*z^2 - 619173642240000, error("critical polynomial"));
 
+\\ Control the components meeting the ratio-five cusps away from 2, 3, 5, 7.
+{
+  my(bad = factor(abs(polresultant(R,subst(R,z,5*z),z))));
+  if(bad[,1] != [2,3,5,7,61,2730239]~, error("ratio-five critical support"));
+  forstep(i=5,6,1,
+    my(p = bad[i,1], Rp = Mod(1,p)*R);
+    if(poldegree(gcd(Rp,deriv(Rp))) != 0 || poldegree(gcd(Rp,subst(Rp,z,5*z))) != 2,
+      error(Str("ratio-five critical values at ", p)));
+  );
+  my(t_cusps = t^7-5);
+  if(valuation(subst(t_cusps,t,5),7) != 1, error("ratio-five Eisenstein shift"));
+  forprime(p=2,3,
+    my(degrees = vecsort(Vec(apply(poldegree, factor(Mod(1,p)*t_cusps)[,1]))));
+    if(degrees != if(p == 2,[1,3,3],[1,6]), error(Str("ratio-five cusp degrees at ",p)));
+  );
+  print("5: critical support and cusp place degrees verified");
+}
+
 ratios = Set(concat(vector(5, i, concat(vector(3, j, vector(3, k, 2^(i-3)*3^(j-2)*5^(k-2)))))));
 ratios = select(c -> c > 1, ratios);
 if(#ratios != 22, error("ratio count"));
