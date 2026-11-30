@@ -10,6 +10,7 @@ CRITICAL = [-619173642240000, 0, 5276639821824, 0, -8131898880, 0, 823543]
 CUSPS = [-5, 0, 0, 0, 0, 0, 0, 1]
 ORDERS = {11: 10494744, 13: 20803743, 17: 88811768, 19: 120323308,
           53: 38461617989}
+TORSION_FROBENIUS = [(71, 2), (19, 3), (29, 7), (43, 7), (53, 7)]
 
 
 def traces(prime, precision, extensions=6, odd=False):
@@ -100,7 +101,15 @@ def prym_frobenius(prime):
 
 
 if __name__ == "__main__":
+    primes = set(ORDERS) | {prime for prime, _ in TORSION_FROBENIUS}
+    counts = {prime: point_counts(prime) for prime in sorted(primes)}
     for prime, expected in ORDERS.items():
-        counts = point_counts(prime)
-        assert jacobian_order(prime, counts) == expected
-        print(f"p={prime}: counts {counts}, Jacobian order {expected}", flush=True)
+        assert jacobian_order(prime, counts[prime]) == expected
+        print(f"p={prime}: counts {counts[prime]}, Jacobian order {expected}", flush=True)
+    for prime, ell in TORSION_FROBENIUS:
+        power_sums = [prime**r+1-count for r, count in enumerate(counts[prime], 1)]
+        polynomial = nmod_poly(frobenius_coefficients(prime, power_sums)[::-1], ell)
+        assert polynomial.degree() == 12 and polynomial.factor()[1] == [(polynomial, 1)]
+        if ell == 2:
+            assert pow(nmod_poly([0, 1], ell), 13, polynomial) == 1
+        print(f"p={prime}, ell={ell}: Frobenius is irreducible on J[{ell}]")

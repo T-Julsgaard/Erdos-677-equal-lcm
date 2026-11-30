@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T03:08:25.706Z",
+  "updated": "2026-11-30T07:07:11.056Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1076,6 +1076,33 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#functions-with-poles-at-grid-points",
             "search_677_length_seven_contact.py",
             "search_677_length_seven_voutier.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-quotient-contact",
+      "state": "closed",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · exact cusp interpolation on the quotient",
+      "scope": "Upgrade the grid-pole search to an exact obstruction or a constructive approximation. Use involution invariance and Riemann-Hurwitz to bound the possible degrees, then recover power-valued rational functions from exact linear cusp interpolation.",
+      "next": "Test every degree and contact order that beats 14/5 at all 22 ratios. Use the reconstruction in spaces L(kH) and modular rank certificates.",
+      "check": "Either an improved approximation with explicit poles and order or an exhaustive certificate in this method class.",
+      "refs": [
+        "RESEARCH.md#functions-with-poles-at-grid-points",
+        "RESEARCH.md#genus-six-quotients-at-length-seven"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T07:07:11.055Z",
+          "by": "codex-k7-exact-contact",
+          "origin": "internal",
+          "outcome": "proved",
+          "result": "Sharp bound 7T/N <= 14/5 for every rational function whose cusp value is a rational multiple of alpha^j or a rational fractional-linear transform, for all 22 ratios and arbitrary poles. Involution and Riemann-Hurwitz reduce the bound to 1,980 exact modular interpolation ranks. The Pell quotient attains equality.",
+          "refs": [
+            "RESEARCH.md#exact-contact-bound-for-seventh-root-cusp-values",
+            "verify_677_length_seven_cusp_contact.py"
           ]
         }
       ]
