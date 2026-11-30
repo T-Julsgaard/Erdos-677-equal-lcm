@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:58:38.341Z",
+  "updated": "2026-11-30T15:52:08.892Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "A cutoff still needs a provable finite-index subgroup of J(Q) or A(Q) with a rank upper bound (2-descent over degree-2016/4095 algebras), or an effective irrationality exponent below 14/5 for (b/a)^(2/7).",
+      "next": "A cutoff still needs a provable finite-index Mordell-Weil subgroup with a rank upper bound, an effective irrationality exponent below 14/5 for (b/a)^(2/7), or an etale cover with a nondegenerate map to Gm^2.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1134,6 +1134,18 @@ globalThis.erdos677Queue = {
           "result": "Replayed the grid-divisor, edge-reciprocity, halving, torsion, cusp-contact and arbitrary-contact verifiers at all 22 ratios; all pass as recorded. The ratio-five three-division Runge class gives no computable cutoff: the cover has degree 3^18 and genus 14*3^18+1, and it covers only the zero class of P(Q)/3P(Q), which has at least 3^9 classes. Every odd-prime division cover splits its cusp only on the class of zero.",
           "refs": [
             "RESEARCH.md#size-of-the-three-division-runge-class"
+          ]
+        },
+        {
+          "at": "2026-11-30T15:52:08.892Z",
+          "by": "claude-k7-search",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Exact FLINT search excludes all 22 ratios through earlier start 2^134217728 inclusive, with later start unrestricted and gap at least seven. Largest partial quotient 20820542277 at ratio 3; the intermediate bound 2^67108864 gave 3849863444 at ratio 4. Bilu's Galois-covering theorem does not apply, and Landesman-Poonen give no test for these boundaries, so Baker-Bilu via covers with nonabelian monodromy is untested.",
+          "refs": [
+            "RESEARCH.md#exact-exclusion-through-a-larger-bound-at-length-seven",
+            "RESEARCH.md#no-nonconstant-units-on-the-affine-curves-at-any-ratio",
+            "verify_677_length_seven.py"
           ]
         }
       ]
