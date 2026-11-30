@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T07:41:00.102Z",
+  "updated": "2026-11-30T07:47:12.402Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Check whether any ratio has a smaller positive-genus target from the septic beyond the known quotient. Certify geometric simplicity of each nine-dimensional Prym via its exact Frobenius traces.",
+      "next": "Test higher-degree division covers of the septic using its optimal Prym quotient Jac(C)/pi^*Jac(D). Determine how the ramification-point torsion classes affect the cusp orbits of rational twists, beginning with the first multiplication-by-two pullback.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1045,6 +1045,19 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#reciprocity-for-the-residual-cusp-quadratics",
             "verify_677_length_seven_reciprocity.gp"
+          ]
+        },
+        {
+          "at": "2026-11-30T07:47:12.401Z",
+          "by": "codex-k7-all-pryms",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Five good reductions certify geometric simplicity of the nine-dimensional Prym at all 22 ratios. The genus-six quotient is the only direct map to a smaller curve of positive genus, and the geometric automorphism groups are C2 on the septic and trivial on the quotient. At ratio five the branch torsion calculation excludes quadratic covers over small fields and the usual Runge inequality on any single quadratic cover.",
+          "refs": [
+            "RESEARCH.md#lower-genus-maps-from-the-septics",
+            "RESEARCH.md#quadratic-covers-of-the-ratio-five-septic-over-small-fields",
+            "verify_677_length_seven_curves.gp",
+            "verify_677_length_seven_ratio_five_trace.py"
           ]
         }
       ]

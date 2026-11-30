@@ -1,5 +1,16 @@
 \\ Orbit counts for the projective septics modulo p over extensions of degrees 1 through 6.
 \\ Use only primes of good reduction for the Frobenius polynomials.
+\\ Prym entries give p, a, b, nine power sums, and factor degrees.
+{
+length_seven_prym_traces = [
+  [11, 1, 5, [-19,-11,-37,-507,1066,-4691,9158,53797,-45244], [18]],
+  [11, 1, 3, [-21,-17,51,-321,74,-2969,-1428,-6777,28851], [18]],
+  [13, 1, 10, [-19,-1,-148,43,-894,-1828,15157,-142133,19634], [18]],
+  [13, 4, 15, [-19,-31,8,217,-819,-7750,-10211,59481,-487504], [18]],
+  [17, 1, 12, [-17,-15,-170,-83,-3172,7884,33429,-338907,-1876004], [18]],
+  [13, 1, 5, [-22,16,-148,-88,-2802,-7706,46150,143744,192884], [2,16]]
+];
+}
 {
 length_seven_counts = [
   [11, [

@@ -104,19 +104,33 @@ frobenius_from_counts(p, counts) = frobenius_from_traces(p, vector(#counts,j,p^j
   );
 }
 
-\\ Replay the two Prym traces with verify_677_length_seven_ratio_five_prym.py.
+\\ Replay the Prym traces with verify_677_length_seven_ratio_five_trace.py.
 {
-  my(traces = [[-19,-11,-37,-507,1066,-4691,9158,53797,-45244],
-               [-22,16,-148,-88,-2802,-7706,46150,143744,192884]]);
-  for(i=1,2,
-    my(p = [11,13][i], frob = frobenius_from_traces(p, traces[i]));
+  if(#length_seven_prym_traces != 6, error("Prym reduction count"));
+  for(i=1,#length_seven_prym_traces,
+    my(data = length_seven_prym_traces[i], p = data[1], c = data[3]/data[2]);
+    my(frob = frobenius_from_traces(p, data[4]), Rp = Mod(1,p)*R);
     my(factors = factor(frob), ratio_factors = factor(polresultant(frob,subst(frob,x,z*x),x)));
-    if(vecsort(Vec(apply(poldegree, factors[,1]))) != if(p==11,[18],[2,16])
+    if(poldegree(gcd(Rp,subst(Rp,z,Mod(c,p)*z))) != 0,
+      error(Str("bad Prym reduction at ratio ", c, " and prime ", p)));
+    if(vecsort(Vec(apply(poldegree, factors[,1]))) != data[5]
         || vecmin(factors[,2]) != 1 || vecmax(factors[,2]) != 1,
-      error(Str("Prym Frobenius factors at ", p)));
+      error(Str("Prym Frobenius factors at ratio ", c, " and prime ", p)));
     if(Vec(select(n -> n > 0, apply(poliscyclo, ratio_factors[,1]))) != [1],
-      error(Str("Prym Frobenius eigenvalue ratios at ", p)));
-    print("5: Prym at ", p, " has geometric Frobenius factor degrees ",
-          vecsort(Vec(apply(poldegree, factors[,1]))));
+      error(Str("Prym Frobenius eigenvalue ratios at ratio ", c, " and prime ", p)));
+    print(c, ": Prym at ", p, " has geometric Frobenius factor degrees ", data[5]);
   );
+  for(i=1,#ratios,
+    my(c = ratios[i], found = 0);
+    for(j=1,#length_seven_prym_traces,
+      my(data = length_seven_prym_traces[j], p = data[1]);
+      my(candidate = Mod(c,p), representative = Mod(data[3]/data[2],p));
+      if(data[5]==[18] && (candidate==representative || candidate==-representative
+          || candidate*representative==1 || candidate*representative==-1),
+        found = p; break;
+      );
+    );
+    if(!found, error(Str("no geometrically simple Prym reduction at ratio ", c)));
+  );
+  print("Geometrically simple Pryms for all 22 ratios");
 }

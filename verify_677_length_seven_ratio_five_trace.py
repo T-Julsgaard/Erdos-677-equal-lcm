@@ -1,6 +1,9 @@
-"""Recover the ratio-five quotient's point counts using Harvey's trace formula."""
+"""Recover point counts for the length-seven quotient and Prym reductions."""
 
+from fractions import Fraction
+from json import loads
 from math import comb
+from pathlib import Path
 
 from flint import nmod_mat, nmod_poly
 
@@ -88,14 +91,14 @@ def jacobian_order(prime, counts):
     return sum(frobenius_coefficients(prime, power_sums))
 
 
-def prym_frobenius(prime):
+def prym_frobenius(prime, ratio=5):
     """Recover the degree-eighteen Frobenius polynomial of the Prym."""
-    assert good_model(prime, 5)
+    assert good_model(prime, ratio)
     precision = 6
     modulus = prime**precision
     assert modulus**2 > 36**2*prime**9
     power_sums = []
-    for r, trace in enumerate(traces(prime, precision, extensions=9, odd=True), 1):
+    for r, trace in enumerate(traces(prime, precision, extensions=9, odd=True, ratio=ratio), 1):
         q = prime**r
         # The septic has thirteen points with xy=0, the quotient seven.
         # Their rational cusps have matching counts at every extension.
@@ -119,3 +122,11 @@ if __name__ == "__main__":
         if ell == 2:
             assert pow(nmod_poly([0, 1], ell), 13, polynomial) == 1
         print(f"p={prime}, ell={ell}: Frobenius is irreducible on J[{ell}]")
+    data = Path(__file__).with_name("length_seven_frobenius_data.gp").read_text(encoding="utf-8")
+    profiles = loads(data.partition("length_seven_prym_traces = ")[2].split(";", 1)[0])
+    assert len(profiles) == 6
+    for prime, a, b, expected, degrees in profiles:
+        ratio = Fraction(b, a)
+        power_sums, coefficients = prym_frobenius(prime, ratio)
+        assert power_sums == expected and sum(degrees) == 18
+        print(f"c={ratio}, p={prime}: Prym traces {power_sums}, order {sum(coefficients)}")
