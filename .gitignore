@@ -1,1 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Local scratch, including tmp/ under src/verification for lattice matrices
 tmp/

@@ -1,0 +1,88 @@
+Continue researching Erdős Problem #677 until it is solved. Monitor the
+five-hour Codex usage window. At 95% used, verify and commit the current
+checkpoint and update this handoff for the next agent.
+
+Work in C:\Users\T_J\Documents\GitHub\Erdos and follow AGENTS.md. Keep
+unrelated changes intact. Make local commits with the Codex co-author
+trailer after verification. The user handles pushing.
+
+The full problem remains open. Disjoint collisions at lengths up to four
+are known to be impossible. Commit 6af786b rules out length six. At
+length five, commits 59dc741 and 79c2141 rule out product ratios 4/3 and
+3 respectively. The five remaining
+length-five ratios are 2, 4, 6, 12, and 3/2. The general case for lengths
+seven and higher remains unresolved.
+
+Start with RESEARCH.md. It records the prime-power graph restrictions at
+lengths five, seven, and eight and the reduction from each length-five
+ratio to a genus-two curve. The 4/3 sextic has a split cubic factorization.
+The surviving elliptic cover has rank four and four independent points
+generating an odd-index subgroup, certified in 9d13985. The dyadic
+Chabauty calculation exhausts the two possible rational-coordinate disks.
+Their only integral lift yields starts 14 and 15, which overlap.
+
+Replay the exclusion from problems/677-equal-lcm with PARI/GP:
+
+  gp -q ratio_four_thirds/verify_677_cover_local_descent.gp ratio_four_thirds/verify_677_cover_dyadic_halves.gp ratio_four_thirds/verify_677_cover_rank.gp ratio_four_thirds/verify_677_cover_chabauty.gp
+
+The final message should confirm that length-five disjoint collisions
+cannot have product ratio 4/3. The four scripts were checked locally with
+PARI/GP 2.19.1 via its official WebAssembly build. The JS and WASM files
+were cached at C:\Users\T_J\AppData\Local\Temp\erdos-677-pari-e8cf82d9608f4a3a807206f3d6b64c8c.
+
+The ratios 2, 3, 4, 6, 12, and 3/2 have Jacobian ranks 4, 4, 5, 6, 6,
+and 5 respectively (c445de8). The first descent images for collisions
+are restricted by e21e1c4. These rank and collision certificates provide
+bases and residue masks for each ratio.
+
+The ratio-three proof restricts the coefficients to (0,0,odd,arbitrary)
+modulo four at 3, and restricts t to eleven dyadic disks on each sign
+branch at 2. All 88 necessary differences fail four-divisibility over
+Q2(zeta_12). The code finds one certified half of each difference. Its
+Kummer class lies outside the image of local 2-torsion, so none of the
+halves can be a double. Reproduce the complete exclusion with:
+
+  gp -q genus_two_ranks/verify_677_genus2_ranks.gp genus_two_ranks/verify_677_genus2_collision_classes.gp ratio_three/verify_677_ratio_three_local.gp ratio_three/verify_677_ratio_three_dyadic.gp
+
+Next, adapt the local modulo-four method to the five open ratios. Start
+with the defect residues and the masks in RESEARCH.md. At ratio 4 the
+allowed masks are 2, 4, and 13. The centered product-equation search
+found no pair of nonnegative starts through earlier start 10^50. Ratio 2
+has a genuine overlap at starts 4 and 5, so a sieve may leave that point
+and require a separate isolation argument. The rank-four ratio 2 also
+meets the affine quadratic Chabauty finiteness criterion on the
+punctured genus-two model given by X^2, XY, Y^2. The Coleman functions
+and their zeros still need to be computed. The quartic complement to a
+pair of roots over a degree-15 field is another descent route.
+
+For ratio 4, the defect residues force t=2 mod 4 and t a 3-adic unit.
+With f the ratio-four sextic, the dyadic polynomial
+(f(2+4u)-16)/128 is integral. This gives the smooth chart b+2b^2 equal
+to that polynomial on the sign branch z=4(1+4b). At 3 the polynomials
+f(1+3u)/9, f(1+9u)/81, and f(-1+3u)/9 reduce respectively to u^2,
+1+u^2, and 1-u^2. Start from these charts when computing the local
+modulo-four images. The polynomial identities have been checked in GP.
+
+For higher lengths, read the prime-power graph and transport sections of
+RESEARCH.md together. For lengths 5 through 12, the maximal prime powers
+of a hypothetical collision need at least k+1 distinct shifts, with at
+least three distinct prime bases on shift zero. An all-pairs prime-power
+link certificate covering the remaining length-nine cases is outstanding.
+
+The perfect-power argument rules out ratio eight at length nine and four
+ratios at length ten. More generally, if a ratio is an e-th power with
+e > 1 dividing the length, the polynomial part of the fractional power
+of the block product reduces the case to an exact finite search. The
+verifier checks all such ratios through length thirty by default:
+
+  python -B supplementary/verify_677_power_ratios.py
+
+The transport constants and cubic norm coefficient check passed via
+python -B supplementary/verify_677_transport.py. The centered search was also rerun for
+lengths 5 through 9 with no collision through earlier start 10^370.
+From the problem directory in PowerShell, replay that search with:
+
+  python -B search_677_centered.py --max-start ('1' + '0' * 370) --max-length 9
+
+The upstream catalogue currently classifies #677 as falsifiable.
+https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml#L11742-L11758

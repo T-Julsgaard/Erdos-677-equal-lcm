@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper as below."
-title: "Disjoint blocks of five or six consecutive integers have distinct least common multiples: paper, code and certificates"
+title: "Erdős Problem 677, equal least common multiples: paper, code and certificates for lengths five and six"
 authors:
   - family-names: Julsgaard
     given-names: Thomas
     orcid: "https://orcid.org/0009-0002-2074-6320"
+repository-code: "https://github.com/T-Julsgaard/Erdos-677-equal-lcm"
 license:
   - CC-BY-4.0
   - MIT
