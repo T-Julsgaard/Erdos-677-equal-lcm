@@ -85,7 +85,7 @@ python -B length_seven_curves/verify_677_length_seven_arbitrary_contact.py
 
 ## Lean
 
-The [Lean reductions](src/lean/README.md) reduce the length-five and length-six cases to explicit curve equations for the Left to Solve proof tree. Lean checks that these equations imply the original statements. It does not check the curve arithmetic that excludes their solutions. That arithmetic needs elliptic and genus-two machinery that Mathlib does not yet have, and the verifiers above certify it instead.
+The [Lean reductions](src/lean/README.md) reduce the length-five and length-six cases to explicit curve equations for the Left to Solve proof tree. They are submitted as [length five](https://github.com/lefttosolve2/open-math-agents/pull/162152) and [length six](https://github.com/lefttosolve2/open-math-agents/pull/162178). Lean checks that these equations imply the original statements. It does not check the curve arithmetic that excludes their solutions. That arithmetic needs elliptic and genus-two machinery that Mathlib does not yet have, and the verifiers above certify it instead.
 
 ## Citation and licence
 

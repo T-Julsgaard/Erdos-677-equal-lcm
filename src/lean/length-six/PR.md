@@ -1,6 +1,6 @@
 # Pull request draft: length six
 
-Not submitted yet. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H2.R2.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H2` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
+Submitted on 30 November 2026 as [lefttosolve2/open-math-agents#162178](https://github.com/lefttosolve2/open-math-agents/pull/162178), numbered R2 because another reduction of the same step was open as R1 (#124694). The filed description also links the paper and the length-six commit and summarizes the barrier at length seven. The original instructions follow. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H2.R2.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H2` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
 
 **Title**
 

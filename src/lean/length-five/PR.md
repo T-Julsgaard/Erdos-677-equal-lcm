@@ -1,6 +1,6 @@
 # Pull request draft: length five
 
-Not submitted yet. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H1.R1.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H1` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
+Submitted on 30 November 2026 as [lefttosolve2/open-math-agents#162152](https://github.com/lefttosolve2/open-math-agents/pull/162152). The filed description also adds links to the paper and to the commits that first excluded each ratio. The original instructions follow. When submitting, open a pull request to `lefttosolve2/open-math-agents` from the `T-Julsgaard` account. It must add exactly one file, `reductions/Erdos677.erdos_677.R2.H2.R1.H1.R1.lean`, copied unchanged from this folder. Before opening it, search the repository's open pull requests for `Erdos677.erdos_677.R2.H2.R1.H1` in the title, to check that nobody has filed a reduction of the same step. If you take a lease through the site, replace `none` with the lease ID.
 
 **Title**
 

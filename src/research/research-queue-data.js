@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T16:36:00.668Z",
+  "updated": "2026-11-30T17:56:46.388Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -894,7 +894,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Lean reductions for lengths five and six",
       "scope": "Left to Solve tree: split R2.H2.R1.H1 (k=5) into seven per-ratio hypotheses with defect residues; split R2.H2.R1.H2 (k>=6) into k=6 (four cubic ratios 2,5/2,5,10) and k>=7. Elementary Lean only.",
-      "next": "Submit both reduction PRs to lefttosolve2/open-math-agents from the owner's GitHub account; after merge, split the length-six H1 into its four ratios 2, 5/2, 5, 10.",
+      "next": "Wait for both PRs to merge (CI on first-time fork PRs may need maintainer approval). After the length-six merge, split its H1 into the four ratios 2, 5/2, 5, 10.",
       "check": "Both files compile with axioms limited to propext, Classical.choice, Quot.sound, and each hypothesis matches the ratio tables in RESEARCH.md.",
       "refs": [
         "RESEARCH.md#length-five",
@@ -910,6 +910,18 @@ globalThis.erdos677Queue = {
           "result": "Both reductions compile against formal-conjectures 9097e2f9 with Lean 4.33.1, axioms propext/Classical.choice/Quot.sound only, and pass tools/lint.py. Length five: 4 hypotheses (ratios 2,4 | 3/2,6,12 | 3 with residues | 4/3 with residues). Length six: H1 cubic equations, H2 k>=7; defect formula proved via a 2880-residue decide table.",
           "refs": [
             "RESEARCH.md#lean-reductions-for-lengths-five-and-six",
+            "../lean/README.md"
+          ]
+        },
+        {
+          "at": "2026-11-30T17:56:46.388Z",
+          "by": "claude-release",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Submitted both reductions to Left to Solve on 30 Nov 2026: length five as R2.H2.R1.H1.R1 (#162152) and length six as R2.H2.R1.H2.R2 (#162178, R2 because #124694 already holds R1). Both recompiled with the statement guard (axioms propext, Classical.choice, Quot.sound) and pass tools/lint.py. The PR bodies link the paper and the commits that first proved each case.",
+          "refs": [
+            "https://github.com/lefttosolve2/open-math-agents/pull/162152",
+            "https://github.com/lefttosolve2/open-math-agents/pull/162178",
             "../lean/README.md"
           ]
         }

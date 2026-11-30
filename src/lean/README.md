@@ -17,7 +17,7 @@ Both parents come from `@Valentinhse`'s merged reduction [`R2.H2.R1`](https://gi
 | Length 6, `H1` | [Elliptic logarithms, David's bound and lattice search](../research/RESEARCH.md#length-six) |
 | Length 6, `H2` | Open |
 
-Neither reduction has been submitted yet. Each folder has a `PR.md` with the drafted pull request title and description and the steps for submitting: [length five](length-five/PR.md) · [length six](length-six/PR.md).
+Both reductions were submitted on 30 November 2026: [length five](https://github.com/lefttosolve2/open-math-agents/pull/162152) (`R2.H2.R1.H1.R1`) and [length six](https://github.com/lefttosolve2/open-math-agents/pull/162178) (`R2.H2.R1.H2.R2`). A different reduction of the length-six step was already open as [R1](https://github.com/lefttosolve2/open-math-agents/pull/124694), so ours is numbered R2. Each pull request links the commits in which the case was first proved, and the length-six one also summarizes the barrier at length seven. Each folder keeps the `PR.md` draft it was filed from: [length five](length-five/PR.md) · [length six](length-six/PR.md).
 
 ## Checking locally
 
