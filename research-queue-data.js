@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T15:59:35.957Z",
+  "updated": "2026-11-30T16:07:12.384Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Families with real multiplication and residue degree at least two above 2 and 3 (e.g. Q(sqrt5)) remain open; a cutoff still needs a Mordell-Weil basis or an effective exponent below 14/5.",
+      "next": "A cutoff still needs a provable finite-index Mordell-Weil subgroup with a rank upper bound, or an effective exponent below 14/5 for (b/a)^(2/7).",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1157,6 +1157,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#families-with-residue-fields-of-order-two-or-three-at-all-22-ratios",
             "verify_677_length_seven_elliptic_families.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T16:07:12.384Z",
+          "by": "claude-k7-rank6",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At all 22 ratios the genus-six quotient Jacobian has rank at least 6, by six independent formal images of grid classes modulo p^2 at p in {11,13,17}; classical Chabauty-Coleman fails at every ratio.",
+          "refs": [
+            "RESEARCH.md#rank-at-least-the-genus-at-all-22-ratios",
+            "verify_677_length_seven_rank_six.py"
           ]
         }
       ]
