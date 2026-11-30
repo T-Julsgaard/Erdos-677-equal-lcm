@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T07:31:28.991Z",
+  "updated": "2026-11-30T07:41:00.102Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Seek an obstruction specific to the length-seven defect residues. Analyze evaluations of norm or Brauer classes from the residual quadratic of the trigonal map over a cusp, including checks at the origin and poles before using reciprocity.",
+      "next": "Check whether any ratio has a smaller positive-genus target from the septic beyond the known quotient. Certify geometric simplicity of each nine-dimensional Prym via its exact Frobenius traces.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1034,6 +1034,17 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#the-full-2-adic-image-at-ratio-five",
             "RESEARCH.md#cusp-fibers-of-the-2-power-division-covers-at-ratio-five",
             "verify_677_length_seven_ratio_five_division.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T07:41:00.101Z",
+          "by": "codex-k7-reciprocity",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "For all 22 ratios the cusp discriminant norm is nonsquare. A two-torsion Brauer class from the trigonal base that is unramified on the affine quotient is constant, and supported branch-and-cusp classes on the septic pull back to constants. The normalized cusp Hilbert symbols, jointly with the ratio-five branch symbol, admit every admissible defect class by exact sign-switch witnesses.",
+          "refs": [
+            "RESEARCH.md#reciprocity-for-the-residual-cusp-quadratics",
+            "verify_677_length_seven_reciprocity.gp"
           ]
         }
       ]
