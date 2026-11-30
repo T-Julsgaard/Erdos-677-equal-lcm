@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper,oneside]{article}
 \usepackage{research-paper}
 \usepackage{booktabs}
+\usepackage{array}
 
 \title{Disjoint blocks of five or six consecutive integers have distinct
 least common multiples}
@@ -39,13 +40,15 @@ elliptic Chabauty at \(2\) on a cover of rank four over a sextic field.
 For the remaining five ratios, Vogler's explicit lower bound for linear
 forms in abelian logarithms gives an upper bound on the solutions,
 which lattice reduction lowers into the range of an exact
-continued-fraction search. Length seven remains open. There we exclude
-all earlier starts \(n\leq2^{134217728}\), and we reduce each of the
-\(22\) ratios to an effective irrationality measure for
+continued-fraction search. We could not settle length seven, and we
+describe the barrier there so that later work can start from it. We
+exclude all earlier starts \(n\leq2^{134217728}\) and reduce each of
+the \(22\) ratios to an effective irrationality measure for
 \((b/a)^{2/7}\) with exponent below \(14/5\), an exponent that no
-rational function on the curve improves. We also record why the
-methods used for lengths five and six do not yet apply there. The
-computations are certified and published with the paper.
+rational function on the curve improves. We also show why the methods
+used at lengths five and six, and the classical forms of Chabauty's
+method, Runge's method and arguments with units, do not apply there.
+The computations are certified and published with the paper.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -82,8 +85,10 @@ Overlapping blocks can share a least common multiple. For example
 \(m\geq n+k\) is therefore needed, and several of these overlaps
 appear below as the only solutions of the equations we study.
 
-The question remains open at length seven, and Section~\ref{sec:seven}
-gives partial results there. We prove that there are no integers
+We could not settle length seven. Section~\ref{sec:seven} records how
+far the methods reach there and why each of them stops, and
+Section~\ref{sec:barrier7} summarizes this barrier together with the
+inputs that would break it. We prove that there are no integers
 \(0\leq n\leq2^{134217728}\) and \(m\geq n+7\) with
 \(M_7(m)=M_7(n)\) (Theorem~\ref{thm:search7}). For each of the \(22\)
 possible ratios \(b/a\), an effective irrationality measure for
@@ -162,7 +167,7 @@ We use a different argument for each kind of ratio.
   determines the points.
 \end{itemize}
 Section~\ref{sec:proof} assembles the proof,
-Section~\ref{sec:seven} treats length seven, and
+Section~\ref{sec:seven} describes the barrier at length seven, and
 Appendix~\ref{app:verification} lists the commands that verify each
 computation.
 
@@ -1225,12 +1230,15 @@ ratio at every fixed length, since the integral points of the affine
 curves are close to a real cusp. The obstacle at larger lengths is
 the growth of the genus and of the ranks, which makes the explicit
 constants and the lattice computations much larger.
-Section~\ref{sec:seven} describes what is known at length seven.
+Section~\ref{sec:seven} shows that at length seven the obstacle is
+more than size: several of the inputs these methods need are missing.
 
-\section{Partial results at length seven}\label{sec:seven}
+\section{The barrier at length seven}\label{sec:seven}
 
-The question remains open at length seven. This section records what
-the methods above give there: an exact exclusion of all earlier starts
+We could not settle length seven. This section records what the
+methods above give there and, as precisely as we can, why each of them
+stops short of a proof, so that later work need not rediscover these
+obstructions. We prove an exact exclusion of all earlier starts
 up to a very large bound (Theorem~\ref{thm:search7}), a reduction of
 each ratio to an effective irrationality measure
 (Corollary~\ref{cor:measure7}) together with a proof that no rational
@@ -1238,6 +1246,8 @@ function on the curve gives a better exponent
 (Theorem~\ref{thm:contact7}), and the obstructions met by the other
 arguments (Proposition~\ref{prop:obstructions7}). None of these
 results excludes collisions with \(n>2^{134217728}\).
+Section~\ref{sec:barrier7} collects the obstructions method by method
+and lists the inputs that would complete the proof.
 
 \subsection{Defects and the curves}
 
@@ -1611,6 +1621,113 @@ effective approach through modularity \cite{alpoge} cannot use
 elliptic families. Families of \(\mathrm{GL}_2\)-type whose coefficient
 field has residue degree at least two at every prime above \(2\) and
 \(3\), such as \(E=\Q(\sqrt5)\), are not excluded.
+
+\subsection{Summary of the barrier}\label{sec:barrier7}
+
+Table~\ref{tab:barrier7} lists each method we used or tried, what it
+needs, and what stops it at length seven. Two features of the curves
+account for most of the table. First, the Jacobians of
+\(\mathcal C_{b/a}\) and \(\mathcal D_{b/a}\) split only into the
+geometrically simple factors \(J_{b/a}\) and \(A_{b/a}\) of dimensions
+six and nine, with full \(2\)-adic image. So the curves have no map to
+an elliptic curve, even over \(\overline\Q\), and the descents at
+length five have no small field to work over. Second, the ranks are at
+least the genus, so every method that needs a small rank or a provably
+complete Mordell--Weil group fails until a rank upper bound is known.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The methods of this paper and others at length seven.}
+\label{tab:barrier7}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}
+  >{\raggedright\arraybackslash}p{4.3cm}
+  >{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+Method & What it needs & What stops it at length seven\\
+\midrule
+Exact search (Section~\ref{sec:search}) & An explicit upper bound
+  for \(n\). & Excludes \(n\leq2^{134217728}\)
+  (Theorem~\ref{thm:search7}). No method below supplies an upper
+  bound, so the search alone cannot finish.\\
+Elliptic logarithms (length six) & An elliptic curve carrying the
+  solutions. & None exists: the Jacobian factors are geometrically
+  simple of dimensions six and nine
+  (Proposition~\ref{prop:curves7}(c)).\\
+Descent classes and local tests (ratio \(3\)) & Generators of
+  \(J(\Q)\) up to odd index, hence a rank upper bound. & The rank is
+  at least six (at least eleven at ratio \(5\)) and no upper bound is
+  known. A \(2\)-descent works over étale algebras of degree \(4095\)
+  or \(2016\) (Proposition~\ref{prop:obstructions7}(c)).\\
+Elliptic Chabauty on a cover (ratio \(4/3\)) & A factorization of the
+  \(2\)-torsion field giving elliptic covers of small rank. & The
+  \(2\)-adic image is all of \(\operatorname{GSp}_{12}(\Z_2)\), so
+  there is no such factorization, and no elliptic quotient.\\
+Abelian logarithms (ratios \(2,3/2,4,6,12\)) & A certified
+  finite-index subgroup of \(J(\Q)\) with its rank, and height and
+  period bounds. & Closeness to the real cusp carries over, but the
+  rank upper bound is missing. In genus six the constants and the
+  lattice dimension would also be much larger.\\
+Chabauty--Coleman & Rank below the genus. & The rank is at least the
+  genus on \(\mathcal D_{b/a}\) and on \(\mathcal C_{b/a}\) at every
+  ratio (Proposition~\ref{prop:obstructions7}(a)).\\
+Affine linear and quadratic Chabauty \cite{llm} & The rank conditions
+  of \cite[Remark~1.4]{llm}. & Violated at ratio \(5\)
+  (Proposition~\ref{prop:obstructions7}(b)). Not checked at the other
+  ratios, where the rank is not known.\\
+Units & A nonconstant unit on the affine curve. & There is none, even
+  over \(\overline\Q\) (Proposition~\ref{prop:obstructions7}(d)).\\
+Runge's method \cite{levin} & A cover with at least two closed points
+  at infinity through which the collisions factor. & Abelian
+  two-power covers have one closed point at infinity
+  (Proposition~\ref{prop:obstructions7}(e)). The ratio-five
+  three-division cover has two, but covers one class in at least
+  \(3^9\) and has genus \(14\cdot3^{18}+1\).\\
+Modularity \cite{alpoge} & A non-isotrivial family of
+  \(\mathrm{GL}_2\)-type over the affine curve. & Excluded for
+  elliptic families and for coefficient fields with a prime of residue
+  field \(\F_2\) or \(\F_3\)
+  (Proposition~\ref{prop:obstructions7}(f)). Fields such as
+  \(\Q(\sqrt5)\) remain open.\\
+Diophantine approximation (Lemma~\ref{lem:pell7}) & An effective
+  irrationality measure for \((b/a)^{2/7}\) with exponent below
+  \(14/5\). & No rational function on the curve gives one
+  (Theorem~\ref{thm:contact7}). The best effective exponent we found
+  is about \(3.74\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What would break the barrier.}
+Any one of the following inputs, for each of the \(22\) ratios, would
+settle length seven, provided the resulting bound on \(n\) lies within
+reach of the search of Section~\ref{sec:search} or can be lowered
+there by lattice reduction.
+\begin{enumerate}
+\item[(i)] An effective irrationality measure for \((b/a)^{2/7}\) with
+  exponent below \(14/5\) (Corollary~\ref{cor:measure7}). Liouville's
+  bound gives exponent seven. By Theorem~\ref{thm:contact7} a better
+  exponent cannot come from evaluating a rational function on the
+  septic at a collision and using only the sizes of the shared prime
+  powers. It needs an input about the number \((b/a)^{2/7}\) itself,
+  such as a sharper hypergeometric or Padé construction than those
+  of \cite{voutier}.
+\item[(ii)] A certified upper bound for
+  \(\operatorname{rank}J_{b/a}(\Q)\), a subgroup of that rank with a
+  bound on its index, and the height and period estimates in genus six
+  needed to run the argument of Section~\ref{sec:arch}. The lower
+  bounds of Proposition~\ref{prop:obstructions7}(a),~(b) give
+  candidate generators from the grid points.
+\item[(iii)] A cover of the affine quotient with at least two closed
+  points at infinity, through which every collision factors, of a size
+  that permits Runge's method in practice.
+\item[(iv)] A non-isotrivial family of \(\mathrm{GL}_2\)-type over the
+  affine curve with a coefficient field such as \(\Q(\sqrt5)\), as
+  required by the method of \cite{alpoge}.
+\end{enumerate}
+Extending the search of Theorem~\ref{thm:search7} further is a matter
+of computing power, but without one of these inputs no finite search
+completes the proof.
 
 \subsection*{Data and code availability}
 
