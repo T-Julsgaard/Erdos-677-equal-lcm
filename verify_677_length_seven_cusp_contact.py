@@ -11,28 +11,28 @@ RATIOS = sorted({Fraction(2)**i * Fraction(3)**j * Fraction(5)**k
 RATIOS = [ratio for ratio in RATIOS if ratio > 1]
 
 
-def series_product(left, right, modulus):
-    zero = nmod_poly([], PRIME)
+def series_product(left, right, modulus, prime):
+    zero = nmod_poly([], prime)
     return [sum((left[i]*right[j-i] for i in range(j+1)), zero) % modulus
             for j in range(len(left))]
 
 
-def series_powers(series, modulus):
-    one = nmod_poly([1], PRIME)
-    zero = nmod_poly([], PRIME)
+def series_powers(series, modulus, prime):
+    one = nmod_poly([1], prime)
+    zero = nmod_poly([], prime)
     powers = [[one]+[zero]*(len(series)-1)]
     for _ in range(7):
-        powers.append(series_product(powers[-1], series, modulus))
+        powers.append(series_product(powers[-1], series, modulus, prime))
     return powers
 
 
-def cusp_powers(ratio, order):
+def cusp_powers(ratio, order, prime=PRIME):
     """Expand powers of t=Y/X in s=1/X^2, starting at alpha."""
-    c = ratio.numerator * pow(ratio.denominator, -1, PRIME) % PRIME
-    modulus = nmod_poly([-c, 0, 0, 0, 0, 0, 0, 1], PRIME)
-    alpha = nmod_poly([0, 1], PRIME)
-    inverse_derivative = pow(7*c, -1, PRIME)*alpha
-    t = [alpha] + [nmod_poly([], PRIME) for _ in range(order-1)]
+    c = ratio.numerator * pow(ratio.denominator, -1, prime) % prime
+    modulus = nmod_poly([-c, 0, 0, 0, 0, 0, 0, 1], prime)
+    alpha = nmod_poly([0, 1], prime)
+    inverse_derivative = pow(7*c, -1, prime)*alpha
+    t = [alpha] + [nmod_poly([], prime) for _ in range(order-1)]
 
     def residual(powers, index):
         value = powers[7][index]
@@ -44,9 +44,9 @@ def cusp_powers(ratio, order):
         return value
 
     for index in range(1, order):
-        powers = series_powers(t[:index+1], modulus)
+        powers = series_powers(t[:index+1], modulus, prime)
         t[index] = -inverse_derivative*residual(powers, index) % modulus
-    powers = series_powers(t, modulus)
+    powers = series_powers(t, modulus, prime)
     assert all(not residual(powers, index) for index in range(order))
     return modulus, powers
 

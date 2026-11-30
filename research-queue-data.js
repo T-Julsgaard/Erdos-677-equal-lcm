@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T13:24:47.869Z",
+  "updated": "2026-11-30T13:42:15.157Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1199,6 +1199,32 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#obstruction-to-rational-kummer-covers-at-length-seven",
             "RESEARCH.md#rational-galois-covers-of-the-affine-quotients",
             "verify_677_length_seven_covers.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-arbitrary-cusp-contact",
+      "state": "closed",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · contact with arbitrary cusp values",
+      "scope": "Classify the rational maps with contact exponent above 14/5 when the cusp value ranges over the full degree-seven cusp field, including values outside the fractional-linear transforms of seventh-root powers.",
+      "next": "Normalize a nonrational cusp value by affine scaling at a good prime, then determine when the exact interpolation rank can fall below the Riemann–Roch threshold.",
+      "check": "An exact stronger approximation and an effective measure for its cusp value, or an exhaustive upper bound in the tested degree and order range.",
+      "refs": [
+        "RESEARCH.md#exact-contact-bound-for-seventh-root-cusp-values"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T13:42:15.156Z",
+          "by": "codex-k7-general-contact",
+          "origin": "internal",
+          "outcome": "proved",
+          "result": "For all 22 ratios the sharp bound 7T/N <= 14/5 holds for every rational function, with arbitrary poles and cusp values. Normalizing cusp values at good reduction leaves 209,160 tuples and six rank systems per tuple. The only four exceptional systems force reduced map degree greater than the proposed degree.",
+          "refs": [
+            "RESEARCH.md#the-sharp-contact-bound-for-arbitrary-cusp-values",
+            "verify_677_length_seven_arbitrary_contact.py"
           ]
         }
       ]
