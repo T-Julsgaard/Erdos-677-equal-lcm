@@ -17,19 +17,19 @@ The [paper](src/paper/julsgaard-erdos677.pdf) ([LaTeX source](src/paper/julsgaar
 
 ## Timeline
 
-These are the commits in which each result first appeared. The dates are git commit times (CET); GitHub's activity log for this repository records when each commit was pushed. Software Heritage archived the full history, including every commit below, on 30 November 2026 at 19:08 UTC, as snapshot [`swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5`](https://archive.softwareheritage.org/swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5;origin=https://github.com/T-Julsgaard/Erdos-677-equal-lcm). Each commit can also be looked up there by its hash, for example `swh:1:rev:6af786b19d1deaa5d3b270e7dac40bb32e047e3c` for the length-six proof.
+These are the commits in which each result first appeared. The dates are git commit times (CET); GitHub's activity log for this repository records when each commit was pushed. The repository was called `Erdos-677-equal-lcm` until 30 November 2026, and links under that name redirect here. Software Heritage archived the full history under the former name, including every commit below, on 30 November 2026 at 19:08 UTC, as snapshot [`swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5`](https://archive.softwareheritage.org/swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5;origin=https://github.com/T-Julsgaard/Erdos-677-equal-lcm). Each commit can also be looked up there by its hash, for example `swh:1:rev:6af786b19d1deaa5d3b270e7dac40bb32e047e3c` for the length-six proof.
 
 | Result | Commit | Date |
 | --- | --- | --- |
-| Length six proved | [`6af786b`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/6af786b19d1deaa5d3b270e7dac40bb32e047e3c) | 27 Nov 2026, 22:12 |
-| Length five, ratio 4/3 excluded | [`59dc741`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/59dc7415f7ecc7495b08d09d399779b525332be7) | 28 Nov 2026, 16:15 |
-| Length five, ratio 3 excluded | [`79c2141`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/79c21411fa0747e204b70420f9484e6a471f450e) | 28 Nov 2026, 17:23 |
-| Length five, ratio 4 excluded | [`69032fa`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/69032fa3bd46fac65d7de2ac43fbbc3c1f5dd7f9) | 29 Nov 2026, 20:35 |
-| Length five, ratio 12 excluded | [`e591251`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/e59125190d7829ad9d116fda984245e90445b695) | 29 Nov 2026, 20:58 |
-| Length five, ratio 3/2 excluded | [`f52ae1d`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/f52ae1d323e59922008032bc81bbf158dc126058) | 29 Nov 2026, 21:12 |
-| Length five, ratio 6 excluded | [`6ca5738`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/6ca5738145f81b2ec8d6b58adb4c1e75d52f02a9) | 29 Nov 2026, 21:24 |
-| Length five complete (ratio 2) | [`fdebb20`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/fdebb202615a90368aa8526f85cef346e65cda7b) | 29 Nov 2026, 21:34 |
-| Paper on lengths five and six | [`2426d16`](https://github.com/T-Julsgaard/Erdos-677-equal-lcm/commit/2426d16538ed15a28fdb47ec316c0b628d54693c) | 30 Nov 2026, 01:10 |
+| Length six proved | [`6af786b`](https://github.com/T-Julsgaard/Erdos677/commit/6af786b19d1deaa5d3b270e7dac40bb32e047e3c) | 27 Nov 2026, 22:12 |
+| Length five, ratio 4/3 excluded | [`59dc741`](https://github.com/T-Julsgaard/Erdos677/commit/59dc7415f7ecc7495b08d09d399779b525332be7) | 28 Nov 2026, 16:15 |
+| Length five, ratio 3 excluded | [`79c2141`](https://github.com/T-Julsgaard/Erdos677/commit/79c21411fa0747e204b70420f9484e6a471f450e) | 28 Nov 2026, 17:23 |
+| Length five, ratio 4 excluded | [`69032fa`](https://github.com/T-Julsgaard/Erdos677/commit/69032fa3bd46fac65d7de2ac43fbbc3c1f5dd7f9) | 29 Nov 2026, 20:35 |
+| Length five, ratio 12 excluded | [`e591251`](https://github.com/T-Julsgaard/Erdos677/commit/e59125190d7829ad9d116fda984245e90445b695) | 29 Nov 2026, 20:58 |
+| Length five, ratio 3/2 excluded | [`f52ae1d`](https://github.com/T-Julsgaard/Erdos677/commit/f52ae1d323e59922008032bc81bbf158dc126058) | 29 Nov 2026, 21:12 |
+| Length five, ratio 6 excluded | [`6ca5738`](https://github.com/T-Julsgaard/Erdos677/commit/6ca5738145f81b2ec8d6b58adb4c1e75d52f02a9) | 29 Nov 2026, 21:24 |
+| Length five complete (ratio 2) | [`fdebb20`](https://github.com/T-Julsgaard/Erdos677/commit/fdebb202615a90368aa8526f85cef346e65cda7b) | 29 Nov 2026, 21:34 |
+| Paper on lengths five and six | [`2426d16`](https://github.com/T-Julsgaard/Erdos677/commit/2426d16538ed15a28fdb47ec316c0b628d54693c) | 30 Nov 2026, 01:10 |
 
 The repository began as a combined repository for several Erdős problems, so its earliest commits concern Problem #45. That work now lives in its own repository. The history has been kept unchanged so that the commits above remain verifiable.
 
