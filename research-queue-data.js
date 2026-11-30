@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T01:51:19.100Z",
+  "updated": "2026-11-30T02:12:07.608Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1012,6 +1012,33 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#the-ratio-five-prym-and-the-septic-jacobian",
             "verify_677_length_seven_ratio_five_prym.py",
             "verify_677_length_seven_curves.gp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-monomial-runge",
+      "state": "closed",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 7 · Runge identities from edge-divisible linear forms",
+      "scope": "Seek monomials in X+i, Y+j, d+delta and S+sigma whose limit is approached faster than their reduced height grows, to force an exact relation beyond an effective start.",
+      "next": "Search the exponent lattice for height below the vanishing order.",
+      "check": "A monomial with h<T for rational limit or 7h<T for irrational limit, or evidence that none exists.",
+      "refs": [
+        "RESEARCH.md#monomials-in-the-edge-divisible-linear-forms"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T02:12:07.607Z",
+          "by": "claude-k7-runge",
+          "origin": "internal",
+          "outcome": "dead-end",
+          "result": "LLL searches at ratios 5, 6/5 and 60 found rational-limit heights h=T for T=2,3,4, attained by one-variable functions, and best irrational quotient T/h=14/5 from the Pell approximation dS/(Y^2-4). No Runge contradiction appears within the search. Calegari-Dimitrov-Tang give no effective measure below 14/5 for seventh roots.",
+          "refs": [
+            "RESEARCH.md#monomials-in-the-edge-divisible-linear-forms",
+            "search_677_length_seven_monomials.py",
+            "https://arxiv.org/abs/2510.04156"
           ]
         }
       ]
