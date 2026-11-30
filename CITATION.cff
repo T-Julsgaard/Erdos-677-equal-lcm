@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper as below."
+title: "Disjoint blocks of five or six consecutive integers have distinct least common multiples: paper, code and certificates"
+authors:
+  - family-names: Julsgaard
+    given-names: Thomas
+    orcid: "https://orcid.org/0009-0002-2074-6320"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "Erdős problems"
+  - "least common multiple"
+  - "consecutive integers"
+  - "integral points"
+  - "linear forms in logarithms"
+preferred-citation:
+  type: unpublished
+  title: "Disjoint blocks of five or six consecutive integers have distinct least common multiples"
+  authors:
+    - family-names: Julsgaard
+      given-names: Thomas
+      orcid: "https://orcid.org/0009-0002-2074-6320"
+  year: 2026
+  notes: "Preprint."
