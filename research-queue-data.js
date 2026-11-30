@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T13:57:38.761Z",
+  "updated": "2026-11-30T14:08:02.075Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1237,6 +1237,32 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#the-sharp-contact-bound-for-arbitrary-cusp-values",
             "verify_677_length_seven_arbitrary_contact.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-edge-reciprocity",
+      "state": "closed",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · quadratic reciprocity between shared factors",
+      "scope": "Use Jacobi symbols of the pairwise coprime factors attached to the 49 position pairs, with row and column congruences and the small-prime defect conditions.",
+      "next": "The tested character equations are exhausted. Seek a stronger arithmetic relation on the positive integers realizing the edge factorizations.",
+      "check": "An unconditional ratio exclusion or an exact description of the constraints and their surviving defect states.",
+      "refs": [
+        "RESEARCH.md#every-pair-of-entries-needs-a-prime-power-link"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T14:08:02.075Z",
+          "by": "codex-k7-edge-recip",
+          "origin": "internal",
+          "outcome": "dead-end",
+          "result": "Every ratio admits compatible local states and complete directed Jacobi symbols for all entries, the gap and sum, and the two conics supported on the grid at ratios two and three. Tuple witnesses satisfy the exact local product equation and equal local maximal valuations. The remaining multiplicative constraints are not decided by these characters.",
+          "refs": [
+            "RESEARCH.md#quadratic-reciprocity-between-the-49-shared-factors",
+            "verify_677_length_seven_edge_reciprocity.py"
           ]
         }
       ]
