@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T15:52:08.892Z",
+  "updated": "2026-11-30T15:59:35.957Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "A cutoff still needs a provable finite-index Mordell-Weil subgroup with a rank upper bound, an effective irrationality exponent below 14/5 for (b/a)^(2/7), or an etale cover with a nondegenerate map to Gm^2.",
+      "next": "Families with real multiplication and residue degree at least two above 2 and 3 (e.g. Q(sqrt5)) remain open; a cutoff still needs a Mordell-Weil basis or an effective exponent below 14/5.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1146,6 +1146,17 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#exact-exclusion-through-a-larger-bound-at-length-seven",
             "RESEARCH.md#no-nonconstant-units-on-the-affine-curves-at-any-ratio",
             "verify_677_length_seven.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T15:59:35.956Z",
+          "by": "claude-k7-elliptic",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At all 22 ratios, abelian schemes of GL2-type over either affine curve whose coefficient field has a prime of residue field F2 or F3 are isotrivial; in particular there is no non-isotrivial elliptic scheme. Witnesses are fixed-point-free Frobenius powers of prime order 7, 13, 19 or 73 on J[2], J[3] and P[3] at good primes below 150.",
+          "refs": [
+            "RESEARCH.md#families-with-residue-fields-of-order-two-or-three-at-all-22-ratios",
+            "verify_677_length_seven_elliptic_families.py"
           ]
         }
       ]
