@@ -95,7 +95,12 @@ ratios passed as recorded. Claude also added
 verify_677_length_seven_elliptic_families.py (7b87136). At every ratio it
 shows that GL2-type families with residue field F2 or F3 over the affine
 curves are isotrivial. paper/length-seven-section.tex (519c0a8) is a
-draft section for the paper, not yet input and not compiled.
+draft section for the paper, not yet input and not compiled. At every
+ratio the quotient Jacobian has rank >= 6 (2a6439d) and the Prym has rank
+>= 9 (f830130), so the septic Jacobian has rank >= 15. Both reach the
+genus, so classical Chabauty fails on both curves everywhere. A separate
+agent is preparing paper/, release/ and build_release.py from the
+Publication - Template folder; leave those files to it.
 
 Every route documented so far ends at one of two missing inputs. A
 length-seven cutoff needs either of these:
