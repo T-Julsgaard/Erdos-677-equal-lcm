@@ -1,9 +1,11 @@
-"""Certify the 2-adic image and irreducible 2-power cusp fibers at ratio five."""
+"""Certify the Galois and division-cover calculations at ratio five."""
 
 from flint import fmpz, fmpz_poly, nmod_poly
 
 from verify_677_length_seven_ratio_five_rank import Jacobian, cusp_class
-from verify_677_length_seven_ratio_five_trace import CRITICAL, CUSPS, frobenius_coefficients, point_counts
+from verify_677_length_seven_ratio_five_trace import (
+    CRITICAL, CUSPS, frobenius_coefficients, point_counts, prym_frobenius,
+)
 
 
 def frobenius(prime, ell):
@@ -164,6 +166,18 @@ def check_norm_twists(prime, order):
     assert jacobian.is_zero(jacobian.times(2, ordinary))
 
 
+def check_mod_three_image():
+    _, quotient = frobenius(19, 3)
+    _, coefficients = prym_frobenius(73)
+    prym = nmod_poly(coefficients[::-1], 3)
+    for polynomial, dimension, order, prime in ((quotient, 12, 146, 73), (prym, 18, 19684, 37)):
+        assert polynomial.degree() == dimension and polynomial.factor()[1] == [(polynomial, 1)]
+        assert eigenvalue_order(polynomial, 3) == order and order % prime == 0
+        assert fmpz(prime).is_prime() and 42 % prime != 0
+        assert pow(3, dimension, prime) == 1
+        assert all(pow(3, j, prime) != 1 for j in range(1, dimension))
+
+
 if __name__ == "__main__":
     check_node()
     _, f109 = frobenius(109, 2)
@@ -173,8 +187,8 @@ if __name__ == "__main__":
     check_transvection_closure(f109)
     print("Mod 2: the transvection directions fill all 4095 nonzero vectors", flush=True)
 
-    _, f19 = frobenius(19, 3)
-    assert f19.factor()[1] == [(f19, 1)] and eigenvalue_order(f19, 3) == 146
+    check_mod_three_image()
+    print("Mod 3: irreducible prime-order powers on the quotient and Prym")
     order23, _ = frobenius(23, 3)
     check_cusp_field(23, 3, 7, order23)
 

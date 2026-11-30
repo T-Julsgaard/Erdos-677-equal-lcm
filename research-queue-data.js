@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T12:59:30.426Z",
+  "updated": "2026-11-30T13:13:14.251Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Test odd-prime Prym division covers at ratio five. Check irreducibility and transvection generation on P[3], then identify which rational twists split their cusp fibers.",
+      "next": "Seek a small cover giving an effective bound across the other Prym classes. Test whether a family of abelian varieties of GL2-type with good reduction on the affine septic can arise from the trigonal projection.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1068,6 +1068,17 @@ globalThis.erdos677Queue = {
           "result": "At ratio five every rational twist from Jac(C) of a 2-power division pullback on the optimal Prym quotient has one closed cusp. The Prym 2-torsion field has the full 72-dimensional shear kernel. A square class of 7 supplies the last translation for the theta twist.",
           "refs": [
             "RESEARCH.md#division-covers-from-the-optimal-prym-quotient-at-ratio-five",
+            "verify_677_length_seven_ratio_five_division.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T13:13:14.250Z",
+          "by": "codex-k7-odd-prym",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At ratio five both mod-three images contain their full symplectic groups independently over the cusp splitting field. At level 3^m the Prym and septic Jacobian division covers have t+1 closed cusps, with t the depth of 3-divisibility of the rational Prym translation truncated at m. Quotient Jacobian covers always have one cusp. Runge gives effective finiteness in the zero Prym class modulo three.",
+          "refs": [
+            "RESEARCH.md#division-covers-of-degree-a-power-of-three-at-ratio-five",
             "verify_677_length_seven_ratio_five_division.py"
           ]
         }
