@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T13:42:15.157Z",
+  "updated": "2026-11-30T13:57:38.761Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Test the homogeneous discriminant-five Hilbert modular model, allowing the weight-one form to vanish at finite points. Seek a polynomial substitution of weighted degrees 1,2,5,5 with constant nonzero weight-five form and check extension to an abelian scheme.",
+      "next": "Extend the cusp halving witness at ratio five to all ratios using the squarefree complementary Frobenius condition and inertia to pass from J[2] to J[4].",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1091,6 +1091,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#hilbert-modular-families-on-the-affine-curves",
             "verify_677_length_seven_hilbert.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T13:57:38.761Z",
+          "by": "codex-k7-descent-survey",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "All 22 genus-six quotient Jacobians have full 2-adic symplectic similitude image, and irreducible 3-, 5- and 7-torsion. Their even and odd theta orbits have degrees 2080 and 2016, so the recent small-orbit descent cannot reduce these fields. At ratio five the full septic Jacobian 2-power division covers have one closed cusp for every rational twist, by an affine commutator on the common two-torsion.",
+          "refs": [
+            "RESEARCH.md#the-quotient-torsion-images-at-all-22-ratios",
+            "RESEARCH.md#division-by-powers-of-two-on-the-septic-jacobian",
+            "verify_677_length_seven_torsion.py"
           ]
         }
       ]
