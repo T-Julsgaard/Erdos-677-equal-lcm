@@ -17,7 +17,7 @@ The [paper](src/paper/julsgaard-erdos677.pdf) ([LaTeX source](src/paper/julsgaar
 
 ## Timeline
 
-These are the commits in which each result first appeared. The dates are git commit times (CET); GitHub's activity log for this repository records when each commit was pushed.
+These are the commits in which each result first appeared. The dates are git commit times (CET); GitHub's activity log for this repository records when each commit was pushed. Software Heritage archived the full history, including every commit below, on 30 November 2026 at 19:08 UTC, as snapshot [`swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5`](https://archive.softwareheritage.org/swh:1:snp:66ead9b4b9d32448fdf47d0986ff7ea415ff2da5;origin=https://github.com/T-Julsgaard/Erdos-677-equal-lcm). Each commit can also be looked up there by its hash, for example `swh:1:rev:6af786b19d1deaa5d3b270e7dac40bb32e047e3c` for the length-six proof.
 
 | Result | Commit | Date |
 | --- | --- | --- |
