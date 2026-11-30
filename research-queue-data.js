@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:41:41.486Z",
+  "updated": "2026-11-30T14:58:38.341Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Seek a cover with genuinely nonabelian geometric monodromy or odd-degree ramification that gives a Runge bound covering every integral point.",
+      "next": "A cutoff still needs a provable finite-index subgroup of J(Q) or A(Q) with a rank upper bound (2-descent over degree-2016/4095 algebras), or an effective irrationality exponent below 14/5 for (b/a)^(2/7).",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1124,6 +1124,16 @@ globalThis.erdos677Queue = {
           "result": "All geometrically abelian two-power covers of the affine quotient lifting an integral septic pair have one closed cusp, with arbitrary ramification at infinity. Full generalized Jacobian shears and the active directions of affine inertia transvections propagate transitivity from level two to every power.",
           "refs": [
             "RESEARCH.md#ramified-abelian-covers-of-the-affine-quotient-of-two-power-exponent"
+          ]
+        },
+        {
+          "at": "2026-11-30T14:58:38.340Z",
+          "by": "claude-k7-runge",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Replayed the grid-divisor, edge-reciprocity, halving, torsion, cusp-contact and arbitrary-contact verifiers at all 22 ratios; all pass as recorded. The ratio-five three-division Runge class gives no computable cutoff: the cover has degree 3^18 and genus 14*3^18+1, and it covers only the zero class of P(Q)/3P(Q), which has at least 3^9 classes. Every odd-prime division cover splits its cusp only on the class of zero.",
+          "refs": [
+            "RESEARCH.md#size-of-the-three-division-runge-class"
           ]
         }
       ]
