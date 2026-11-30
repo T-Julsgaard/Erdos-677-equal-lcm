@@ -91,7 +91,11 @@ Next proof work
 
 Claude replayed the grid-divisor, edge-reciprocity, halving, torsion,
 cusp-contact and arbitrary-contact verifiers on 30 November 2026. All 22
-ratios passed as recorded.
+ratios passed as recorded. Claude also added
+verify_677_length_seven_elliptic_families.py (7b87136). At every ratio it
+shows that GL2-type families with residue field F2 or F3 over the affine
+curves are isotrivial. paper/length-seven-section.tex (519c0a8) is a
+draft section for the paper, not yet input and not compiled.
 
 Every route documented so far ends at one of two missing inputs. A
 length-seven cutoff needs either of these:
