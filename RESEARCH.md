@@ -884,6 +884,10 @@ Splitting the length-six `H1` into its four ratios $2,5/2,5,10$ needs a further 
 
 ## Genus-six quotients at length seven
 
+### Status of length seven
+
+The exact search excludes earlier starts through $2^{1048576}$. Two routes would extend this to all starts. The first is the length-five method: a certified Mordell–Weil group of the genus-six quotient Jacobian at each of the 22 ratios, followed by abelian logarithm bounds and lattice reduction. At ratio five the rank is at least eleven, outside the affine Chabauty range. The septic Jacobian has rank at least twenty. The [torsion modules](#irreducible-torsion-modules-at-ratio-five) are irreducible at $2$, $3$ and $7$. No upper rank bound is known, so the first route stops before any logarithm bound. The second route is the [two-position approximation](#approximation-from-two-symmetric-positions-at-pell-lengths), which needs an effective irrationality exponent below $14/5$ for $(b/a)^{2/7}$. Rescaled hypergeometric bounds reach $3.74$ at best. [Functions with poles at grid points](#functions-with-poles-at-grid-points) have not improved on the exponent $14/5$, and a rational cusp value cannot work at all. Further progress needs either a new descent for this Jacobian or a stronger effective approximation theorem for seventh roots.
+
 For each of the [22 defect ratios](#exact-exclusion-through-a-larger-bound-at-length-seven), let $C$ be the projective closure of $aF(Y)=bF(X)$ with $F(X)=X(X^2-1)(X^2-4)(X^2-9)$. The points at infinity are the seven distinct points $[1:t:0]$ with $t^7=b/a$. A singularity on the affine chart would require $F'(X)=F'(Y)=0$. The polynomial of critical values, up to its leading scalar, is given by
 
 $$R(z)=\operatorname{Res}_X(F'(X),F(X)-z)
