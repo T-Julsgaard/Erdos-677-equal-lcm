@@ -116,9 +116,10 @@ def check_transvection_closure(polynomial):
     assert orbit_counts == [31, 32]
 
 
-def check_cusp_field(prime, ell, slope, order):
-    assert pow(slope, 7, prime) == 5 and order % ell == 0
-    jacobian = Jacobian(prime)
+def check_cusp_field(prime, ell, slope, order, ratio=5):
+    assert ratio.denominator*pow(slope, 7, prime) % prime == ratio.numerator % prime
+    assert order % ell == 0
+    jacobian = Jacobian(prime, ratio=ratio)
     point = jacobian.divisor(cusp_slope=slope)
     boundary = jacobian.add(cusp_class(jacobian), jacobian.neg(point))
     projected = jacobian.times(order//ell, boundary)

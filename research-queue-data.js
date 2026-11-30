@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:08:02.075Z",
+  "updated": "2026-11-30T14:16:36.848Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Extend the cusp halving witness at ratio five to all ratios using the squarefree complementary Frobenius condition and inertia to pass from J[2] to J[4].",
+      "next": "Determine the cusp orbits of ramified covers of exponent four and higher from the generalized Jacobian. Seek a twist family covering every integral point and admitting a Runge bound.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1103,6 +1103,17 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#the-quotient-torsion-images-at-all-22-ratios",
             "RESEARCH.md#division-by-powers-of-two-on-the-septic-jacobian",
             "verify_677_length_seven_torsion.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T14:16:36.847Z",
+          "by": "codex-k7-cusps-all",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Finite reductions give a cusp class indivisible by two over its degree-seven field at all 22 ratios. The theta-class sum and inertia extend this to the four-torsion field. Every rationally based compact abelian two-power cover has one cusp, including all translated division covers on the quotient, Prym, and septic Jacobians. The same obstruction extends to quotient covers with cusp ramification at most two when they lift a collision.",
+          "refs": [
+            "RESEARCH.md#two-power-division-covers-at-all-22-ratios",
+            "verify_677_length_seven_halving.py"
           ]
         }
       ]
