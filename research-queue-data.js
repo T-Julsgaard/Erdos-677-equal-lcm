@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T00:49:34.834Z",
+  "updated": "2026-11-30T01:08:58.402Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,8 +949,8 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Seek an upper rank bound or an effective descent on the ratio-five trigonal quotient. Start with the rational branch at t=-2 and the five split fibers, and use the certified divisor arithmetic as a control.",
-      "check": "A certified Mordell-Weil rank with a finite-index subgroup, or an unconditional exclusion for ratio 5 beyond the exact search.",
+      "next": "Seek arithmetic on the generalized Jacobian of the ratio-five quotient with reduced cusp modulus. Compute the toric logarithms of the known integral grid classes and the degree-seven cusp field units to test the affine linear Chabauty route, and seek a certified rank upper bound.",
+      "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank and generalized Jacobian data that constrain every integral center at a good prime.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
         "https://www.impan.pl/shop/en/publication/transaction/download/product/83210"
@@ -976,6 +976,18 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#simple-jacobians-at-all-22-ratios",
             "RESEARCH.md#two-independent-divisor-classes-at-ratio-five"
+          ]
+        },
+        {
+          "at": "2026-11-30T01:08:58.401Z",
+          "by": "codex-k7-descent",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Certified seven independent classes at ratio 5 and a nonzero cusp class modulo 7. All 22 Jacobians are geometrically simple with geometric Neron-Severi rank one. No affine quotient or septic has a nonconstant geometric unit, and ratio 5 has no geometrically connected prime-degree Kummer cover over Q that is etale off the cusps. Affine Chabauty remains available subject to a suitable certified upper rank bound.",
+          "refs": [
+            "RESEARCH.md#seven-independent-divisor-classes-at-ratio-five",
+            "RESEARCH.md#affine-chabauty-thresholds-for-the-length-seven-quotients",
+            "RESEARCH.md#no-nonconstant-units-on-the-affine-curves-at-any-ratio"
           ]
         }
       ]

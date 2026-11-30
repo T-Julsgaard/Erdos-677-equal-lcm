@@ -1,4 +1,4 @@
-"""Certify two independent divisor classes on the ratio-five quotient."""
+"""Certify rank at least seven and cusp indivisibility for ratio five."""
 
 from concurrent.futures import ProcessPoolExecutor
 
@@ -10,6 +10,10 @@ GRID = [(x, y) for x in range(1, 4) for y in ROOTS] + [(0, y) for y in range(1, 
 BASE = (1, 0)
 ORDERS = {11: 10494744, 17: 88811768}
 POINTS = [(2, 0), (1, 1)]
+LIFT_PRIME = 13
+LIFT_ORDER = 20803743
+LIFT_POINTS = [(2, 0), (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3)]
+DIFFERENTIALS = [(1, 0), (0, 1), (3, 0), (2, 1), (1, 2), (0, 3)]
 
 
 def multiply_jet(f, g, p):
@@ -66,78 +70,140 @@ def rows(matrix, count=None):
     return [[int(matrix[i, j]) for j in range(matrix.ncols())] for i in range(count)]
 
 
-def basis(vectors, p):
-    matrix, rank = nmod_mat(vectors, p).rref()
-    return rows(matrix, rank)
-
-
 def perpendicular(vectors, p):
     matrix, nullity = nmod_mat(vectors, p).nullspace()
     return rows(matrix.transpose(), nullity)
 
 
-def multiplication_conditions(domain, multipliers, target, p):
-    """Return linear conditions for a combination of domain vectors."""
-    dual = nmod_mat(perpendicular(target, p), p).transpose()
-    conditions = []
-    for multiplier in multipliers:
-        products = [product_poly(f, multiplier, p) for f in domain]
-        equations = nmod_mat(products, p) * dual
-        conditions.extend(rows(equations.transpose()))
-    return conditions
+def pivot_columns(echelon, rank):
+    return [next(j for j in range(echelon.ncols()) if echelon[i, j])
+            for i in range(rank)]
+
+
+class SectionArithmetic:
+    """Exact linear algebra over the residue field or its lift modulo p^2."""
+
+    def __init__(self, prime, lift=False):
+        self.prime = prime
+        self.modulus = prime**2 if lift else prime
+
+    def matrix(self, vectors):
+        return nmod_mat(vectors, self.modulus)
+
+    def echelon(self, vectors):
+        field_matrix = nmod_mat(vectors, self.prime)
+        over_field, rank = field_matrix.rref()
+        pivots = pivot_columns(over_field, rank)
+        if self.modulus == self.prime:
+            return rows(over_field, rank), pivots
+
+        assert rank > 0
+        independent = pivot_columns(field_matrix.transpose().rref()[0], rank)
+        chosen = [vectors[i] for i in independent]
+        block = [[row[j] for j in pivots] for row in chosen]
+        start = self.matrix(rows(nmod_mat(block, self.prime).inv()))
+        inverse = 2*start - start*self.matrix(block)*start
+        normal = rows(inverse*self.matrix(chosen))
+        coefficients = self.matrix([[row[j] for j in pivots] for row in vectors])
+        assert coefficients*self.matrix(normal) == self.matrix(vectors)
+        return normal, pivots
+
+    def kernel(self, vectors):
+        if self.modulus == self.prime:
+            return perpendicular(vectors, self.prime)
+        echelon, pivots = self.echelon(vectors)
+        width = len(vectors[0])
+        kernel = []
+        for j in range(width):
+            if j in pivots:
+                continue
+            solution = [0]*width
+            solution[j] = 1
+            for i, pivot in enumerate(pivots):
+                solution[pivot] = -echelon[i][j] % self.modulus
+            kernel.append(solution)
+        return kernel
+
+    def conditions(self, domain, multipliers, target):
+        """Return linear conditions for products to lie in the target."""
+        dual = self.matrix(self.kernel(target)).transpose()
+        conditions = []
+        for multiplier in multipliers:
+            products = [product_poly(f, multiplier, self.modulus) for f in domain]
+            equations = self.matrix(products) * dual
+            conditions.extend(rows(equations.transpose()))
+        return conditions
+
+    def lift_section(self, section_basis, residue):
+        """Choose a section with the specified evaluation vector modulo p."""
+        field_matrix = nmod_mat(section_basis, self.prime)
+        echelon, rank = field_matrix.rref()
+        assert rank == len(section_basis)
+        pivots = pivot_columns(echelon, rank)
+        block = nmod_mat([[row[j] for j in pivots] for row in section_basis], self.prime)
+        coordinates = rows(nmod_mat([[residue[j] for j in pivots]], self.prime)*block.inv())
+        assert nmod_mat(coordinates, self.prime)*field_matrix == nmod_mat([residue], self.prime)
+        return rows(self.matrix(coordinates)*self.matrix(section_basis))[0]
 
 
 class Jacobian:
     """Represent [D-D0] by L(2D0-D) for effective D of degree 14."""
 
-    def __init__(self, p):
-        self.p=p
-        local_branches = branches(p)
-        assert len(local_branches)*JET > 84
+    def __init__(self, prime, lift=False):
+        self.arithmetic = SectionArithmetic(prime, lift)
+        self.prime = prime
+        modulus = self.arithmetic.modulus
+        self.local_branches = branches(modulus)
+        assert len(self.local_branches)*JET > 84
         monomials = [(degree-j, j) for degree in range(0, 7, 2) for j in range(degree+1)]
         monomials.extend((degree-j, j) for degree in range(8, 13, 2) for j in range(7))
         self.l3 = []
         for i, j in monomials:
             vector = []
-            for x, y in local_branches:
-                vector.extend(multiply_jet(power_jet(x, i, p), power_jet(y, j, p), p))
+            for x, y in self.local_branches:
+                vector.extend(multiply_jet(power_jet(x, i, modulus),
+                                           power_jet(y, j, modulus), modulus))
             self.l3.append(vector)
         self.identity = self.l3[:9]
         self.l2 = self.l3[:23]
-        assert len(self.l3) == 37 and nmod_mat(self.l3, p).rank() == 37
+        assert len(self.l3) == 37 and nmod_mat(self.l3, prime).rank() == 37
 
     def divisor(self, point):
-        p = self.p
+        arithmetic = self.arithmetic
         orders = {grid_point: 2 for grid_point in GRID if grid_point[0] == 1}
         orders[BASE] -= 1
         orders[point] = orders.get(point, 0) + 1
         slots = [i*JET+k for i, grid_point in enumerate(GRID)
                  for k in range(orders.get(grid_point, 0))]
         assert len(slots) == 14
-        matrix = nmod_mat([[g[i] for g in self.l2] for i in slots], p)
-        null, nullity = matrix.nullspace()
-        assert nullity == 9
-        return rows(nmod_mat(rows(null.transpose(), nullity), p) * nmod_mat(self.l2, p))
-
-    def flip(self, left, right):
-        """Return the negative of the sum using multiplication and division of sections."""
-        p = self.p
-        product_space = basis([product_poly(f, g, p) for f in left for g in right], p)
-        assert len(product_space) == 23
-        conditions = multiplication_conditions(self.l3, self.identity, product_space, p)
-        common = perpendicular(basis(conditions, p), p)
-        assert len(common) == 9
-        section = rows(nmod_mat(common[:1], p) * nmod_mat(self.l3, p))[0]
-        multiplied_l3 = [product_poly(section, g, p) for g in self.l3]
-        conditions = multiplication_conditions(self.l2, product_space, multiplied_l3, p)
-        kernel = perpendicular(basis(conditions, p), p)
+        equations = [[g[i] for g in self.l2] for i in slots]
+        kernel = arithmetic.kernel(equations)
         assert len(kernel) == 9
-        return rows(nmod_mat(kernel, p) * nmod_mat(self.l2, p))
+        return rows(arithmetic.matrix(kernel)*arithmetic.matrix(self.l2))
+
+    def flip(self, left, right, section_residue=None):
+        """Return the negative of the sum using multiplication and division of sections."""
+        arithmetic = self.arithmetic
+        modulus = arithmetic.modulus
+        products = [product_poly(f, g, modulus) for f in left for g in right]
+        product_space, _ = arithmetic.echelon(products)
+        assert len(product_space) == 23
+        common = arithmetic.kernel(arithmetic.conditions(self.l3, self.identity, product_space))
+        assert len(common) == 9
+        section_basis = rows(arithmetic.matrix(common)*arithmetic.matrix(self.l3))
+        if section_residue is None:
+            section = section_basis[0]
+        else:
+            section = arithmetic.lift_section(section_basis, section_residue)
+        multiplied_l3 = [product_poly(section, g, modulus) for g in self.l3]
+        kernel = arithmetic.kernel(arithmetic.conditions(self.l2, product_space, multiplied_l3))
+        assert len(kernel) == 9
+        return rows(arithmetic.matrix(kernel)*arithmetic.matrix(self.l2))
 
     def is_zero(self, value):
-        p = self.p
-        conditions = multiplication_conditions(self.identity, self.identity, value, p)
-        rank = nmod_mat(conditions, p).rank()
+        assert self.prime == self.arithmetic.modulus
+        conditions = self.arithmetic.conditions(self.identity, self.identity, value)
+        rank = self.arithmetic.matrix(conditions).rank()
         assert rank in (8,9)
         return rank == 8
 
@@ -156,6 +222,54 @@ class Jacobian:
             if scalar:
                 value = self.add(value, value)
         return result
+
+    def tangent(self, value):
+        """Pair a class reducing to zero with the six regular differentials."""
+        p = self.prime
+        assert self.arithmetic.modulus == p*p
+        field = SectionArithmetic(p)
+        constraints = field.conditions(self.identity, self.identity, value)
+        coefficients = field.kernel(constraints)
+        assert len(coefficients) == 1
+        trivialization = rows(field.matrix(coefficients)*field.matrix(self.identity))[0]
+        h = []
+        for x, _ in self.local_branches:
+            x_squared = power_jet(x, 2, p)
+            x_squared[0] = (x_squared[0]-1) % p
+            h.extend(power_jet(x_squared, 2, p))
+        representative = self.flip(value, self.identity, product_poly(trivialization, h, p))
+        expected = [product_poly(h, f, p) for f in self.identity]
+        assert field.echelon(representative) == field.echelon(expected)
+
+        result = [0]*len(DIFFERENTIALS)
+        for index, ((x0, y0), (x, y)) in enumerate(zip(GRID, self.local_branches)):
+            if x0 != 1:
+                continue
+            start = index*JET
+            local_sections = [row[start:start+JET] for row in representative]
+            a, b = quadratic_deformation(local_sections, p)
+            f_prime = derivative(y0, p)
+            derivative_change = (42*y0**5 - 280*y0**3 + 294*y0)*y[1]
+            reciprocal = [pow(f_prime, -1, p),
+                          -derivative_change*pow(f_prime, -2, p) % p, 0, 0]
+            for k, (i, j) in enumerate(DIFFERENTIALS):
+                monomial = multiply_jet(power_jet(x, i, p), power_jet(y, j, p), p)
+                constant, linear, *_ = multiply_jet(monomial, reciprocal, p)
+                result[k] = (result[k] + a*constant + b*linear) % p
+        return result
+
+
+def quadratic_deformation(sections, p):
+    """Recover a,b in the local equation z^2 + p*(a*z+b)."""
+    f0, f1, f2, f3 = next(section for section in sections if section[2] % p)
+    assert f0 % p == 0 and f1 % p == 0
+    inverse = pow(f2, -1, p)
+    b = (f0//p)*inverse % p
+    a = (f1//p - b*f3)*inverse % p
+    for c0, c1, c2, c3 in sections:
+        assert (c0 - p*b*c2) % (p*p) == 0
+        assert (c1 - p*(a*c2 + b*c3)) % (p*p) == 0
+    return a, b
 
 
 def projected_orders(prime):
@@ -176,9 +290,51 @@ def projected_orders(prime):
     return orders
 
 
+def lifted_tangent(point):
+    jacobian = Jacobian(LIFT_PRIME, lift=True)
+    return jacobian.tangent(jacobian.times(LIFT_ORDER, jacobian.divisor(point)))
+
+
+def check_rank_seven(tangents):
+    matrix = nmod_mat(tangents, LIFT_PRIME).transpose()
+    relation, nullity = matrix.nullspace()
+    assert nullity == 1
+    coefficients = tuple(int(relation[i, 0]) for i in range(len(LIFT_POINTS)))
+    assert coefficients == (7, 5, 5, 8, 9, 1, 1)
+
+    jacobian = Jacobian(11)
+    value = jacobian.identity
+    for coefficient, point in zip(coefficients, LIFT_POINTS):
+        value = jacobian.add(value, jacobian.times(coefficient, jacobian.divisor(point)))
+    assert ORDERS[11] % LIFT_PRIME == 0
+    projection = jacobian.times(ORDERS[11]//LIFT_PRIME, value)
+    assert not jacobian.is_zero(projection)
+    assert jacobian.is_zero(jacobian.times(LIFT_PRIME, projection))
+    print("Seven independent classes: rank six in the formal group at 13,"
+          " with its kernel detected by reduction at 11")
+
+
+def check_cusp_class():
+    jacobian = Jacobian(19)
+    order = 120323308
+    assert order % 7 == 0 and (order//7) % 7 != 0
+    # The fiber at x^2 = 1 is linearly equivalent to the cusp divisor.
+    value = jacobian.identity
+    for y in ROOTS:
+        if y != BASE[1]:
+            value = jacobian.add(value, jacobian.divisor((1, y)))
+    projection = jacobian.times(order//7, value)
+    assert not jacobian.is_zero(projection)
+    assert jacobian.is_zero(jacobian.times(7, projection))
+    print("Cusp class: nonzero reduction modulo 7 at prime 19")
+
+
 if __name__ == "__main__":
-    with ProcessPoolExecutor(max_workers=2) as pool:
+    with ProcessPoolExecutor(max_workers=len(LIFT_POINTS)) as pool:
         orders = list(pool.map(projected_orders, ORDERS))
+        tangents = list(pool.map(lifted_tangent, LIFT_POINTS))
     assert orders == [[4, 8], [2, 1]], orders
     print("Prime 11: 2-primary orders 4 and 8")
     print("Prime 17: 2-primary orders 2 and 1")
+    check_rank_seven(tangents)
+    check_cusp_class()

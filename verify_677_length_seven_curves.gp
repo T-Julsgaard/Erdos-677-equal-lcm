@@ -43,38 +43,44 @@ frobenius_from_counts(p, counts) = {
   Pol(coefficients,x);
 }
 {
-  my(simple_ratios = [], orders = [], real_discriminants = []);
-  if(apply(data -> data[1], length_seven_counts) != [11,13,17], error("point count primes"));
+  if(apply(data -> data[1], length_seven_counts) != [11,13,17,19], error("point count primes"));
   for(i = 1, #length_seven_counts,
-    my(p = length_seven_counts[i][1], cases = length_seven_counts[i][2]);
+    my(cases = length_seven_counts[i][2]);
     my(count_ratios = Set(apply(data -> data[2]/data[1], cases)));
     if(#cases != #ratios || count_ratios != ratios, error("point count ratios"));
-    for(j = 1, #cases,
-      my(c = cases[j][2]/cases[j][1], frob, real_factors);
+  );
+  for(i = 1, #ratios,
+    my(c = ratios[i], orders = [], split_cusp_orders = [], real_discriminants = []);
+    for(j = 1, #length_seven_counts,
+      my(p = length_seven_counts[j][1], cases = length_seven_counts[j][2], row);
+      my(frob, quotient_factors, cyclotomic_orders, real_factors);
       if(poldegree(gcd(Mod(1,p)*R, subst(Mod(1,p)*R,z,Mod(c,p)*z))) != 0, next);
-      frob = frobenius_from_counts(p, cases[j][3]);
-      if(polisirreducible(frob), simple_ratios = setunion(simple_ratios, [c]));
-      if(c != 5, next);
+      row = select(data -> data[2]/data[1] == c, cases)[1];
+      frob = frobenius_from_counts(p, row[3]);
       orders = concat(orders, subst(frob,x,1));
-      if(p == 13, next);
-      if(!polisirreducible(frob), error(Str("Frobenius irreducibility at ", p)));
+      my(cusp_residue_degree = znorder(Mod(p,7)));
+      split_cusp_orders = concat(split_cusp_orders, polresultant(frob,x^cusp_residue_degree-1,x));
+      if(!polisirreducible(frob), next);
+      quotient_factors = factor(polresultant(frob,subst(frob,x,z*x),x));
+      cyclotomic_orders = Vec(select(n -> n > 0, apply(poliscyclo, quotient_factors[,1])));
+      if(cyclotomic_orders != [1], next);
       real_factors = factor(polresultant(frob,x^2-z*x+p,x));
       if(matsize(real_factors)[1] != 1 || real_factors[1,2] != 2
-          || poldegree(real_factors[1,1]) != 6 || polgalois(real_factors[1,1])[1] != 720,
-        error(Str("real Frobenius field at ", p)));
+          || poldegree(real_factors[1,1]) != 6 || polgalois(real_factors[1,1])[1] != 720, next);
       real_discriminants = concat(real_discriminants, nfdisc(real_factors[1,1]));
     );
+    if(#Set(real_discriminants) < 2, error(Str("need two distinct real fields at ", c)));
+    my(torsion_bound = gcd(orders));
+    my(expected_bound = if(c == 12, 8, if(c == 4/3, 4, if(c == 20 || c == 5/3, 2, 1))));
+    if(torsion_bound != expected_bound,
+      error(Str("torsion bound at ", c)));
+    if(c == 5 && (orders != [10494744,20803743,88811768,120323308]
+                  || real_discriminants[1..2] != [8272423197333,143284424454954117]),
+      error("ratio-five Jacobian data"));
+    my(cusp_bound = gcd(split_cusp_orders));
+    my(expected_cusp_bound = if(c == 12, 64, if(c == 15/2, 416, if(c == 10 || c == 4/3, 16, 4))));
+    if(expected_cusp_bound % cusp_bound, error(Str("cusp splitting field torsion at ", c)));
+    print(c, ": geometric Neron-Severi rank one, rational torsion order divides ", torsion_bound,
+          ", cusp splitting field torsion order divides ", cusp_bound);
   );
-  if(simple_ratios != ratios, error("simple reduction check"));
-  print("Irreducible Frobenius at a good prime for every ratio.");
-  if(orders != [10494744,20803743,88811768] || gcd(orders) != 1,
-    error("ratio-five torsion check"));
-  for(i = 1, 3,
-    my(p = length_seven_counts[i][1]);
-    if(gcd(orders[i%3+1],orders[(i+1)%3+1]) % p == 0,
-      error(Str("ratio-five torsion at ", p)));
-  );
-  if(real_discriminants != [8272423197333,143284424454954117],
-    error("ratio-five real field discriminants"));
-  print("Ratio 5: Jacobian orders ", orders, ", real field discriminants ", real_discriminants);
 }
