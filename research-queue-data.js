@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:16:36.848Z",
+  "updated": "2026-11-30T14:24:59.319Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Determine the cusp orbits of ramified covers of exponent four and higher from the generalized Jacobian. Seek a twist family covering every integral point and admitting a Runge bound.",
+      "next": "Seek a cover with genuinely nonabelian geometric monodromy or odd-degree ramification that gives a Runge bound covering every integral point.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1114,6 +1114,16 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#two-power-division-covers-at-all-22-ratios",
             "verify_677_length_seven_halving.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T14:24:59.319Z",
+          "by": "codex-k7-ramified-cusp",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "All geometrically abelian two-power covers of the affine quotient lifting an integral septic pair have one closed cusp, with arbitrary ramification at infinity. Full generalized Jacobian shears and the active directions of affine inertia transvections propagate transitivity from level two to every power.",
+          "refs": [
+            "RESEARCH.md#ramified-abelian-covers-of-the-affine-quotient-of-two-power-exponent"
           ]
         }
       ]
