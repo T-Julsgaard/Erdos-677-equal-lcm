@@ -1,0 +1,4 @@
+# Count the Lean formalization in GitHub's repository language statistics.
+/src/paper/** -linguist-detectable
+/src/research/** -linguist-detectable
+/src/verification/** -linguist-detectable
