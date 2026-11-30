@@ -51,11 +51,11 @@ class SepticArithmetic(SectionArithmetic):
 class SepticJacobian(Jacobian):
     """Do section arithmetic on the original smooth septic with D0=5H."""
 
-    def __init__(self, prime, lift=False):
+    def __init__(self, prime, lift=False, ratio=5):
         self.prime = prime
         self.arithmetic = SepticArithmetic(prime, lift)
         modulus = self.arithmetic.modulus
-        self.local_branches = branches(modulus, GRID, JET)
+        self.local_branches = branches(modulus, GRID, JET, ratio=ratio)
         degrees = [(d-j, j) for d in range(16) for j in range(min(d, 6)+1)]
         self.l3 = []
         for i, j in degrees:

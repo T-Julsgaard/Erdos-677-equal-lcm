@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T16:07:12.384Z",
+  "updated": "2026-11-30T16:36:00.668Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1168,6 +1168,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#rank-at-least-the-genus-at-all-22-ratios",
             "verify_677_length_seven_rank_six.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T16:36:00.667Z",
+          "by": "claude-k7-prym9",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At all 22 ratios the nine anti-invariant grid classes have formal images of rank 9 in the Prym at p=11, 13 or 17, so rank A(Q)>=9 and the septic Jacobian has rank >= 15, its genus. Classical Chabauty fails on both curves at every ratio.",
+          "refs": [
+            "RESEARCH.md#rank-at-least-the-genus-at-all-22-ratios",
+            "verify_677_length_seven_prym_rank.py"
           ]
         }
       ]
