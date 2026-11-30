@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T02:12:07.608Z",
+  "updated": "2026-11-30T03:08:25.706Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Every Chabauty or Baker route on the quotient, the Prym or the septic needs a certified upper bound on a Mordell-Weil rank. Seek a computable rank upper bound or a different reduction for length seven.",
+      "next": "A certified rank upper bound for a length-seven quotient Jacobian remains the missing input. Look for structure that avoids full 2-descent, or a reduction that does not pass through the genus-six Mordell-Weil group.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1013,6 +1013,16 @@ globalThis.erdos677Queue = {
             "verify_677_length_seven_ratio_five_prym.py",
             "verify_677_length_seven_curves.gp"
           ]
+        },
+        {
+          "at": "2026-11-30T03:08:25.706Z",
+          "by": "claude-k7-descent",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "J[2], J[3] and J[7] of the ratio-five quotient Jacobian are irreducible Galois modules, by irreducible Frobenius polynomials at 71, 19 and 29. Frobenius at 71 has order 13 on J[2] without fixed points. A rank bound by descent needs the full torsion module, probably with orbits of size 4095 or 2016.",
+          "refs": [
+            "RESEARCH.md#irreducible-torsion-modules-at-ratio-five"
+          ]
         }
       ]
     },
@@ -1039,6 +1049,33 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#monomials-in-the-edge-divisible-linear-forms",
             "search_677_length_seven_monomials.py",
             "https://arxiv.org/abs/2510.04156"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-grid-pole-contact",
+      "state": "closed",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 7 · grid-pole functions against rescaled hypergeometric measures",
+      "scope": "Combine rescaled Voutier measures for alpha^k with functions on the septic whose poles are grid points and whose value at the real cusp is a rational multiple of alpha^k.",
+      "next": "Search for functions with 7T/N above the effective exponent of alpha^k.",
+      "check": "A function with 7T/N above 4.29 at ratio 5, or evidence that none of small degree exists.",
+      "refs": [
+        "RESEARCH.md#functions-with-poles-at-grid-points"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T03:08:16.619Z",
+          "by": "claude-k7-contact",
+          "origin": "internal",
+          "outcome": "dead-end",
+          "result": "Rescaled Voutier measures reach 3.74 at ratio 12 and 4.29 at ratio 5, with no admissible rescaling at twelve ratios. Grid-pole functions satisfy 7T/N<=2+35/N, and searches through five rows find at most 14/5, from (y^2-4)/(x^2-4). A rational cusp value forces 7T<=N, which explains the monomial barrier.",
+          "refs": [
+            "RESEARCH.md#functions-with-poles-at-grid-points",
+            "search_677_length_seven_contact.py",
+            "search_677_length_seven_voutier.py"
           ]
         }
       ]

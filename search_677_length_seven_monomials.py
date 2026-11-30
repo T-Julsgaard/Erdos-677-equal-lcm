@@ -25,6 +25,11 @@ from math import lcm
 from flint import fmpz_mat
 
 DEGREE = 7
+TANGENTS = False
+
+
+def dF(x):
+    return 7*x**6 - 70*x**4 + 147*x**2 - 36
 
 
 class Field:
@@ -128,19 +133,24 @@ def expansions(r, order):
         y[m] = add(y[m], scale(Fr(-1), K.mul(step, diff[m])))
     assert not any(any(add(a, scale(Fr(-1), b))) for a, b in zip(septic_over_x7(y), target))
 
-    def shifted(base, shift):
-        s = [c[:] for c in base]
-        s[1] = add(s[1], const(shift))
+    def linear(p, q, e):
+        """Series for (p*Y + q*X + e)/X."""
+        s = [scale(Fr(p), c) for c in y]
+        s[0] = add(s[0], const(q))
+        s[1] = add(s[1], const(e))
         return s
 
-    one = series(const(1))
-    y_minus = [add(y[0], const(-1))] + y[1:]
-    y_plus = [add(y[0], const(1))] + y[1:]
-    forms = [(('A', i), one, i) for i in range(-3, 4)]
-    forms += [(('B', j), y, j) for j in range(-3, 4)]
-    forms += [(('D', s), y_minus, s) for s in range(-6, 7)]
-    forms += [(('S', s), y_plus, s) for s in range(-6, 7)]
-    return [f[0] for f in forms], [log_ratio(shifted(base, shift)) for _, base, shift in forms]
+    forms = [(('A', i), 0, 1, i) for i in range(-3, 4)]
+    forms += [(('B', j), 1, 0, j) for j in range(-3, 4)]
+    forms += [(('D', s), 1, -1, s) for s in range(-6, 7)]
+    forms += [(('S', s), 1, 1, s) for s in range(-6, 7)]
+    if TANGENTS:
+        a, b = r.denominator, r.numerator
+        for i in range(-3, 4):
+            for j in range(-3, 4):
+                p, q = a*dF(j), -b*dF(i)
+                forms.append((('L', i, j), p, q, p*j + q*i))
+    return [f[0] for f in forms], [log_ratio(linear(p, q, e)) for _, p, q, e in forms]
 
 
 def kernel_basis(rows, extra_mod7):
@@ -163,12 +173,18 @@ def kernel_basis(rows, extra_mod7):
 
 
 def height(names, v):
+    """Fourteen times the reduced denominator exponent, divided by 14."""
     index = {name: k for k, name in enumerate(names)}
+    tangents = ('L', 0, 0) in index
     total = Fr(0)
     for i in range(-3, 4):
         for j in range(-3, 4):
-            total += abs(v[index['A', i]] + v[index['B', j]]
-                         + v[index['D', j-i]] + v[index['S', i+j]])
+            w = (v[index['A', i]] + v[index['B', j]]
+                 + v[index['D', j-i]] + v[index['S', i+j]])
+            if tangents:
+                w += 2*v[index['L', i, j]]
+                total += 5*abs(v[index['L', i, j]])
+            total += abs(w)
     for s in range(-6, 7):
         total += abs(s)*(abs(v[index['D', s]]) + abs(v[index['S', s]]))
     return total/14
@@ -182,6 +198,14 @@ def search(r, order, irrational):
     if not irrational:
         rows.append([Fr(int(name[0] == 'D')) for name in names])
         rows.append([Fr(int(name[0] == 'S')) for name in names])
+        classes = {}
+        for k, name in enumerate(names):
+            if name[0] == 'L':
+                p, q = dF(name[2]), dF(name[1])
+                key = Fr(p, q) if abs(name[1]) != abs(name[2]) else 'diagonal'
+                classes.setdefault(key, []).append(k)
+        for members in classes.values():
+            rows.append([Fr(int(k in members)) for k in range(n)])
     sum_b = [int(name[0] == 'B') for name in names] if not irrational else [0]*n
     basis = kernel_basis(rows, sum_b)
     trivial = [-1 if name[0] == 'A' else int(name[0] == 'B') for name in names]
@@ -214,5 +238,8 @@ if __name__ == "__main__":
     parser.add_argument("--orders", default="2,3,4,5,6")
     parser.add_argument("--irrational", action="store_true",
                         help="allow an irrational limiting constant")
+    parser.add_argument("--tangents", action="store_true",
+                        help="add the 49 tangent forms divisible by W_ij^2")
     ARGS = parser.parse_args()
+    TANGENTS = ARGS.tangents
     main()
