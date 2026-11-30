@@ -1,0 +1,92 @@
+Erdős Problem 677, length seven
+
+The active goal is to find a disjoint length-seven equal-LCM collision or
+prove none exists. Lengths five and six are already solved. Length seven
+remains open. The user requested a handoff after the five-hour Codex window
+reached 5% remaining. Keep the active goal when resuming. Follow AGENTS.md
+for the prior-work survey, research queue, verification and local commits.
+
+Certified search
+
+The earlier start n is excluded through 2^33554432 inclusive, with later
+start m unrestricted and m >= n+7. All 22 product ratios are covered. The
+exact search combines the 49 required prime-power links with continued
+fractions for (b/a)^(2/7). The large search reconstructs each dyadic exactly
+from its quotients. At this bound the largest quotient is 946898870, at
+ratio 6. The earlier certificate through 2^16777216 is in commit 3c4e7d6.
+
+Run from the repository root in PowerShell with Python 3.9 or later and
+64-bit FLINT. The cached Windows FLINT build used in this chat is in the
+ignored tmp directory. Substitute your installed Python and FLINT paths
+if the cache is unavailable.
+
+  $env:PYTHONPATH = (Resolve-Path tmp/ratio-four-flint).Path
+  $flint = (Get-Item tmp/ratio-four-flint/python_flint.libs/libflint*.dll).FullName
+  python -B verify_677_length_seven.py --exponent 33554432 --workers 6 --flint --flint-cfrac-library $flint
+
+Research state
+
+Read RESEARCH.md, especially "Status of length seven" and "Prior work and
+open cases". Read the queue entries with node research-queue.cjs show
+k7-genus-six and node research-queue.cjs show k7-grid-support.
+The underlying curves are plane septics of genus 15 with seven conjugate
+cusps. The simultaneous-negation quotient has genus six and is trigonal.
+All 49 shared factors must occur in a collision. Keep the gap and defect
+residues and test equality of the actual LCMs for any candidate.
+
+* Claude's commits 878318a, 08582c9, 8146331 and e43afb9 record the
+  ratio-five Prym rank, monomial contact obstruction, quotient torsion,
+  Voutier rescaling and grid-pole experiments. Claude's latest relevant
+  local session was 040dea7c-d340-4ec7-91d4-729bdf60a708.jsonl in the
+  repository's Claude projects directory. Its relevant results are in
+  the commits and the queue.
+* At ratio five the quotient Jacobian has rank at least 11 and the
+  septic Jacobian at least 20. Standard affine Chabauty thresholds fail
+  for both. A certified rank upper bound and finite-index Mordell-Weil
+  subgroup would enable the abelian-logarithm approach from length five.
+  All 22 quotient Jacobians have full 2-adic image and large theta orbits
+  (f95f091). The smallest theta orbit has degree 2016.
+* The maximum of 7T/degree over rational functions with arbitrary cusp
+  values and poles is 14/5 at all ratios (a0abcc7). This is attained by the
+  two-position approximation (Y^2-4)/(X^2-4). A better effective
+  irrationality exponent than 14/5 would give a cutoff. Tested
+  hypergeometric rescalings reach only about 3.74 at best.
+* Compact geometrically abelian two-power covers with a rational point
+  have one closed cusp at all ratios (6f706e2). This also holds on the
+  affine genus-six quotient with arbitrary cusp ramification for covers
+  lifting an integral septic point (01f3831). Its proof uses generalized
+  Jacobian shears and the affine inertia action. The corresponding
+  statement for arbitrarily ramified septic covers remains open.
+* At ratio five, the Prym or full septic three-power division cover has
+  t+1 closed cusps, where t is the depth of 3-divisibility of the Prym
+  translation (992e7ad). The untwisted level-three cover gives effective
+  Runge finiteness for the zero Prym class modulo 3. Computing a numerical
+  bound for that class and determining which classes contain integral
+  points remain open. Other twists at level three have one cusp.
+* The regular Elkies-Kumar discriminant-five chart cannot give a
+  nonconstant affine modular family with h a unit (60c2bab). The
+  projective model with weight-one poles is unexplored. The ratio-five
+  low-degree cover obstructions in that commit also apply to many
+  residue-degree-one GL2-type families.
+* All rational grid-supported lines and conics are classified (4126404).
+  The additional lines X+Y=±1 occur at ratios 4/3, 5/2 and 6. The extra
+  nonsingular conic 2X^2+XY+Y^2-8 at ratio three is tangent at six grid
+  points. Even with the complete classification the available quadratic
+  reciprocity tests admit compatible states at all 22 ratios. The scripts
+  verify_677_length_seven_grid_divisors.py and
+  verify_677_length_seven_edge_reciprocity.py replay these results.
+
+Next proof work
+
+Seek an effective height bound for at least one ratio and then check it
+against the exact search. The ratio-five three-division Runge class is a
+concrete class for which a cutoff exists and can be developed with an
+explicit normalization and pole-space calculation. A full solution still
+needs either a way to cover the nonzero translation classes or a different
+height argument. The projective discriminant-five modular equation and
+genuinely nonabelian covers are open constructive alternatives. If pursuing
+grid arithmetic, use the tangency orders to look for relations with
+bounded smooth factors before expanding character tests further.
+
+The pre-existing working change in HANDOFF.txt belongs to the user and
+was left intact. No commits were pushed.

@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:33:08.334Z",
+  "updated": "2026-11-30T14:41:41.486Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1309,6 +1309,31 @@ globalThis.erdos677Queue = {
           "result": "Classified every rational line and conic section supported on the grid for all 22 ratios. There are six additional sum lines across three ratios and four nonsingular conics across three ratios. The full quadratic reciprocity systems using these forms still admit compatible local states and directed Jacobi characters.",
           "refs": [
             "RESEARCH.md#line-and-conic-sections-supported-on-the-grid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-exact-range",
+      "state": "closed",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 7 · larger exact continued-fraction range",
+      "scope": "Extend the all-ratio exclusion or use any unresolved partial quotient to recover and test a candidate.",
+      "next": "Execute the exact FLINT certificate through earlier start 2^33554432.",
+      "check": "Reconstruct all 22 dyadic fractions and certify the largest quotient or verify a collision.",
+      "refs": [
+        "RESEARCH.md#exact-exclusion-through-a-larger-bound-at-length-seven"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T14:41:41.485Z",
+          "by": "codex-k7-range",
+          "origin": "internal",
+          "outcome": "excluded",
+          "result": "Exact FLINT search excludes all 22 ratios through earlier start 2^33554432 inclusive, with later start unrestricted and gap at least seven. Replayed the 49-link certificate and reconstructed all 22 dyadics. Maximum quotient 946898870 at ratio six.",
+          "refs": [
+            "RESEARCH.md#exact-exclusion-through-a-larger-bound-at-length-seven"
           ]
         }
       ]
