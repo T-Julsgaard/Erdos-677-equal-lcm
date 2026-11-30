@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T07:07:11.056Z",
+  "updated": "2026-11-30T07:14:34.830Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1103,6 +1103,33 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#exact-contact-bound-for-seventh-root-cusp-values",
             "verify_677_length_seven_cusp_contact.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-rational-covers",
+      "state": "closed",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · rational covers of the affine quotients",
+      "scope": "Test rational Kummer covers and Galois covers with solvable group as possible inputs to integral-point descent on the genus-six quotients.",
+      "next": "Combine more Jacobian reduction orders with mod-seven cusp-class witnesses. Use the single odd-degree cusp and the dual-isogeny condition to analyze constant cyclic covers.",
+      "check": "Find a candidate cover or certify precisely which rational cyclic and Kummer covers cannot exist.",
+      "refs": [
+        "RESEARCH.md#obstruction-to-rational-kummer-covers-at-ratio-five"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T07:14:34.830Z",
+          "by": "codex-k7-rational-covers",
+          "origin": "internal",
+          "outcome": "proved",
+          "result": "All 22 quotient Jacobians have trivial rational torsion and the class H-7P0 survives modulo seven at a good prime for each ratio. Thus no geometrically connected rational Kummer cover is etale off the cusps, and every rational Galois cover of the affine quotient with geometric connectedness and deck group defined over Q has perfect group. Every geometrically cyclic prime-degree cover defined over Q would have to be unramified at the cusps.",
+          "refs": [
+            "RESEARCH.md#obstruction-to-rational-kummer-covers-at-length-seven",
+            "RESEARCH.md#rational-galois-covers-of-the-affine-quotients",
+            "verify_677_length_seven_covers.py"
           ]
         }
       ]

@@ -50,7 +50,8 @@ def derivative(y, p):
     return result
 
 
-def branches(p, points=GRID, jet=JET):
+def branches(p, points=GRID, jet=JET, ratio=5):
+    c = ratio.numerator * pow(ratio.denominator, -1, p) % p
     results = []
     for x0, y0 in points:
         x = [x0 % p, 1] + [0]*(jet-2)
@@ -58,8 +59,8 @@ def branches(p, points=GRID, jet=JET):
         product = block_product(x, p)
         inverse = pow(derivative(y0, p), -1, p)
         for k in range(1, jet):
-            y[k] = (5*product[k] - block_product(y, p)[k]) * inverse % p
-        assert block_product(y, p) == [5*z % p for z in product]
+            y[k] = (c*product[k] - block_product(y, p)[k]) * inverse % p
+        assert block_product(y, p) == [c*z % p for z in product]
         results.append((x, y))
     return results
 
@@ -149,11 +150,11 @@ class SectionArithmetic:
 class Jacobian:
     """Represent [D-D0] by L(2D0-D) for effective D of degree 14."""
 
-    def __init__(self, prime, lift=False):
+    def __init__(self, prime, lift=False, ratio=5):
         self.arithmetic = SectionArithmetic(prime, lift)
         self.prime = prime
         modulus = self.arithmetic.modulus
-        self.local_branches = branches(modulus)
+        self.local_branches = branches(modulus, ratio=ratio)
         assert len(self.local_branches)*JET > 84
         monomials = [(degree-j, j) for degree in range(0, 7, 2) for j in range(degree+1)]
         monomials.extend((degree-j, j) for degree in range(8, 13, 2) for j in range(7))
@@ -340,18 +341,21 @@ def check_rank_seven(tangents):
           " with its kernel detected by reduction at 11")
 
 
-def check_cusp_class():
-    jacobian = Jacobian(19)
-    order = 120323308
-    assert order % 7 == 0 and (order//7) % 7 != 0
+def cusp_class_is_indivisible(prime, order, ratio=5):
+    jacobian = Jacobian(prime, ratio=ratio)
+    assert order % 7 == 0
     # The fiber at x^2 = 1 is linearly equivalent to the cusp divisor.
     value = jacobian.identity
     for y in ROOTS:
         if y != BASE[1]:
             value = jacobian.add(value, jacobian.divisor((1, y)))
     projection = jacobian.times(order//7, value)
-    assert not jacobian.is_zero(projection)
     assert jacobian.is_zero(jacobian.times(7, projection))
+    return not jacobian.is_zero(projection)
+
+
+def check_cusp_class():
+    assert cusp_class_is_indivisible(19, 120323308)
     print("Cusp class: nonzero reduction modulo 7 at prime 19")
 
 

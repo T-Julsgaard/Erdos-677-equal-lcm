@@ -4,8 +4,6 @@ from math import comb
 
 from flint import nmod_mat, nmod_poly
 
-TERMS = {(7, 0): 1, (0, 0): -5, (5, 1): -14, (0, 1): 70,
-         (3, 2): 49, (0, 2): -245, (1, 3): -36, (0, 3): 180}
 CRITICAL = [-619173642240000, 0, 5276639821824, 0, -8131898880, 0, 823543]
 CUSPS = [-5, 0, 0, 0, 0, 0, 0, 1]
 ORDERS = {11: 10494744, 13: 20803743, 17: 88811768, 19: 120323308,
@@ -13,16 +11,28 @@ ORDERS = {11: 10494744, 13: 20803743, 17: 88811768, 19: 120323308,
 TORSION_FROBENIUS = [(71, 2), (19, 3), (29, 7), (43, 7), (53, 7)]
 
 
-def traces(prime, precision, extensions=6, odd=False):
+def good_model(prime, ratio):
+    if prime <= 7:
+        return False
+    critical = nmod_poly(CRITICAL, prime)
+    c = ratio.numerator * pow(ratio.denominator, -1, prime) % prime
+    scaled = nmod_poly([a*pow(c, i, prime) for i, a in enumerate(CRITICAL)], prime)
+    return critical.gcd(scaled).degree() == 0
+
+
+def traces(prime, precision, extensions=6, odd=False, ratio=5):
     """Compute the trace sums, using odd powers of 1/x for the Prym."""
     modulus = prime**precision
+    a, b = ratio.denominator, ratio.numerator
+    terms = {(7, 0): a, (0, 0): -b, (5, 1): -14*a, (0, 1): 14*b,
+             (3, 2): 49*a, (0, 2): -49*b, (1, 3): -36*a, (0, 3): 36*b}
     # At d=0 only the constant monomial occurs, in the even part.
     sums = [int(not odd)]*extensions
     for d in range(1, precision+1):
         exponent = (prime-1)*d
         width = 7*exponent+1
         polynomial = nmod_poly([0], modulus)
-        for (i, j), coefficient in TERMS.items():
+        for (i, j), coefficient in terms.items():
             polynomial[i+width*j] = coefficient
         power = polynomial**exponent
         lattice = [(i, j) for j in range(3*d + 1 - odd)
@@ -44,16 +54,14 @@ def traces(prime, precision, extensions=6, odd=False):
     return sums
 
 
-def point_counts(prime):
-    critical = nmod_poly(CRITICAL, prime)
-    scaled = nmod_poly([a*pow(5, i, prime) for i, a in enumerate(CRITICAL)], prime)
-    assert critical.gcd(scaled).degree() == 0
+def point_counts(prime, ratio=5):
+    assert good_model(prime, ratio)
     precision = 4 if prime > 24 else 5
     modulus = prime**precision
     assert precision <= prime-1 and modulus > 24*prime**3
-    factors = nmod_poly(CUSPS, prime).factor()[1]
+    factors = nmod_poly([-ratio.numerator, 0, 0, 0, 0, 0, 0, ratio.denominator], prime).factor()[1]
     counts = []
-    for r, trace in enumerate(traces(prime, precision), 1):
+    for r, trace in enumerate(traces(prime, precision, ratio=ratio), 1):
         q = prime**r
         cusps = sum(factor.degree() for factor, _ in factors if r % factor.degree() == 0)
         residue = (q-1)**2*trace + 7 + cusps
@@ -82,9 +90,7 @@ def jacobian_order(prime, counts):
 
 def prym_frobenius(prime):
     """Recover the degree-eighteen Frobenius polynomial of the Prym."""
-    critical = nmod_poly(CRITICAL, prime)
-    scaled = nmod_poly([a*pow(5, i, prime) for i, a in enumerate(CRITICAL)], prime)
-    assert prime > 7 and critical.gcd(scaled).degree() == 0
+    assert good_model(prime, 5)
     precision = 6
     modulus = prime**precision
     assert modulus**2 > 36**2*prime**9
