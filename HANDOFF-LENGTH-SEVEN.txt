@@ -60,9 +60,13 @@ residues and test equality of the actual LCMs for any candidate.
 * At ratio five, the Prym or full septic three-power division cover has
   t+1 closed cusps, where t is the depth of 3-divisibility of the Prym
   translation (992e7ad). The untwisted level-three cover gives effective
-  Runge finiteness for the zero Prym class modulo 3. Computing a numerical
-  bound for that class and determining which classes contain integral
-  points remain open. Other twists at level three have one cusp.
+  Runge finiteness for the zero Prym class modulo 3. Other twists at
+  level three have one cusp. Commit bf0d0f7 shows that this class gives
+  no computable cutoff. The cover has degree 3^18 and genus
+  14*3^18+1, and no model or Runge function for it can be written down.
+  It also covers only one of at least 3^9 classes of P(Q)/3P(Q). At any
+  odd prime, a point over K in the cusp fibre forces the translation to
+  be divisible by that prime.
 * The regular Elkies-Kumar discriminant-five chart cannot give a
   nonconstant affine modular family with h a unit (60c2bab). The
   projective model with weight-one poles is unexplored. The ratio-five
@@ -78,15 +82,31 @@ residues and test equality of the actual LCMs for any candidate.
 
 Next proof work
 
-Seek an effective height bound for at least one ratio and then check it
-against the exact search. The ratio-five three-division Runge class is a
-concrete class for which a cutoff exists and can be developed with an
-explicit normalization and pole-space calculation. A full solution still
-needs either a way to cover the nonzero translation classes or a different
-height argument. The projective discriminant-five modular equation and
-genuinely nonabelian covers are open constructive alternatives. If pursuing
-grid arithmetic, use the tangency orders to look for relations with
-bounded smooth factors before expanding character tests further.
+Claude replayed the grid-divisor, edge-reciprocity, halving, torsion,
+cusp-contact and arbitrary-contact verifiers on 30 November 2026. All 22
+ratios passed as recorded.
+
+Every route documented so far ends at one of two missing inputs. A
+length-seven cutoff needs either of these:
+
+1. A provable finite-index subgroup of J(Q), or of the Prym A(Q), with a
+   rank upper bound, at each ratio. A single ratio already gives a partial
+   exclusion. The length-five
+   Abelian-logarithm and lattice method would then apply. The real-branch
+   integral bound is already in RESEARCH.md. A 2-descent needs étale
+   algebras of degree 2016 or 4095 at every ratio.
+2. An effective irrationality exponent below 14/5 for (b/a)^(2/7). This
+   threshold is sharp for every rational function on the septic
+   (a0abcc7).
+
+The problem at length seven is equivalent to finding the integral points
+on the 22 curves aF(Y)=bF(X) in the admissible residue classes modulo 60.
+For primes above seven the link structure follows from the product
+equation. No effective Siegel theorem is known for these curves: they
+have one closed cusp, no nonconstant units, and no Galois structure.
+Open constructive alternatives are the projective discriminant-five
+modular equation, and nonabelian covers whose cusp fibre splits for every
+class.
 
 The pre-existing working change in HANDOFF.txt belongs to the user and
-was left intact. No commits were pushed.
+was left intact by both agents. No commits were pushed.
