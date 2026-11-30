@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-29T23:42:52.924Z",
+  "updated": "2026-11-30T00:35:32.160Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -911,6 +911,60 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#lean-reductions-for-lengths-five-and-six",
             "lean/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-pell-approximation",
+      "state": "closed",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · effective Pell approximation",
+      "scope": "All 22 admissible length-seven ratios. Use the four prime-power links at offsets ±2 to convert the centered quadratic approximation into an exact search over convergents.",
+      "next": "Derive explicit denominator and approximation bounds, then replay the known search and check an enlarged bound.",
+      "check": "Certify coverage for every admissible ratio with unrestricted later start. Compare effective irrationality estimates to the required exponent.",
+      "refs": [
+        "RESEARCH.md#approximation-from-two-symmetric-positions-at-pell-lengths",
+        "https://arxiv.org/abs/2111.01044"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T00:30:00.638Z",
+          "by": "codex-k7-pell",
+          "origin": "internal",
+          "outcome": "proved",
+          "result": "Replayed the 49-link certificate and used the four links at offsets ±2 to exclude all 22 ratios through earlier start 2^1048576, with later start unrestricted. Largest dyadic partial quotient 70,874,162 at ratio 6. Direct Voutier bounds give no exponent below 14/5, so this certificate leaves the higher range open.",
+          "refs": [
+            "RESEARCH.md#exact-exclusion-through-a-larger-bound-at-length-seven",
+            "verify_677_length_seven.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-genus-six",
+      "state": "ready",
+      "priority": "high",
+      "claim": null,
+      "title": "Length 7 · trigonal genus-six arithmetic",
+      "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
+      "next": "Compute two good-reduction Jacobian orders for a pilot ratio, then test independence of known rational divisor classes by reduction.",
+      "check": "Use exact finite-field counts and divisor-class computations to bound torsion and certify a rank lower bound before attempting descent.",
+      "refs": [
+        "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
+        "https://www.impan.pl/shop/en/publication/transaction/download/product/83210"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T00:35:32.160Z",
+          "by": "codex-k7-curves",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Certified good reduction and genus-six trigonal quotients for all 22 ratios, all simple branch loci, five split rational fibers, and a nonzero real cusp integral below 1/(8aX^4). Ratio 5 has a rational branch point at t=-2. A global cutoff still needs Jacobian arithmetic.",
+          "refs": [
+            "RESEARCH.md#genus-six-quotients-at-length-seven",
+            "verify_677_length_seven_curves.gp"
           ]
         }
       ]

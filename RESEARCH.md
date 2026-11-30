@@ -882,6 +882,33 @@ Two Lean reductions put the case analysis above into the Left to Solve proof tre
 
 Splitting the length-six `H1` into its four ratios $2,5/2,5,10$ needs a further reduction, which the site accepts only after this one is merged. Proving any hypothesis in Lean would need elliptic or genus-two logarithm bounds, Mordell–Weil bases, or Chabauty, none of which Mathlib has.
 
+## Genus-six quotients at length seven
+
+For each of the [22 defect ratios](#exact-exclusion-through-a-larger-bound-at-length-seven), let $C$ be the projective closure of $aF(Y)=bF(X)$ with $F(X)=X(X^2-1)(X^2-4)(X^2-9)$. The points at infinity are the seven distinct points $[1:t:0]$ with $t^7=b/a$. A singularity on the affine chart would require $F'(X)=F'(Y)=0$. The polynomial of critical values, up to its leading scalar, is given by
+
+$$R(z)=\operatorname{Res}_X(F'(X),F(X)-z)
+ =823543z^6-8131898880z^4+5276639821824z^2-619173642240000.$$
+
+The [PARI/GP check](verify_677_length_seven_curves.gp) certifies that $R(z)$ and $R((b/a)z)$ are coprime at one prime in $\{11,13,17\}$ for every ratio. These primes also preserve distinct points at infinity since $p\nmid 7ab$. Hence each septic is smooth over $\mathbb Q$, and the indicated prime gives good reduction. Its genus is $15$.
+
+The involution $(X,Y)\mapsto(-X,-Y)$ fixes the origin and each of the seven points at infinity. Riemann–Hurwitz gives genus six for the smooth quotient $D$. Since the involution negates $X$ and fixes $t=Y/X$ and $u=X^2$, the latter generate the invariant field. They give the cubic model
+
+$$ (at^7-b)u^3-14(at^5-b)u^2+49(at^3-b)u-36(at-b)=0.$$
+
+Projection to $t$ has degree three. On $C$ a generic line $Y=tX$ meets the septic at the origin and six other points, which form three pairs under the involution. The 49 points with $X,Y\in\{-3,\ldots,3\}$ give 25 rational points on $D$, including the image $O$ of the origin. A collision requires a point on the quotient with $u$ an integer square and $t\sqrt{u}$ a positive integer. These two centers must also obey the gap and defect conditions. The finite-field models at the certified primes inherit the same tame involution.
+
+The discriminant in $u$ has degree sixteen in $t$ and is squarefree for each ratio. Its roots account for the sixteen simple branch points of the trigonal map by Riemann–Hurwitz. The verifier factors it over $\mathbb Q$. It is irreducible for 21 ratios. At ratio $5$ it factors as $t+2$ times an irreducible polynomial of degree fifteen, up to a nonzero scalar.
+
+Write $c=b/a$. The fiber at $t=c$ contains $O$ and the two rational points with $u=7/(c^2+c+1)$ and $u=7/(c^2-c+1)$. The factorization follows by setting $t=c$ in the cubic and taking out $u$. This gives two additional rational points whenever the corresponding $u$ is outside $\{1,4,9\}$. Four other split fibers, at $t=0,\infty,1,-1$, come from the grid.
+
+The real positive branch of $aF(y)=bF(x)$ has $y>x$ for $x\ge4$ and $y/x\to\alpha=(b/a)^{1/7}$ as $x\to\infty$. Let $P$ be the quotient point with centers $X,Y$ on this branch and $Q$ the image of $[1:\alpha:0]$. The plane-curve adjunction differentials are $P_0(x,y)\,dx/(aF'(y))$ for monomials $P_0$ of total degree at most four. The two degree-one and four degree-three monomials give the six invariant differentials. In particular $\omega=x\,dx/(aF'(y))$ descends to $D$. Since $F'(y)>2y^6$ for $y\ge4$,
+
+$$0<\left|\int_Q^P\omega\right|
+ =\int_X^\infty\frac{x\,dx}{aF'(y(x))}
+ <\frac{1}{8a X^4}.$$
+
+The interval on the real branch fixes the logarithm of $[P-Q]$ in the Jacobian. This supplies the upper bound needed to adapt the [length-five Abelian logarithm argument](#effective-finiteness-for-five-length-five-ratios). The next arithmetic input is a certified rank and a finite-index subgroup of $\operatorname{Jac}(D)(\mathbb Q)$, starting with the classes of the 25 grid points relative to $O$. A numerical cutoff would also require certified height and period bounds in genus six.
+
 ## Product ratios that are perfect powers
 
 Fix $k\ge5$. If the reduced product ratio is $b/a=(u/v)^e$ for $e>1$ dividing $k$, an explicit bound on the earlier start reduces the entire ratio case to a finite search. The [verifier](verify_677_power_ratios.py) rules out all 54 eligible length and ratio pairs through length thirty. In particular it excludes ratio $8$ at length nine and ratios $4,9,36,9/4$ at length ten. These exclusions hold for the product equation itself with disjoint blocks.
@@ -1009,6 +1036,28 @@ $$\left|\alpha^2-\frac{Y^2-u^2}{X^2-u^2}\right|\ll_k X^{-4},$$
 where the implied constant can be computed by bounding the Taylor remainder and using the finite list of ratios at length $k$.
 
 The Pell equation gives $u\le k-1$ and $u\equiv k-1\pmod 2$, so $X-u$ and $X+u$ are twice two entries of the earlier block. The same two positions give $Y-u$ and $Y+u$ in the later block. The four edge products between these positions are pairwise coprime and their product divides both $X^2-u^2$ and $Y^2-u^2$. The edge lower bounds above therefore give $q\ll_{k,\epsilon}X^{2-4/k+4\epsilon}$ for the reduced denominator. In terms of $q$, the approximation error is $O_{k,\eta}(q^{-\eta})$ for any $\eta<2k/(k-2)$, with effective constants. At length seven this permits every exponent below $14/5$. To turn the estimate into a start bound for an individual ratio, it suffices to have an effective lower bound for rational approximations to $(b/a)^{2/k}$ with an exponent below $2k/(k-2)$.
+
+### Exact exclusion through a larger bound at length seven
+
+The defect values at length seven are $12\cdot 2^{e_2}3^{e_3}5^{e_5}$. Here $e_2$ is $0,2,1,2$ in order for $n\bmod 4$, $e_3=1$ exactly for $n\equiv2\pmod3$, and $e_5=1$ exactly for $n\equiv3,4\pmod5$. This follows by counting multiples of $2,4,3,5$ in the block and subtracting the first at each power. The Chinese remainder theorem makes the three choices independent. The admissible ratios are the 22 products $2^i3^j5^\ell>1$ with $-2\le i\le2$ and $-1\le j,\ell\le1$, and the largest is $60$.
+
+Use the undoubled centers $X=n+4$ and $Y=m+4$, and put $F(X)=X(X^2-1)(X^2-4)(X^2-9)$. If $z=X^2-4$, then
+
+$$F(X)^2=z^7 W(z),\qquad W(z)=1-\frac{42}{z^2}-\frac{44}{z^3}+\frac{465}{z^4}+\frac{900}{z^5}.$$
+
+For $z\ge12$, we have $0<1-W(z)<46/z^2$ and $W(z)>2/3$. Also $W'(z)>0$, since its numerator over $z^6$ is $84z^3+132z^2-1860z-4500$. On $[2/3,1]$ the derivative of $w^{1/7}$ is at most $3/14$. Write $\beta=(b/a)^{2/7}<4$ and $p/q=(Y^2-4)/(X^2-4)$ in lowest terms. The product equation gives
+
+$$0<\beta-\frac pq
+ =\beta\left(1-\left(\frac{W(X^2-4)}{W(Y^2-4)}\right)^{1/7}\right)
+ <\frac{40}{(X^2-4)^2}.$$
+
+Apply the [49-link certificate](#every-pair-of-entries-needs-a-prime-power-link) to the four pairs between the offsets $-2,2$ on the two sides. Four pairwise coprime powers greater than $100$ divide both $X^2-4$ and $Y^2-4$. Thus $X^2-4\ge Gq$ with $G=101^4$, and $0<\beta-p/q<40/(G^2q^2)$.
+
+Fix a center bound $H$ and a dyadic denominator $S>H^4$. The exact dyadic $r=\lfloor S\beta\rfloor/S$ differs from $\beta$ by less than $1/S$. A collision with $X\le H$ would have $q\le(H^2-4)/G$, so $|r-p/q|<41/(G^2q^2)<1/(2q^2)$. Legendre's criterion puts $p/q$ among the convergents of $r$. The verifier checks that the reduced denominator of $r$ exceeds $(H^2-4)/G$, so $p/q$ would be an earlier convergent. If $A$ is the largest partial quotient of $r$, every earlier convergent has error at least $1/((A+2)q^2)$ by the complete-quotient formula. Hence $41(A+2)\le G^2$ rules out the collision.
+
+The verifier replays the 49-link result, then checks the two dyadic conditions for every ratio with $H=2^B+4$. It batches exact Euclidean steps only when the continued fractions of two bounds from the leading bits agree. Both bounds bracket the fraction strictly, so every batched step is an actual quotient. Run the [verifier](verify_677_length_seven.py) with `--exponent 1048576 --workers 12 --flint` to check all earlier starts through $n=2^{1048576}$, with the later start unrestricted. The largest partial quotient in that run was $70{,}874{,}162$ at ratio $6$. The script also supports roots computed with Python integers by omitting `--flint`.
+
+The approximation would give a global cutoff with an effective irrationality exponent strictly below $14/5$. Direct substitution of the 22 ratios into Voutier's Theorem 2.1 with the smaller tabulated $D_7$ gives no such exponent. The lowest exponent from these substitutions is greater than $4.25$, at $6/5$. This leaves larger starts open. [Voutier, Theorems 2.1–2.2 and Table 1](https://arxiv.org/pdf/2111.01044)
 
 ## Bounds on the number of low-degree entries
 
