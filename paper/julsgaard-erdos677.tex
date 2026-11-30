@@ -39,8 +39,13 @@ elliptic Chabauty at \(2\) on a cover of rank four over a sextic field.
 For the remaining five ratios, Vogler's explicit lower bound for linear
 forms in abelian logarithms gives an upper bound on the solutions,
 which lattice reduction lowers into the range of an exact
-continued-fraction search. The computations are certified and
-published with the paper.
+continued-fraction search. Length seven remains open. There we exclude
+all earlier starts \(n\leq2^{134217728}\), and we reduce each of the
+\(22\) ratios to an effective irrationality measure for
+\((b/a)^{2/7}\) with exponent below \(14/5\), an exponent that no
+rational function on the curve improves. We also record why the
+methods used for lengths five and six do not yet apply there. The
+computations are certified and published with the paper.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -76,6 +81,27 @@ Overlapping blocks can share a least common multiple. For example
 \(M_5(4)=M_5(5)=2520\) and \(M_6(3)=M_6(4)=2520\). The hypothesis
 \(m\geq n+k\) is therefore needed, and several of these overlaps
 appear below as the only solutions of the equations we study.
+
+The question remains open at length seven, and Section~\ref{sec:seven}
+gives partial results there. We prove that there are no integers
+\(0\leq n\leq2^{134217728}\) and \(m\geq n+7\) with
+\(M_7(m)=M_7(n)\) (Theorem~\ref{thm:search7}). For each of the \(22\)
+possible ratios \(b/a\), an effective irrationality measure for
+\((b/a)^{2/7}\) with exponent below \(14/5\) would bound all
+collisions with that ratio (Corollary~\ref{cor:measure7}), and no
+rational function on the curve gives a better exponent
+(Theorem~\ref{thm:contact7}). We do not know such a measure. The
+genus-six quotient curves have geometrically simple Jacobians of rank
+at least six, their genus, and the septic curves have Jacobians of
+rank at least \(15\), their genus, at every ratio. At ratio \(5\)
+these ranks are at least \(11\) and \(20\). The affine curves have no nonconstant units, the rationally based
+abelian covers of two-power degree have a single closed point at
+infinity, and families of
+\(\mathrm{GL}_2\)-type with coefficient fields having a prime of
+residue field \(\F_2\) or \(\F_3\) are isotrivial
+(Proposition~\ref{prop:obstructions7}). These facts block the classical form
+of Chabauty's method and the direct use of units, of Runge's method
+and of elliptic families.
 
 \subsection*{History and relation to earlier work}
 
@@ -135,7 +161,8 @@ We use a different argument for each kind of ratio.
   field. That curve has rank four, and elliptic Chabauty at \(2\)
   determines the points.
 \end{itemize}
-Section~\ref{sec:proof} assembles the proof and
+Section~\ref{sec:proof} assembles the proof,
+Section~\ref{sec:seven} treats length seven, and
 Appendix~\ref{app:verification} lists the commands that verify each
 computation.
 
@@ -151,7 +178,9 @@ two-cover descent and a class-group computation at ratio \(4/3\), and
 for lower bounds on ranks that the PARI/GP verifiers later make exact.
 All other steps, including every rank upper bound, height bound,
 lattice reduction and search, are checked by the PARI/GP and Python
-verifiers in exact or interval arithmetic.
+verifiers in exact or interval arithmetic. At length seven we also
+use FLINT \cite{flint} for continued fractions and one Node.js program
+for point counts over finite fields.
 
 \section{Defects and product equations}\label{sec:defect}
 
@@ -1196,12 +1225,399 @@ ratio at every fixed length, since the integral points of the affine
 curves are close to a real cusp. The obstacle at larger lengths is
 the growth of the genus and of the ranks, which makes the explicit
 constants and the lattice computations much larger.
+Section~\ref{sec:seven} describes what is known at length seven.
+
+\section{Partial results at length seven}\label{sec:seven}
+
+The question remains open at length seven. This section records what
+the methods above give there: an exact exclusion of all earlier starts
+up to a very large bound (Theorem~\ref{thm:search7}), a reduction of
+each ratio to an effective irrationality measure
+(Corollary~\ref{cor:measure7}) together with a proof that no rational
+function on the curve gives a better exponent
+(Theorem~\ref{thm:contact7}), and the obstructions met by the other
+arguments (Proposition~\ref{prop:obstructions7}). None of these
+results excludes collisions with \(n>2^{134217728}\).
+
+\subsection{Defects and the curves}
+
+By Lemma~\ref{lem:defect}, \(D_7(n)=12\cdot2^{e_2}3^{e_3}5^{e_5}\),
+where \(e_2=0,2,1,2\) for \(n\equiv0,1,2,3\pmod 4\), \(e_3=1\) exactly
+when \(n\equiv2\pmod3\), and \(e_5=1\) exactly when
+\(n\equiv3,4\pmod5\), with the exponent zero otherwise. The three
+choices are independent by the Chinese remainder theorem. By
+Lemma~\ref{lem:collision} a collision has a ratio
+\(b/a=2^i3^j5^\ell>1\) with \(-2\leq i\leq2\) and
+\(-1\leq j,\ell\leq1\). There are \(22\) such ratios, the largest
+being \(60\).
+
+Put \(X=n+4\), \(Y=m+4\) and
+\[
+  F_7(z)=z(z^2-1)(z^2-4)(z^2-9),
+\]
+so that \(P_7(n)=F_7(X)\). A collision with \(m\geq n+7\) gives a
+solution of
+\begin{equation}\label{eq:prod7}
+  aF_7(Y)=bF_7(X),\qquad X\geq4,\qquad Y\geq X+7.
+\end{equation}
+Let \(\mathcal C_{b/a}\) be the projective closure of this equation in
+the plane, and \(\iota(X,Y)=(-X,-Y)\). We write \(\mathcal D_{b/a}\) for
+the quotient \(\mathcal C_{b/a}/\iota\), \(J_{b/a}\) for its Jacobian
+and \(A_{b/a}=\operatorname{im}(1-\iota)\) for the Prym variety in the
+Jacobian of \(\mathcal C_{b/a}\).
+
+\begin{proposition}\label{prop:curves7}
+For each of the \(22\) ratios the following hold.
+\begin{enumerate}
+\item[(a)] \(\mathcal C_{b/a}\) is a smooth plane septic of genus
+  \(15\). Its seven points at infinity \([1:t:0]\), \(at^7=b\), form a
+  single closed point.
+\item[(b)] The quotient \(\mathcal D_{b/a}\) is smooth of genus six.
+  The functions \(t=Y/X\) and \(u=X^2\) generate its function field,
+  with the trigonal model
+  \[
+    (at^7-b)u^3-14(at^5-b)u^2+49(at^3-b)u-36(at-b)=0.
+  \]
+\item[(c)] \(J_{b/a}\) and the nine-dimensional \(A_{b/a}\) are
+  geometrically simple, and the Jacobian of \(\mathcal C_{b/a}\) is
+  isogenous to \(J_{b/a}\times A_{b/a}\).
+\item[(d)] \(J_{b/a}(\Q)\) is torsion-free.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch of proof]
+A singular point of the affine curve would need \(F_7'(X)=F_7'(Y)=0\).
+The critical values of \(F_7\) are the roots of
+\[
+  R(z)=823543z^6-8131898880z^4+5276639821824z^2-619173642240000,
+\]
+and the verifier checks that \(R(z)\) and \(R((b/a)z)\) are coprime
+modulo one prime \(p\in\{11,13,17\}\) with \(p\nmid7ab\), which also
+keeps the points at infinity distinct. The polynomial \(at^7-b\) is
+irreducible, since a nonzero valuation of \(b/a\) is prime to seven.
+The involution fixes the origin and the seven points at infinity, so
+Riemann--Hurwitz gives genus six for the quotient, and the invariants
+\(t,u\) give the displayed model. For~(c) and~(d) the verifier counts
+points on \(\mathcal C_{b/a}\) and \(\mathcal D_{b/a}\) over
+\(\F_{p^j}\), \(j\leq6\), at good primes among \(11,13,17,19\), and
+over the larger fields needed for the Prym, by a \(p\)-adic trace
+formula. It recovers the Frobenius polynomials and checks that at
+two primes the polynomial of \(J_{b/a}\), and at one prime the
+polynomial of \(A_{b/a}\), is irreducible with no root of unity other
+than one among the ratios of its roots. Then every power of Frobenius
+generates the same field, and Tate's theorem \cite{tate} shows that the
+reductions, and hence \(J_{b/a}\) and \(A_{b/a}\), are geometrically
+simple. Rational torsion injects into the reductions at odd good
+primes, and the orders at \(11,13,17,19,23,29\) have greatest common
+divisor one.
+\end{proof}
+
+A collision gives the point of \(\mathcal D_{b/a}\) with \(t=Y/X\) and
+\(u=X^2\). The \(49\) points with \(X,Y\in\{-3,\ldots,3\}\) give \(25\)
+rational points on \(\mathcal D_{b/a}\), which we call grid points.
+
+\subsection{Shared prime powers}
+
+Suppose \(M_7(m)=M_7(n)\) with \(m\geq n+7\). Every prime power
+\(p^e>100\) that exactly divides the common least common multiple
+divides exactly one entry of each block, since \(p^e>7\). Assign it to
+the pair of positions \((i,j)\), \(-3\leq i,j\leq3\), with
+\(p^e\mid X+i\) and \(p^e\mid Y+j\), and let \(W_{ij}\) be the product
+of the powers assigned to \((i,j)\). The \(W_{ij}\) are pairwise
+coprime, and \(W_{ij}\) divides both \(X+i\) and \(Y+j\).
+
+\begin{proposition}\label{prop:links7}
+Every collision with \(n>2^{5424}\) has \(W_{ij}>1\) for all \(49\)
+pairs \((i,j)\). Moreover, for every \(\varepsilon>0\) there are
+effective constants \(c_1,c_2>0\) and an effective threshold beyond
+which every collision satisfies
+\[
+  c_1(n+1)^{1/7-\varepsilon}\leq W_{ij}\leq c_2(n+1)^{1/7+\varepsilon}
+\]
+for all \(i,j\).
+\end{proposition}
+
+\begin{proof}[Sketch of proof]
+Fix \((i,j)\) and write the product equation as \(P(z,w)=0\) with
+\(z=n+i\) and \(w=m+j\). The verifier constructs the truncated power
+series \(r(z)\) of the branch of \(P=0\) through \((0,0)\) and an
+integral polynomial \(H(z,w)\) of total degree at most \(N-s\), with
+\(N=7(s-1)+22\), such that \((w-r(z))H\equiv hP\pmod{z^N}\) for a
+nonzero \(h\). At a collision, a prime power assigned to a pair \((i,j')\)
+with \(j'\neq j\) divides \(z\), and its \(N\)-th power divides
+\(H(z,w)\) up to a bounded factor, because \(w-r(z)\) has small
+valuation there. Hence the denominator of the rational number
+\(H(z,w)/z^N\) divides \((BSW_{ij})^N\) for explicit constants \(B,S\),
+while \(|H(z,w)/z^N|\leq A/z^s\). This gives
+\(z^s\leq A(BSW_{ij})^N\) unless \(H(z,w)=0\). The polynomial \(P\) is irreducible
+\cite[Theorem~4]{rakaczki}, so the resultant of \(P\) and \(H\) in
+\(w\) is nonzero. After removing a factor \(z^{6N}\) it has degree at
+most \(15\), and the Cauchy bound for its roots bounds the common
+zeros. With \(s=1\) and \(W_{ij}=1\) this gives the first statement.
+Letting \(s\) grow gives the lower bound, and since the seven weights
+in a row divide one entry, the lower bound for the other six gives the
+upper bound.
+\end{proof}
+
+\subsection{Approximation from two symmetric positions}
+
+Put \(\beta=(b/a)^{2/7}\), which is irrational and smaller than \(4\),
+and \(z=X^2-4\). Expanding the product,
+\begin{equation}\label{eq:W7}
+  F_7(X)^2=z^7W(z),\qquad
+  W(z)=1-\frac{42}{z^2}-\frac{44}{z^3}+\frac{465}{z^4}+\frac{900}{z^5}.
+\end{equation}
+
+\begin{lemma}\label{lem:pell7}
+Let \((X,Y)\) satisfy~\eqref{eq:prod7}, and let \(p/q\) be
+\((Y^2-4)/(X^2-4)\) in lowest terms. Then
+\[
+  0<\beta-\frac pq<\frac{40}{(X^2-4)^2}.
+\]
+If moreover the pair comes from a collision with \(n>2^{5424}\), then
+\(X^2-4\geq101^4q\).
+\end{lemma}
+
+\begin{proof}
+For \(z\geq12\) one has \(0<1-W(z)<46/z^2\) and \(W(z)>2/3\), and
+\(W'(z)>0\) since the numerator of \(W'(z)\) over \(z^6\) is
+\(84z^3+132z^2-1860z-4500\). The product equation gives
+\[
+  \frac pq=\beta\Bigl(\frac{W(X^2-4)}{W(Y^2-4)}\Bigr)^{1/7},
+\]
+and the ratio inside lies in \((2/3,1)\) because \(Y>X\geq4\). It
+exceeds \(W(X^2-4)>1-46/(X^2-4)^2\), since \(W<1\). The derivative of
+\(w^{1/7}\) on \([2/3,1]\) is at most \(3/14\), and \(\beta<4\), so
+\(\beta-p/q<4\cdot\frac{3}{14}\cdot46/(X^2-4)^2<40/(X^2-4)^2\). For the second claim, the four
+weights \(W_{ij}\) with \(i,j\in\{-2,2\}\) are pairwise coprime,
+greater than \(100\) by Proposition~\ref{prop:links7}, and divide both
+\(X^2-4\) and \(Y^2-4\).
+\end{proof}
+
+Fix a bound \(H\) on the centre and put \(G=101^4\). A collision with
+\(2^{5424}<n\) and \(X\leq H\) gives, by Lemma~\ref{lem:pell7}, a
+fraction \(p/q\) with \(q\leq(H^2-4)/G\) and
+\(0<\beta-p/q<40/(G^2q^2)\). Let \(r=\lfloor S\beta\rfloor/S\) with
+\(S\) a power of two greater than \(H^4\). Then
+\(|r-p/q|<41/(G^2q^2)<1/(2q^2)\), so \(p/q\) is a convergent of \(r\)
+by Legendre's criterion. The verifier checks that the reduced
+denominator of \(r\) exceeds \((H^2-4)/G\), so \(p/q\) is not \(r\)
+itself. If \(A\) is the largest partial quotient of \(r\), every such
+convergent satisfies \(|r-p/q|\geq1/((A+2)q^2)\). The inequality
+\(41(A+2)\leq G^2\) therefore excludes every collision with
+\(X\leq H\).
+
+\begin{theorem}\label{thm:search7}
+There are no integers \(0\leq n\leq2^{134217728}\) and \(m\geq n+7\)
+with \(M_7(m)=M_7(n)\).
+\end{theorem}
+
+\begin{proof}
+For \(n\leq2^{5424}\) the exact search of Section~\ref{sec:search},
+with the later start unrestricted, finds no collision at any of the
+\(22\) ratios. For \(2^{5424}<n\leq2^{134217728}\) apply the argument
+above with \(H=2^{134217728}+4\). Over the \(22\) ratios the largest
+partial quotient of the dyadic approximation \(r\) is
+\(A=20{,}820{,}542{,}277\), at ratio \(3\), and
+\(41(A+2)<10^{12}<101^8=G^2\). The continued fractions were computed
+by the half-gcd algorithm of FLINT \cite{flint}, and the verifier
+reconstructs each dyadic exactly from its partial quotients before
+taking their maximum.
+\end{proof}
+
+\subsection{A sharp reduction to an irrationality measure}
+
+Lemma~\ref{lem:pell7} turns any effective irrationality measure for
+\(\beta\) with exponent below \(14/5\) into a bound for the
+collisions.
+
+\begin{corollary}\label{cor:measure7}
+Suppose that for a ratio \(b/a\) there are effective constants
+\(c>0\) and \(\kappa<14/5\) with \(|\beta-p/q|>cq^{-\kappa}\) for all
+rationals \(p/q\). Then every collision with ratio \(b/a\) at length
+seven has \(n\) bounded by an effective constant.
+\end{corollary}
+
+\begin{proof}
+Let \(\varepsilon>0\). By Proposition~\ref{prop:links7}, beyond an
+effective threshold the four weights of Lemma~\ref{lem:pell7} are at
+least \(c_1(n+1)^{1/7-\varepsilon}\), so
+\(q\ll X^{2-4/7+4\varepsilon}=X^{10/7+4\varepsilon}\) with effective
+constants. Lemma~\ref{lem:pell7} then gives
+\(0<\beta-p/q\ll X^{-4}\ll q^{-\eta}\) for every
+\(\eta<14/5\) once \(\varepsilon\) is small. Taking
+\(\kappa<\eta<14/5\), the hypothesis bounds \(q\) effectively. Since
+\(\beta\) is irrational, this bounds \(\beta-p/q\) away from zero, and
+Lemma~\ref{lem:pell7} bounds \(X\).
+\end{proof}
+
+No rational function on the septic gives a better exponent than the
+one used in Lemma~\ref{lem:pell7}. Let \(Q\) be the real point at
+infinity of \(\mathcal C_{b/a}\), with slope \(\alpha=(b/a)^{1/7}\).
+
+\begin{theorem}\label{thm:contact7}
+Let \(f\in\Q(\mathcal C_{b/a})\) be nonconstant of degree \(N\) and
+finite at \(Q\), and let \(T\) be the order of vanishing of
+\(f-f(Q)\) at \(Q\). Then \(7T\leq\frac{14}{5}N\). Equality holds for
+\(f=(Y^2-4)/(X^2-4)\), which has \(N=10\) and \(T=4\).
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+If \(f(Q)\) is rational, \(f-f(Q)\) vanishes to order \(T\) at all
+seven conjugate points at infinity, so \(7T\leq N\). Otherwise suppose
+\(7T>\frac{14}{5}N\). Then \(f-f\circ\iota\) has at most \(2N<7T\)
+poles and vanishes to order at least \(T\) at the seven points at
+infinity, which \(\iota\) fixes, so \(f=f\circ\iota\). Thus \(f\)
+descends to \(\mathcal D_{b/a}\) with degree \(d=N/2\) and contact
+order \(e=T/2\). Riemann--Hurwitz gives \(7(e-1)\leq10+2d\), hence
+\(d\leq21\). The trigonal map \(t\) is the only map of degree three up
+to automorphisms of the target, and maps of degree two or four are
+excluded by bidegree and adjunction arguments on
+\(\mathbb P^1\times\mathbb P^1\). Fifteen pairs \((d,e)\) with
+\(5\leq d\leq21\) remain. For each, Riemann--Roch gives a space of
+pairs \((g,h)\) of sections of dimension at least \(7k-d-5\),
+\(k=\lceil(d+6)/7\rceil\), satisfying linear interpolation conditions
+at the points at infinity. The verifiers show that the interpolation
+spaces are too small: modulo \(101\) when \(f(Q)\) is a rational
+multiple of \(\alpha^j\), \(1\leq j\leq6\), and in general after
+reducing the values at infinity modulo the good primes \(11\) and
+\(17\), by an exhaustive search over \(209{,}160\) normalised tuples of
+values. Four systems reach their threshold over \(\F_{11}\). In each,
+a resultant shows that the map would have degree at least \(26\) on
+the septic, more than the permitted \(16\) or \(24\). Finally, the
+numerator and denominator of \((Y^2-4)/(X^2-4)\) share four grid zeros,
+leaving degree ten, and~\eqref{eq:W7} gives contact order four.
+\end{proof}
+
+For an integral point \(P\) near \(Q\) and a function \(f\) with poles
+only at grid points, the denominator of \(f(P)\) comes from the shared
+prime powers at the poles. By Proposition~\ref{prop:links7} it has
+size \(X^{N/7+o(1)}\), while \(|f(P)-f(Q)|\asymp X^{-T}\). The
+resulting approximation exponent \(7T/N\) is therefore at most \(14/5\)
+by Theorem~\ref{thm:contact7}, and \((Y^2-4)/(X^2-4)\) attains it.
+
+We do not know an effective irrationality measure with exponent below
+\(14/5\) for any of the \(22\) numbers \(\beta\). Substituting the
+ratios directly into Voutier's effective measures from hypergeometric
+functions \cite{voutier} gives exponents above \(4.25\). Rescaling by
+seventh powers before substituting does better, and the best exponent
+we found, among rescalings with denominators below \(3000\), is about
+\(3.74\), at ratio \(12\).
+
+\subsection{Obstructions to the methods of lengths five and six}
+
+The length-five argument of Section~\ref{sec:arch} needs a subgroup of
+finite index in a Mordell--Weil group together with an upper bound for
+its rank. The following results explain why the other approaches do
+not apply directly at length seven. The arguments are long, and we
+only indicate the main steps and the verifiers that check the
+computations.
+
+\begin{proposition}\label{prop:obstructions7}
+For each of the \(22\) ratios the following hold.
+\begin{enumerate}
+\item[(a)] \(\operatorname{rank}J_{b/a}(\Q)\geq6\), the genus of
+  \(\mathcal D_{b/a}\), and \(\operatorname{rank}A_{b/a}(\Q)\geq9\).
+  Hence the Jacobian of \(\mathcal C_{b/a}\) has rank at least \(15\),
+  the genus of \(\mathcal C_{b/a}\).
+\item[(b)] At ratio \(5\), \(\operatorname{rank}J_{5}(\Q)\geq11\), so
+  the Jacobian of \(\mathcal C_5\) has rank at least \(20\).
+\item[(c)] The Galois image on the \(2\)-adic Tate module of
+  \(J_{b/a}\) is \(\operatorname{GSp}_{12}(\Z_2)\), and \(J_{b/a}[\ell]\)
+  is irreducible for \(\ell=3,5,7\).
+\item[(d)] Neither \(\mathcal C_{b/a}\) nor \(\mathcal D_{b/a}\) minus
+  its points at infinity has a nonconstant unit, even over
+  \(\overline\Q\).
+\item[(e)] Let \(Y\to\mathcal D_{b/a}\) or \(Y\to\mathcal C_{b/a}\) be
+  a geometrically connected cover over \(\Q\) that is geometrically
+  Galois with abelian group of two-power order, étale over the compact
+  curve and with a rational point. Then \(Y\) has a single closed point
+  above the points at infinity. The same holds for such covers of
+  \(\mathcal D_{b/a}\) minus its points at infinity that may ramify at
+  infinity, provided a rational point of the cover lies over a point
+  coming from an integral point of the septic.
+\item[(f)] Let an abelian scheme over \(\mathcal C_{b/a}\) or
+  \(\mathcal D_{b/a}\) minus the points at infinity have an action of a
+  number field \(E\) whose degree equals the relative dimension. If
+  \(E\) has a prime with residue field \(\F_2\) or \(\F_3\), the family
+  is isotrivial. In particular neither affine curve carries a
+  non-isotrivial elliptic scheme over \(\Q\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch of proof]
+For~(a), the verifier multiplies the classes of seven grid points,
+relative to a base grid point, by \(\#J_{b/a}(\F_p)\) at a good prime
+\(p\in\{11,13,17\}\), and computes their coordinates in the formal
+group modulo \(p^2\) by Riemann--Roch arithmetic on the curve
+\cite{khurimakdisi}. The images have rank six over \(\F_p\), and
+torsion-freeness turns this into independence. For the Prym, the
+verifier applies the same method on \(\mathcal C_{b/a}\) to the nine
+classes \([P-\iota P]\) of grid points, multiplied by
+\(\#A_{b/a}(\F_p)\) with \(p=11\) at \(17\) ratios, \(p=13\) at
+\(6/5,15/4,10,20\) and \(p=17\) at \(12\), and pairs them with the nine
+anti-invariant differentials. The images have rank nine over \(\F_p\).
+No torsion hypothesis is needed here, since the formal group is
+torsion-free for \(p>2\). The rank of the Jacobian of
+\(\mathcal C_{b/a}\) follows from
+Proposition~\ref{prop:curves7}(c). For~(b), the same
+method in the generalized Jacobian with modulus the points at infinity
+gives \(16\) independent directions modulo \(13\), using reductions at
+\(11,13,17,53\). At most five of them come from the torus, by a
+valuation argument at the primes of bad reduction, which leaves rank at
+least \(11\), and \(11+9=20\). For~(c), a
+prime of multiplicative reduction with a node of thickness one gives a
+transvection in the image, and Frobenius elements at two further
+primes force the closure of the transvection directions to be
+everything \cite{hall}. Irreducibility modulo \(\ell\) follows from the
+factorization degrees of Frobenius polynomials at primes up to \(73\).
+For~(d), the degree-zero divisors supported at infinity form an
+irreducible rational representation of a Galois element of order
+seven, so they map injectively to the Mordell--Weil group tensored
+with \(\Q\) over the splitting field \(L\) of \(at^7-b\) as soon as one
+difference of two points at infinity has infinite order. The verifiers
+show this from torsion bounds for \(J_{b/a}(L)\) at primes where \(L\)
+has good reduction, together with a gap argument at the points at
+infinity or an interpolation check at four ratios. For~(e), the class of \(H-7Q\), where \(H\) is the sum of the
+points at infinity, is not divisible by two over the field of \(Q\), and the large Galois image on two-power torsion makes the
+Galois action on each division fibre transitive. For~(f), Frobenius
+elements of prime order \(r\geq7\) without fixed vectors on
+\(J_{b/a}[2]\), \(J_{b/a}[3]\) and \(A_{b/a}[3]\) exclude cyclic covers
+of degree two or three over the field cut out by the residual
+representation, so the residual geometric image is trivial, and an
+induction on the \(\lambda\)-adic congruence quotients shows that the
+whole geometric image is trivial.
+\end{proof}
+
+By~(a), classical Chabauty--Coleman, which needs rank below the
+genus, fails at every ratio, both on \(\mathcal D_{b/a}\) and on
+\(\mathcal C_{b/a}\). At ratio \(5\), the ranks in~(b) violate
+the sufficient conditions of Leonhardt, Lüdtke and Müller for linear
+and quadratic Chabauty on affine curves
+\cite[Remark~1.4]{llm}, both for \(\mathcal D_5\) and for
+\(\mathcal C_5\). We have not checked these conditions at the other
+ratios. A rank upper bound by \(2\)-descent would, by~(c),
+work over étale algebras of degree \(4095\) or \(2016\), the sizes of
+the Galois orbits of nonzero \(2\)-torsion points and of odd theta
+characteristics. By~(d) there is no direct argument with units, and
+by~(e) Runge's method in the form of Levin \cite{levin}, which needs
+more than one closed point at infinity, does not apply on these
+covers. At ratio five the cover given by division by three on the
+Prym quotient does have two closed points at infinity, but only for
+collisions in one class modulo three among at least \(3^9\) classes,
+and the cover has degree \(3^{18}\) and genus
+\(14\cdot3^{18}+1\), so it gives no computable bound. By~(f) the
+effective approach through modularity \cite{alpoge} cannot use
+elliptic families. Families of \(\mathrm{GL}_2\)-type whose coefficient
+field has residue degree at least two at every prime above \(2\) and
+\(3\), such as \(E=\Q(\sqrt5)\), are not excluded.
 
 \subsection*{Data and code availability}
 
 The accompanying repository \repourl{} contains the manuscript
-source, the certificates, the Magma, PARI/GP and Python verifiers for
-every computational claim, and the search program. The code is
+source, the certificates and data, the Magma, PARI/GP, Python and
+Node.js verifiers for every computational claim, and the search
+programs. The code is
 released under the MIT License; the paper and data are released under
 CC BY 4.0.
 
@@ -1221,17 +1637,21 @@ independent human peer review.
 
 Run the commands below from \path{src/verification} in the
 repository. They use Python~3.9 or later, python-flint~0.9.0,
-PARI/GP~2.17.4 or later and Magma~2.29. Each PARI/GP command loads its
-files into a single session, in the order given, and the later files
-use the results of the earlier ones. Each command stops with an error
-if any check fails. The lattice commands write a matrix to the
+PARI/GP~2.17.4 or later, Magma~2.29 and, for one length-seven check,
+Node.js. Each PARI/GP command loads its files into a single session,
+in the order given, and the later files use the results of the earlier
+ones. The PARI/GP helper files that the length-five scripts read, and
+the search modules \path{search_677.py} and
+\path{search_677_centered.py}, sit directly in
+\path{src/verification}. Each command stops with an
+error if any check fails. The lattice commands write a matrix to the
 untracked folder \path{tmp/}, which the following PARI/GP command
 reads.
 
 \subsection*{Length six}
 
 \begin{quote}
-  \verb|magma curves/verify_677_small_length_curves.m|\\
+  \verb|magma curve_models/verify_677_small_length_curves.m|\\
   \verb|python -B length_six/verify_677_length_six.py|
 \end{quote}
 The Magma script computes the Weierstrass models, the maps
@@ -1250,8 +1670,8 @@ disjoint length-six blocks have equal least common multiples.
 \subsection*{Length five: ranks and descent classes}
 
 \begin{quote}
-  \verb|gp -q length_five/verify_677_genus2_ranks.gp|\\
-  \verb|   length_five/verify_677_genus2_collision_classes.gp|
+  \verb|gp -q genus_two_ranks/verify_677_genus2_ranks.gp|\\
+  \verb|   genus_two_ranks/verify_677_genus2_collision_classes.gp|
 \end{quote}
 These certify Proposition~\ref{prop:ranks} for the six \(S_6\)
 sextics and the masks of Section~\ref{sec:masks}. Every command below
@@ -1261,11 +1681,11 @@ for ratios \(2,3,3/2,4,6,12\) begins with these two files.
 
 Append the files
 \begin{quote}
-  \path{length_five/verify_677_ratio_three_local.gp}\\
-  \path{length_five/verify_677_ratio_three_dyadic.gp}
+  \path{ratio_three/verify_677_ratio_three_local.gp}\\
+  \path{ratio_three/verify_677_ratio_three_dyadic.gp}
 \end{quote}
-to the command above. They check Lemma~\ref{lem:three3} and the \(88\) exclusions of
-Proposition~\ref{prop:three}.
+to the command above. They check Lemma~\ref{lem:three3} and the \(88\)
+exclusions of Proposition~\ref{prop:three}.
 
 \subsection*{Ratios two, three halves, four, six and twelve}
 
@@ -1283,15 +1703,15 @@ For each ratio, run the height verifier after the two files above.
 \bottomrule
 \end{tabular}
 \end{center}
-All files are in \path{length_five/}. These certify
+All files are in \path{cusp_bounds/}. These certify
 Table~\ref{tab:heights}, Lemma~\ref{lem:index}, the period and
 logarithm bounds and the inputs of Table~\ref{tab:vogler}. Then run the
 lattice verifier and its exact check. For ratio two,
 \begin{quote}
-  \verb|python -B length_five/verify_677_ratio_two_lattice.py|\\
+  \verb|python -B cusp_bounds/verify_677_ratio_two_lattice.py|\\
   \verb|   --workers 12 --matrix-out tmp/ratio-two-lattice.gp|\\
   \verb|gp -q tmp/ratio-two-lattice.gp|\\
-  \verb|   length_five/verify_677_ratio_two_lattice.gp|
+  \verb|   cusp_bounds/verify_677_ratio_two_lattice.gp|
 \end{quote}
 and likewise with \path{three_halves}, \path{four}, \path{six} and
 \path{twelve} in place of \path{two}. The Python verifiers compute the
@@ -1306,12 +1726,12 @@ solutions it finds.
 \subsection*{Ratio four thirds}
 
 \begin{quote}
-  \verb|magma length_five/verify_677_cover_class_group.m|\\
-  \verb|python -B length_five/verify_677_cover_rank_lower.py|\\
-  \verb|gp -q length_five/verify_677_cover_local_descent.gp|\\
-  \verb|   length_five/verify_677_cover_dyadic_halves.gp|\\
-  \verb|   length_five/verify_677_cover_rank.gp|\\
-  \verb|   length_five/verify_677_cover_chabauty.gp|
+  \verb|magma ratio_four_thirds/verify_677_cover_class_group.m|\\
+  \verb|python -B ratio_four_thirds/verify_677_cover_rank_lower.py|\\
+  \verb|gp -q ratio_four_thirds/verify_677_cover_local_descent.gp|\\
+  \verb|   ratio_four_thirds/verify_677_cover_dyadic_halves.gp|\\
+  \verb|   ratio_four_thirds/verify_677_cover_rank.gp|\\
+  \verb|   ratio_four_thirds/verify_677_cover_chabauty.gp|
 \end{quote}
 The Magma script checks the class-group and \(S\)-unit computations in
 the proof of Proposition~\ref{prop:rank43}. The Python script, which
@@ -1322,7 +1742,95 @@ images and the Selmer rank, verifies the four generators, and runs the
 Chabauty computation of Proposition~\ref{prop:chabauty}, including the
 lifts in Corollary~\ref{cor:fourthirds}.
 
+\subsection*{Length seven: the exact search}
+
+\begin{quote}
+  \verb|python -B length_seven_search/verify_677_all_edges.py|\\
+  \verb|   --length 7 --cutoff 100 --decay 1 --workers 4|\\
+  \verb|python -B length_seven_search/verify_677_length_seven.py|\\
+  \verb|   --exponent 134217728 --workers 4 --flint|\\
+  \verb|   --flint-cfrac-library FILE|
+\end{quote}
+The first command constructs the auxiliary polynomials and resultants
+of Proposition~\ref{prop:links7}, reports that a missing link requires
+\(n<2^{5424}\), and runs the exact search below that bound. The second
+replays the first, then checks the dyadic conditions of
+Theorem~\ref{thm:search7} for all \(22\) ratios and reports the largest
+partial quotient \(20{,}820{,}542{,}277\) at ratio \(3\). Here
+\path{FILE} is the path to a 64-bit FLINT shared library. The verified
+run used python-flint~0.9.0 with FLINT~3.6.0 and took about
+\(40\) minutes with four workers. Without the library option the
+verifier uses exact batched Euclidean steps instead.
+
+\subsection*{Length seven: the curves}
+
+\begin{quote}\small
+  \verb|node length_seven_curves/verify_677_length_seven_frobenius.cjs|\\
+  \verb|gp -q length_seven_curves/verify_677_length_seven_curves.gp|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_covers.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_ratio_five_trace.py|
+\end{quote}
+The Node.js program recounts the points on the quotient curves over
+\(\F_{p^j}\), \(j\leq6\), at \(p=11,13,17,19\) and compares them with
+\path{length_seven_curves/length_seven_frobenius_data.gp}. The PARI/GP
+script reads these counts and the Prym power sums in the same file. It
+certifies smoothness, the trigonal model and the branch data of
+Proposition~\ref{prop:curves7}(a,b), the Frobenius polynomials and the
+geometric simplicity of the quotient Jacobians and Pryms in
+Proposition~\ref{prop:curves7}(c), the torsion bounds over the
+splitting field used in Proposition~\ref{prop:obstructions7}(d), and
+the bad fibres used for the rank bound at ratio \(5\). The first Python
+script adds the reductions at \(23\) and \(29\) for
+Proposition~\ref{prop:curves7}(d). The second recomputes point counts
+by the trace formula, including \(\#J_5(\F_{53})\) and the Prym power
+sums.
+
+\begin{quote}\small
+  \verb|python -B length_seven_curves/verify_677_length_seven_cusp_contact.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_arbitrary_contact.py|
+\end{quote}
+These check the interpolation systems in the proof of
+Theorem~\ref{thm:contact7}: the first for values at infinity in
+\(\Q^\times\alpha^j\) modulo \(101\), the second for arbitrary values
+over \(\F_{11}\) and \(\F_{17}\), including the four exceptional
+systems.
+
+\begin{quote}\small
+  \verb|python -B length_seven_curves/verify_677_length_seven_rank_six.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_prym_rank.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_ratio_five_rank.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_generalized_rank.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_ratio_five_prym.py|
+\end{quote}
+These certify the rank bounds of
+Proposition~\ref{prop:obstructions7}(a,b): the quotient rank at least
+six at every ratio, which takes about five minutes, the Prym rank at
+least nine at every ratio, which takes about \(26\) minutes, and at
+ratio \(5\) seven independent grid classes, the sixteen directions in
+the generalized Jacobian modulo \(13\), and the nine Prym classes
+modulo \(11^2\).
+
+\begin{quote}\small
+  \verb|python -B length_seven_curves/verify_677_length_seven_torsion.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_cusp_units.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_halving.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_ratio_five_division.py|\\
+  \verb|python -B length_seven_curves/verify_677_length_seven_elliptic_families.py|
+\end{quote}
+These check, in order, the witnesses for the Galois images in
+Proposition~\ref{prop:obstructions7}(c), the interpolation at the four
+ratios with torsion bounds above four in part~(d), the indivisibility
+by two used in part~(e) at every ratio, the
+Galois and division-cover calculations at ratio \(5\), including the
+division by three, and the fixed-point-free Frobenius powers of
+part~(f).
+
 \begin{thebibliography}{99}
+
+\bibitem{alpoge}
+L. Alpöge,
+\emph{Modularity and effective Mordell I}, preprint (2021).
+\href{https://arxiv.org/abs/2109.07917}{arXiv:2109.07917}.
 
 \bibitem{bloom}
 T. F. Bloom, \emph{Erd\H{o}s Problem \#677},
@@ -1389,6 +1897,10 @@ P. Erd\H{o}s and R. L. Graham,
 Monographies de L'Enseignement Mathématique \textbf{28},
 Université de Genève, Geneva, 1980.
 
+\bibitem{flint}
+The FLINT team, \emph{FLINT: Fast Library for Number Theory},
+\url{https://flintlib.org/}.
+
 \bibitem{flynn}
 E. V. Flynn,
 \emph{The group law on the Jacobian of a curve of genus 2},
@@ -1398,17 +1910,42 @@ J. Reine Angew. Math. \textbf{439} (1993), 45--69.
 E. V. Flynn, \emph{Files for the Kummer surface of a curve of genus 2},
 \url{https://people.maths.ox.ac.uk/flynn/genus2/kummer/}.
 
+\bibitem{hall}
+C. Hall,
+\emph{An open-image theorem for a general class of abelian varieties},
+preprint (2008).
+\href{https://arxiv.org/abs/0803.1682}{arXiv:0803.1682}.
+
 \bibitem{arb}
 F. Johansson,
 \emph{Arb: efficient arbitrary-precision midpoint-radius interval
 arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
 
+\bibitem{khurimakdisi}
+K. Khuri-Makdisi,
+\emph{Asymptotically fast group operations on Jacobians of general
+curves}, preprint (2004).
+\href{https://arxiv.org/abs/math/0409209}{arXiv:math/0409209}.
+
 \bibitem{lemmermeyer}
 F. Lemmermeyer,
 \emph{The ambiguous class number formula revisited},
 J. Ramanujan Math. Soc. \textbf{28} (2013), 415--421.
 \href{https://arxiv.org/abs/1309.1071}{arXiv:1309.1071}.
+
+\bibitem{llm}
+M. Leonhardt, M. Lüdtke and J. S. Müller,
+\emph{Linear and quadratic Chabauty for affine hyperbolic curves},
+Int. Math. Res. Not. IMRN (2023), no.~21, 18752--18780.
+\href{https://doi.org/10.1093/imrn/rnad185}{doi:10.1093/imrn/rnad185}.
+
+\bibitem{levin}
+A. Levin,
+\emph{Variations on a theme of Runge: effective determination of
+integral points on certain varieties},
+J. Théor. Nombres Bordeaux \textbf{20} (2008), 385--417.
+\href{https://doi.org/10.5802/jtnb.634}{doi:10.5802/jtnb.634}.
 
 \bibitem{muller}
 J. S. Müller,
@@ -1450,11 +1987,24 @@ R. J. Stroeker and B. M. M. de~Weger,
 Acta Arith. \textbf{87} (1999), 339--365.
 \href{https://doi.org/10.4064/aa-87-4-339-365}{doi:10.4064/aa-87-4-339-365}.
 
+\bibitem{tate}
+J. Tate,
+\emph{Endomorphisms of abelian varieties over finite fields},
+Invent. Math. \textbf{2} (1966), 134--144.
+\href{https://doi.org/10.1007/BF01404549}{doi:10.1007/BF01404549}.
+
 \bibitem{vogler}
 J. R. Vogler,
 \emph{Linear Forms in Logarithms and Integer Points on Genus-two
 Curves}, PhD thesis, University of Maryland, College Park, 2006.
 \url{http://hdl.handle.net/1903/4180}.
+
+\bibitem{voutier}
+P. Voutier,
+\emph{Improved constants for effective irrationality measures from
+hypergeometric functions},
+Moscow J. Comb. Number Theory \textbf{11} (2022), 161--180.
+\href{https://doi.org/10.2140/moscow.2022.11.161}{doi:10.2140/moscow.2022.11.161}.
 
 \end{thebibliography}
 \end{document}
