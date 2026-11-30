@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T07:47:12.402Z",
+  "updated": "2026-11-30T12:59:30.426Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Test higher-degree division covers of the septic using its optimal Prym quotient Jac(C)/pi^*Jac(D). Determine how the ramification-point torsion classes affect the cusp orbits of rational twists, beginning with the first multiplication-by-two pullback.",
+      "next": "Test odd-prime Prym division covers at ratio five. Check irreducibility and transvection generation on P[3], then identify which rational twists split their cusp fibers.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1058,6 +1058,17 @@ globalThis.erdos677Queue = {
             "RESEARCH.md#quadratic-covers-of-the-ratio-five-septic-over-small-fields",
             "verify_677_length_seven_curves.gp",
             "verify_677_length_seven_ratio_five_trace.py"
+          ]
+        },
+        {
+          "at": "2026-11-30T12:59:30.426Z",
+          "by": "codex-k7-optimal-prym",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At ratio five every rational twist from Jac(C) of a 2-power division pullback on the optimal Prym quotient has one closed cusp. The Prym 2-torsion field has the full 72-dimensional shear kernel. A square class of 7 supplies the last translation for the theta twist.",
+          "refs": [
+            "RESEARCH.md#division-covers-from-the-optimal-prym-quotient-at-ratio-five",
+            "verify_677_length_seven_ratio_five_division.py"
           ]
         }
       ]

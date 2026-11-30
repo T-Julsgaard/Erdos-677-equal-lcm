@@ -124,6 +124,46 @@ def check_cusp_field(prime, ell, slope, order):
     assert jacobian.is_zero(jacobian.times(ell, projected))
 
 
+def check_prym_transvection_word():
+    """Check the relation on two unimodular pairs and the six radical coordinates."""
+    basis = [[int(i == j) for i in range(10)] for j in range(10)]
+
+    def add(left, right):
+        return [(a+b) % 4 for a, b in zip(left, right)]
+
+    def pairing(left, right, start, stop):
+        return sum(left[i]*right[i+1]-left[i+1]*right[i] for i in range(start, stop, 2))
+
+    def transvection(direction, vector):
+        scale = pairing(vector, direction, 0, 4) + 2*pairing(vector, direction, 4, 10)
+        return [(v+scale*d) % 4 for v, d in zip(vector, direction)]
+
+    first, second = basis[0], basis[2]
+    for mask in range(1, 64):
+        w = [0]*4 + [(mask >> i) & 1 for i in range(6)]
+        for i, vector in enumerate(basis):
+            result = vector
+            for u in (add(first, second), second, first):
+                result = transvection(add(u, w), transvection(u, result))
+            assert all((a-b) % 2 == 0 for a, b in zip(result, vector))
+            if i >= 4:
+                expected = add(vector, [2*pairing(vector, w, 4, 10)*d for d in w])
+                assert result == expected
+
+
+def check_norm_twists(prime, order):
+    jacobian = Jacobian(prime)
+    minus_origin = jacobian.neg(jacobian.divisor((0, 0)))
+    theta = jacobian.zero()
+    for y in (1, 2, 3):
+        point = jacobian.divisor((0, y))
+        theta = jacobian.add(theta, jacobian.add(point, minus_origin))
+    assert jacobian.is_zero(jacobian.times(order//2, theta))
+    ordinary = jacobian.times(order//2, minus_origin)
+    assert not jacobian.is_zero(ordinary)
+    assert jacobian.is_zero(jacobian.times(2, ordinary))
+
+
 if __name__ == "__main__":
     check_node()
     _, f109 = frobenius(109, 2)
@@ -148,3 +188,7 @@ if __name__ == "__main__":
     check_cusp_field(103, 2, 65, order103)
     print("Cusp field: indivisible by 3 at 23 and by 2 at 103")
     print("Frobenius at 103: order 66 on J[4], one nontrivial unipotent block at eigenvalue 1")
+    check_prym_transvection_word()
+    check_norm_twists(103, order103)
+    print("Optimal Prym: transvection word verified modulo four")
+    print("Grid twists at 103: the ordinary norm and the theta norm have different 2-primary projections")

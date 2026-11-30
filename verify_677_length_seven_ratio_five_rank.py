@@ -174,11 +174,13 @@ class Jacobian:
         assert (point is None) != (cusp_slope is None)
         orders = {grid_point: 2 for grid_point in GRID if grid_point[0] == 1}
         orders[BASE] -= 1
-        if point is not None:
+        if point is not None and point != (0, 0):
             orders[point] = orders.get(point, 0) + 1
         slots = [i*JET+k for i, grid_point in enumerate(GRID)
                  for k in range(orders.get(grid_point, 0))]
         equations = [[g[i] for g in self.l2] for i in slots]
+        if point == (0, 0):
+            equations.append([1]+[0]*(len(self.l2)-1))
         if cusp_slope is not None:
             # The seven degree-eight coefficients give (s^4*g)|_{s=0}.
             equations.append([0]*(len(self.l2)-7)
