@@ -1,0 +1,174 @@
+% Draft section on length seven for julsgaard-erdos677.tex.
+% Uses the macros of the main file. Not yet \input there.
+
+\section{Length seven}\label{sec:seven}
+
+At length seven the method of the previous sections does not yet give a
+proof. This section records what it does give: an exact exclusion up to a
+very large bound, a sharp reduction to one effective irrationality
+statement, and the obstructions met by the other methods.
+
+\subsection{Defects and the curves}
+
+By Lemma~\ref{lem:defect}, \(D_7(n)=12\cdot2^{e_2}3^{e_3}5^{e_5}\), where
+\(e_2=0,2,1,2\) for \(n\equiv0,1,2,3\pmod 4\), \(e_3=1\) exactly when
+\(n\equiv2\pmod3\), and \(e_5=1\) exactly when \(n\equiv3,4\pmod5\).
+The three choices are independent by the Chinese remainder theorem. By
+Lemma~\ref{lem:collision} a collision has ratio
+\(b/a=2^i3^j5^\ell>1\) with \(-2\leq i\leq2\) and \(-1\leq j,\ell\leq1\).
+There are \(22\) such ratios, the largest being \(60\).
+
+Put \(X=n+4\), \(Y=m+4\) and
+\(F(X)=X(X^2-1)(X^2-4)(X^2-9)\). A collision gives an integral point on
+\[
+  C_{b/a}\colon\ aF(Y)=bF(X)
+\]
+with \(Y-X\geq7\). Each \(C_{b/a}\) is a smooth plane septic of genus
+\(15\), and its seven points at infinity \([1:t:0]\), \(at^7=b\), form
+one Galois orbit. The involution \((X,Y)\mapsto(-X,-Y)\) has quotient a
+trigonal curve \(D_{b/a}\) of genus six.
+
+\subsection{Shared prime powers}
+
+For a collision, every prime power exactly dividing \(M_7(n)=M_7(m)\)
+with base \(p>7\) divides exactly one entry of each block. Assign it to
+that pair of positions \((i,j)\), \(-3\leq i,j\leq3\), and let \(W_{ij}\)
+be the product of the assigned powers greater than \(100\).
+
+\begin{proposition}\label{prop:links7}
+If \(n>2^{5424}\), then \(W_{ij}>1\) for all \(49\) pairs \((i,j)\).
+\end{proposition}
+
+The proof constructs, for each pair, an auxiliary polynomial \(H(z,w)\)
+that vanishes to high order along the branch of the product equation
+through a grid point, and eliminates its common zeros with the product
+equation by a resultant. It is carried out by
+\texttt{verify\_677\_all\_edges.py} with \texttt{--length 7 --cutoff 100
+--decay 1}. The same construction gives effective constants with
+\[
+  c_1(n+1)^{1/7-\varepsilon}\leq W_{ij}\leq c_2(n+1)^{1/7+\varepsilon}
+\]
+beyond a computable threshold, for every \(\varepsilon>0\).
+
+\subsection{The two-position approximation}
+
+Put \(\beta=(b/a)^{2/7}\) and \(z=X^2-4\). Expanding the product,
+\[
+  F(X)^2=z^7W(z),\qquad
+  W(z)=1-\frac{42}{z^2}-\frac{44}{z^3}+\frac{465}{z^4}+\frac{900}{z^5}.
+\]
+
+\begin{lemma}\label{lem:pell7}
+Let \(p/q\) be \((Y^2-4)/(X^2-4)\) in lowest terms. If \(X^2\geq16\),
+then
+\[
+  0<\beta-\frac pq<\frac{40}{(X^2-4)^2}.
+\]
+If moreover \(n>2^{5424}\), then \(X^2-4\geq 101^4q\).
+\end{lemma}
+
+\begin{proof}
+For \(z\geq12\) one has \(0<1-W(z)<46/z^2\), \(W(z)>2/3\) and
+\(W'(z)>0\). The product equation gives
+\(p/q=\beta\,(W(X^2-4)/W(Y^2-4))^{1/7}\), and the derivative of
+\(w^{1/7}\) on \([2/3,1]\) is at most \(3/14\). For the second claim,
+the four pairs between positions \(\pm2\) of the two blocks give four
+pairwise coprime factors greater than \(100\), each dividing both
+\(X^2-4\) and \(Y^2-4\), by Proposition~\ref{prop:links7}.
+\end{proof}
+
+With \(G=101^4\), a collision with \(X\leq H\) therefore gives a
+fraction \(p/q\) with \(q\leq(H^2-4)/G\) and
+\(0<\beta-p/q<40/(G^2q^2)\). Let \(r=\lfloor S\beta\rfloor/S\) be a
+dyadic approximation with \(S>H^4\). Then \(|r-p/q|<1/(2q^2)\), so
+\(p/q\) is a convergent of \(r\). If \(A\) is the largest partial
+quotient of \(r\) before a denominator exceeding \((H^2-4)/G\), every
+such convergent satisfies \(|r-p/q|\geq1/((A+2)q^2)\). The inequality
+\(41(A+2)\leq G^2\) excludes the collision.
+
+\begin{theorem}\label{thm:search7}
+There are no integers \(0\leq n\leq2^{134217728}\) and \(m\geq n+7\)
+with \(M_7(m)=M_7(n)\).
+\end{theorem}
+
+\begin{proof}
+Below \(2^{5424}\) the exact continued-fraction search of
+Section~\ref{sec:search}, run by \texttt{verify\_677\_all\_edges.py},
+finds no collision. Above it,
+Lemma~\ref{lem:pell7} applies, and the computation of
+\texttt{verify\_677\_length\_seven.py} with \texttt{--exponent 134217728}
+finds largest partial quotient \(A=20{,}820{,}542{,}277\), at ratio
+\(3\), over all \(22\) ratios. This is far below \(G^2/41\). The
+continued fractions were computed by the half-gcd algorithm in FLINT,
+and each dyadic was reconstructed exactly from its quotients.
+\end{proof}
+
+\subsection{A sharp reduction to irrationality measures}
+
+The search bound comes from the exponent of the approximation in
+Lemma~\ref{lem:pell7}. The four shared factors of \(X^2-4\) and
+\(Y^2-4\) satisfy the lower estimate of Proposition~\ref{prop:links7},
+so \(q\ll X^{10/7+4\varepsilon}\) and the error is \(O(q^{-\eta})\) for
+every \(\eta<14/5\), with effective constants. This proves the
+following.
+
+\begin{corollary}\label{cor:measure7}
+Suppose that for a ratio \(b/a\) there are effective \(c>0\) and
+\(\kappa<14/5\) with \(|\beta-p/q|>cq^{-\kappa}\) for all rationals
+\(p/q\). Then every collision of ratio \(b/a\) has \(n\) bounded by an
+effective constant.
+\end{corollary}
+
+The exponent \(14/5\) cannot be improved by choosing a different
+approximating function.
+
+\begin{theorem}\label{thm:contact7}
+Let \(f\) be a nonconstant rational function on \(C_{b/a}\) of degree
+\(N\), finite at the real point \(Q\) at infinity, and let \(T\) be the
+order of \(f-f(Q)\) at \(Q\). Then \(7T\leq\frac{14}{5}N\). Equality
+holds for \(f=(Y^2-4)/(X^2-4)\), which has \(N=10\) and \(T=4\).
+\end{theorem}
+
+The proof uses the involution to descend to \(D_{b/a}\), where
+Riemann--Hurwitz bounds the degree by \(21\), and excludes the remaining
+degrees by exact interpolation at the cusps. The interpolation is over
+\(\F_{101}\) for cusp values in \(\Q^\times\alpha^j\), where
+\(\alpha=(b/a)^{1/7}\) and \(1\leq j\leq6\), and over
+\(\F_{11}\) and \(\F_{17}\) for arbitrary values
+(\texttt{verify\_677\_length\_seven\_cusp\_contact.py} and
+\texttt{verify\_677\_length\_seven\_arbitrary\_contact.py}). If \(f\) has
+poles only at grid points, each pole costs a denominator of size
+\(X^{1/7+o(1)}\) by Proposition~\ref{prop:links7}, and the approximation
+exponent of \(f(P)\) to \(f(Q)\) is \(7T/N\). So no function on the curve
+beats the approximation in Lemma~\ref{lem:pell7}. The best effective
+measures we found by rescaling the hypergeometric bounds of Voutier reach
+exponent about \(3.74\), at ratio \(12\).
+
+\subsection{Obstructions to the other methods}
+
+We record why the arguments used at lengths five and six do not extend
+directly. All statements are certified by the verifiers listed in the
+repository.
+\begin{enumerate}
+\item The Jacobians of \(D_{b/a}\) and the nine-dimensional Pryms are
+  geometrically simple at all \(22\) ratios. At ratio \(5\),
+  \(\operatorname{rank}\operatorname{Jac}(D)(\Q)\geq11\) and
+  \(\operatorname{rank}\operatorname{Jac}(C)(\Q)\geq20\). Both exceed
+  the affine linear and quadratic Chabauty thresholds. The abelian
+  logarithm method of Section~\ref{sec:arch} needs a provable
+  finite-index subgroup with a rank upper bound. The Galois images on
+  \(2\)-torsion are the full symplectic groups, so a \(2\)-descent works
+  over étale algebras of degree \(2016\) or \(4095\).
+\item Neither affine curve has a nonconstant unit, even over
+  \(\overline{\Q}\). Every rationally based compact abelian cover of
+  two-power degree has a single closed cusp, so Runge's method does not
+  apply. At ratio five, three-power division covers of the Prym have two
+  closed cusps only for collisions in the zero class modulo three. That
+  is one class among at least \(3^9\), and the covers have degree
+  \(3^{18}\).
+\item An abelian scheme of \(\mathrm{GL}_2\)-type over either affine
+  curve, whose coefficient field has a prime of residue field \(\F_2\)
+  or \(\F_3\), is isotrivial at every ratio
+  (\texttt{verify\_677\_length\_seven\_elliptic\_families.py}). This rules
+  out an effective argument through elliptic families.
+\end{enumerate}
