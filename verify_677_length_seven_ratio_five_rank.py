@@ -169,15 +169,21 @@ class Jacobian:
         self.l2 = self.l3[:23]
         assert len(self.l3) == 37 and nmod_mat(self.l3, prime).rank() == 37
 
-    def divisor(self, point):
+    def divisor(self, point=None, *, cusp_slope=None):
         arithmetic = self.arithmetic
+        assert (point is None) != (cusp_slope is None)
         orders = {grid_point: 2 for grid_point in GRID if grid_point[0] == 1}
         orders[BASE] -= 1
-        orders[point] = orders.get(point, 0) + 1
+        if point is not None:
+            orders[point] = orders.get(point, 0) + 1
         slots = [i*JET+k for i, grid_point in enumerate(GRID)
                  for k in range(orders.get(grid_point, 0))]
-        assert len(slots) == 14
         equations = [[g[i] for g in self.l2] for i in slots]
+        if cusp_slope is not None:
+            # The seven degree-eight coefficients give (s^4*g)|_{s=0}.
+            equations.append([0]*(len(self.l2)-7)
+                             + [pow(cusp_slope, j, arithmetic.modulus) for j in range(7)])
+        assert len(equations) == 14
         kernel = arithmetic.kernel(equations)
         assert len(kernel) == 9
         return rows(arithmetic.matrix(kernel)*arithmetic.matrix(self.l2))
@@ -341,14 +347,19 @@ def check_rank_seven(tangents):
           " with its kernel detected by reduction at 11")
 
 
-def cusp_class_is_indivisible(prime, order, ratio=5):
-    jacobian = Jacobian(prime, ratio=ratio)
-    assert order % 7 == 0
+def cusp_class(jacobian):
     # The fiber at x^2 = 1 is linearly equivalent to the cusp divisor.
     value = jacobian.identity
     for y in ROOTS:
         if y != BASE[1]:
             value = jacobian.add(value, jacobian.divisor((1, y)))
+    return value
+
+
+def cusp_class_is_indivisible(prime, order, ratio=5):
+    jacobian = Jacobian(prime, ratio=ratio)
+    assert order % 7 == 0
+    value = cusp_class(jacobian)
     projection = jacobian.times(order//7, value)
     assert jacobian.is_zero(jacobian.times(7, projection))
     return not jacobian.is_zero(projection)

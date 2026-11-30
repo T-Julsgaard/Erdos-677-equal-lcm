@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T07:14:34.830Z",
+  "updated": "2026-11-30T07:31:28.991Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,7 +949,7 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "A certified rank upper bound for a length-seven quotient Jacobian remains the missing input. Look for structure that avoids full 2-descent, or a reduction that does not pass through the genus-six Mordell-Weil group.",
+      "next": "Seek an obstruction specific to the length-seven defect residues. Analyze evaluations of norm or Brauer classes from the residual quadratic of the trigonal map over a cusp, including checks at the origin and poles before using reciprocity.",
       "check": "Either an unconditional exclusion beyond the exact search, or a certified upper rank for one quotient at ratio five.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
@@ -1022,6 +1022,18 @@ globalThis.erdos677Queue = {
           "result": "J[2], J[3] and J[7] of the ratio-five quotient Jacobian are irreducible Galois modules, by irreducible Frobenius polynomials at 71, 19 and 29. Frobenius at 71 has order 13 on J[2] without fixed points. A rank bound by descent needs the full torsion module, probably with orbits of size 4095 or 2016.",
           "refs": [
             "RESEARCH.md#irreducible-torsion-modules-at-ratio-five"
+          ]
+        },
+        {
+          "at": "2026-11-30T07:31:28.991Z",
+          "by": "codex-k7-cusp-field",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "At ratio five, an inertia transvection and Frobenius cycles of lengths 65 and 21 give full GSp12(Z_2), certified by finite transvection closure. The six-cusp class is indivisible by three over the cusp field and by two even after adjoining J[4] and the cusp splitting field. Every rationally translated 2-power division cover consequently has a single closed cusp. These calculations also exclude quadratic and cubic Kummer covers over fields of degree at most 13.",
+          "refs": [
+            "RESEARCH.md#the-full-2-adic-image-at-ratio-five",
+            "RESEARCH.md#cusp-fibers-of-the-2-power-division-covers-at-ratio-five",
+            "verify_677_length_seven_ratio_five_division.py"
           ]
         }
       ]
