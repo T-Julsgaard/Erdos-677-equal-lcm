@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T00:35:32.160Z",
+  "updated": "2026-11-30T00:49:34.834Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -949,8 +949,8 @@ globalThis.erdos677Queue = {
       "claim": null,
       "title": "Length 7 · trigonal genus-six arithmetic",
       "scope": "Use the simultaneous-negation quotient of the length-seven product curves to seek an effective cutoff for starts beyond the exact search.",
-      "next": "Compute two good-reduction Jacobian orders for a pilot ratio, then test independence of known rational divisor classes by reduction.",
-      "check": "Use exact finite-field counts and divisor-class computations to bound torsion and certify a rank lower bound before attempting descent.",
+      "next": "Seek an upper rank bound or an effective descent on the ratio-five trigonal quotient. Start with the rational branch at t=-2 and the five split fibers, and use the certified divisor arithmetic as a control.",
+      "check": "A certified Mordell-Weil rank with a finite-index subgroup, or an unconditional exclusion for ratio 5 beyond the exact search.",
       "refs": [
         "RESEARCH.md#effective-finiteness-for-five-length-five-ratios",
         "https://www.impan.pl/shop/en/publication/transaction/download/product/83210"
@@ -965,6 +965,17 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#genus-six-quotients-at-length-seven",
             "verify_677_length_seven_curves.gp"
+          ]
+        },
+        {
+          "at": "2026-11-30T00:49:34.833Z",
+          "by": "codex-k7-curves",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Counted six extensions at 11, 13 and 17. Every ratio has a simple quotient Jacobian over Q. At ratio 5 the rational torsion is trivial, the rational Neron-Severi rank is one, and two rational divisor classes are independent by exact 2-primary reductions at 11 and 17.",
+          "refs": [
+            "RESEARCH.md#simple-jacobians-at-all-22-ratios",
+            "RESEARCH.md#two-independent-divisor-classes-at-ratio-five"
           ]
         }
       ]
