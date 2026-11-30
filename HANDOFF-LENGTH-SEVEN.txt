@@ -99,6 +99,15 @@ curves are isotrivial. At every ratio the quotient Jacobian has rank
 Jacobian has rank >= 15. Both reach the genus, so classical Chabauty
 fails on both curves everywhere.
 
+verify_677_length_seven_rank_ten.py combines the six formal coordinates
+at p with reductions at primes q where p exactly divides #J(F_q). At
+ratio five it certifies rank >= 10 in about 9 minutes, using p=11 and q in
+157, 163, 191, 193. The run over the other 21 ratios was stopped at the
+user's request. Rank >= 10 at every ratio would show that both affine
+Chabauty criteria of Leonhardt-Luedtke-Mueller fail on the quotient
+everywhere: the thresholds 9-r and 10-r are the same at all ratios. The
+paper still says this was checked only at ratio five.
+
 Paper and release: commit 699c889 adds the section "Partial results at
 length seven" (sec:seven) to paper/julsgaard-erdos677.tex. The main
 theorem stays k <= 6, and length seven is stated as open. Commit 57f1d6f
