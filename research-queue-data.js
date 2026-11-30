@@ -1,5 +1,5 @@
 globalThis.erdos677Queue = {
-  "updated": "2026-11-30T14:24:59.319Z",
+  "updated": "2026-11-30T14:33:08.334Z",
   "directions": [
     {
       "id": "k5-r4",
@@ -1284,6 +1284,31 @@ globalThis.erdos677Queue = {
           "refs": [
             "RESEARCH.md#quadratic-reciprocity-between-the-49-shared-factors",
             "verify_677_length_seven_edge_reciprocity.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k7-grid-support",
+      "state": "ready",
+      "priority": "normal",
+      "claim": null,
+      "title": "Length 7 · grid-supported line and conic divisors",
+      "scope": "Find low-degree functions whose zeros on the septic are constrained to the shared factors of the two blocks.",
+      "next": "Look for an arithmetic relation with bounded smooth factors that uses the higher-order grid tangencies.",
+      "check": "Certify completeness for lines, and either exclude one ratio or identify the residual constraints.",
+      "refs": [
+        "RESEARCH.md#quadratic-reciprocity-between-the-49-shared-factors"
+      ],
+      "attempts": [
+        {
+          "at": "2026-11-30T14:33:08.333Z",
+          "by": "codex-k7-grid-support",
+          "origin": "internal",
+          "outcome": "progress",
+          "result": "Classified every rational line and conic section supported on the grid for all 22 ratios. There are six additional sum lines across three ratios and four nonsingular conics across three ratios. The full quadratic reciprocity systems using these forms still admit compatible local states and directed Jacobi characters.",
+          "refs": [
+            "RESEARCH.md#line-and-conic-sections-supported-on-the-grid"
           ]
         }
       ]

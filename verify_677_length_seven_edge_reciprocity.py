@@ -1,25 +1,17 @@
 """Check reciprocity compatibility for the shared factors of seven-entry blocks."""
 
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations
 from math import prod
 
 from verify_677_length_seven_cusp_contact import RATIOS
-
-OFFSETS = range(-3, 4)
-CELLS = list(product(OFFSETS, repeat=2))
+from verify_677_length_seven_grid_divisors import (
+    ADDITIONAL_LINES, CELLS, IRREDUCIBLE_CONICS, OFFSETS, derivative, dot, rational_jets,
+)
 
 
 def block(center):
     return prod(center+i for i in OFFSETS)
-
-
-def derivative(center):
-    return 7*center**6 - 70*center**4 + 147*center**2 - 36
-
-
-def second_derivative(center):
-    return 42*center**5 - 280*center**3 + 294*center
 
 
 def strip(value, prime):
@@ -47,33 +39,24 @@ def factors(value):
 
 
 def value_of(form, x, y):
-    a, b, c, quadratic = form
-    value = a*x+b*y+c
-    if quadratic:
-        value += x*x+quadratic*x*y+y*y
-    return value
+    return dot(form, (1, x, y, x*x, x*y, y*y))
 
 
 def forms_and_orders(ratio):
-    # Each tuple gives the two linear coefficients, constant, and conic sign.
-    forms = [(1, 0, i, 0) for i in OFFSETS] + [(0, 1, j, 0) for j in OFFSETS]
-    forms += [(-1, 1, 0, 0), (1, 1, 0, 0)]
-    if ratio in (2, 3):
-        forms.append((0, 0, -7, 1 if ratio == 2 else -1))
+    forms = [(i, 1, 0, 0, 0, 0) for i in OFFSETS] + [(j, 0, 1, 0, 0, 0) for j in OFFSETS]
+    forms += [(0, -1, 1, 0, 0, 0), (0, 1, 1, 0, 0, 0)]
+    if ratio in ADDITIONAL_LINES:
+        forms += [(-1, 1, 1, 0, 0, 0), (1, 1, 1, 0, 0, 0)]
+    forms += sorted(IRREDUCIBLE_CONICS.get(ratio, ()))
     primes = {2, 3, 5, 7}
     expansion = []
-    for i, j in CELLS:
-        x, y = -i, -j
-        slope = ratio*Fraction(derivative(x), derivative(y))
-        curvature = (ratio*second_derivative(x)-second_derivative(y)*slope**2)/(2*derivative(y))
+    # Reversing the grid order associates edge (i, j) with the point (-i, -j).
+    for point in reversed(rational_jets(ratio, order=3)):
         leading = []
-        for a, b, c, sign in forms:
-            coefficients = [value_of((a, b, c, sign), x, y), a+b*slope, b*curvature]
-            if sign:
-                coefficients[1] += 2*x+sign*y+(sign*x+2*y)*slope
-                coefficients[2] += 1+sign*slope+slope**2+(sign*x+2*y)*curvature
-            order, coefficient = next((order, Fraction(term))
-                                      for order, term in enumerate(coefficients) if term)
+        for form in forms:
+            order, coefficient = next((i, value) for i, row in enumerate(point)
+                                      if (value := dot(form, row)))
+            coefficient = Fraction(int(coefficient.numerator), int(coefficient.denominator))
             primes.update(factors(coefficient.numerator))
             primes.update(factors(coefficient.denominator))
             leading.append((order, coefficient))
