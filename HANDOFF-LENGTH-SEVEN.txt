@@ -16,8 +16,11 @@ from its quotients. At this bound the largest quotient is 20820542277, at
 ratio 3. The run took 40 minutes with 4 workers. The bound 2^67108864
 took 12 minutes with 8 workers, the largest worker using about 1.3 GB,
 and gave the maximum 3849863444 at ratio 4. The certificate through
-2^33554432 is in commit 686aa2d. Memory grows with the bound, so a further
-doubling on this 32 GB machine may need fewer workers.
+2^33554432 is in commit 686aa2d. An attempt at 2^268435456 with 3
+workers failed within 13 seconds: a worker died abruptly while 15 GB of
+memory was still free. The likely cause is the 32-bit bit-count type in
+the Windows GMP/FLINT build, since the dyadics there exceed 2^30 bits.
+A further extension probably needs a 64-bit Linux build.
 
 Run from the repository root in PowerShell with Python 3.9 or later and
 64-bit FLINT. The cached Windows FLINT build used in this chat is in the
