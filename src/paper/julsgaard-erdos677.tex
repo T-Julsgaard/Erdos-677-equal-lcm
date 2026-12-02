@@ -130,6 +130,29 @@ genus two and searched their rational points to naive height
 Ponnudurai's solution of the corresponding quartic equation
 \cite{ponnudurai}. We complete both reductions.
 
+Two public repositories posted proofs of the same two cases before
+ours was complete. Neither has been refereed, and we have not checked
+either. MaxwellLaw \cite{maxwelllaw} posted a proof of the length-six
+case on 24 and 25 October 2026, about a month before our length-six
+proof of 27 November. It uses the same four elliptic curves and the
+same method: a Mordell--Weil basis, David's lower bound and lattice
+reduction. It certifies the rank and the basis by descent and
+saturation instead of Magma, reduces the bound on the Mordell--Weil
+coefficients to at most \(64\) and enumerates the remaining
+coefficient vectors, where we search over the start \(n\). Parts of
+that argument are checked in Lean. The user k4its1t \cite{k4its1t}
+posted a proof of the length-five case on 28 November 2026 at
+05:21~UTC. Our first length-five computations are dated 27 November,
+and our proof was complete on 29 November. That proof treats all
+seven ratios alike, with Gaudron's lower bound for linear forms in
+abelian logarithms, lattice reduction and a continued-fraction search
+to \(10^{100000}\). Our treatment of the ratios \(2,3/2,4,6,12\)
+follows the same pattern with Vogler's bound \cite{vogler}. At the
+ratios \(3\) and \(4/3\) we use a local obstruction and elliptic
+Chabauty instead, so these two cases need no lower bound for linear
+forms in logarithms. The dates of our results are those of the
+commits in the repository \repourl.
+
 \subsection*{Proof strategy}
 
 Section~\ref{sec:defect} turns an equality \(M_k(m)=M_k(n)\) into an
@@ -2039,6 +2062,13 @@ F. Johansson,
 arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
 
+\bibitem{k4its1t}
+k4its1t,
+\emph{Equal least common multiples of blocks of five consecutive
+integers}, preprint, 28 November 2026,
+\url{https://github.com/k4its1t/erdos-677-length-five}, commit
+\texttt{c78c2c72}.
+
 \bibitem{khurimakdisi}
 K. Khuri-Makdisi,
 \emph{Asymptotically fast group operations on Jacobians of general
@@ -2063,6 +2093,13 @@ A. Levin,
 integral points on certain varieties},
 J. Théor. Nombres Bordeaux \textbf{20} (2008), 385--417.
 \href{https://doi.org/10.5802/jtnb.634}{doi:10.5802/jtnb.634}.
+
+\bibitem{maxwelllaw}
+MaxwellLaw,
+\emph{Erd\H{o}s 677: length-six proof and partial Lean formalization},
+GitHub repository, 25 October 2026,
+\url{https://github.com/MaxwellLaw/erdos-677-research}, commit
+\texttt{4c848899}.
 
 \bibitem{muller}
 J. S. Müller,
