@@ -1,5 +1,5 @@
 \\ Run with PARI/GP 2.17.4 or later.
-\\ The 42-dimensional ambient space is proved in verify_677_cover_class_group.m.
+\\ The 42-dimensional ambient space is proved in verify_677_cover_class_group.gp.
 
 require(ok, message) = if(!ok, error(message));
 
@@ -24,6 +24,16 @@ B = apply(squareclass_representative, units);
             "square-class representative has odd valuation outside the support");
     );
 );}
+
+\\ The S-units come from a computation that assumes GRH. Their square classes
+\\ are independent by valuation parities on SL and quadratic characters at
+\\ primes over 11 to 29, so they span the 42-dimensional L(S,2) unconditionally.
+independence_rows = apply(P -> apply(b -> idealval(L, b, P) % 2, B), SL);
+{foreach([11, 13, 17, 19, 23, 29], p,
+    foreach(idealprimedec(L, p), P,
+        independence_rows = concat(independence_rows, [apply(b -> !nfislocalpower(L, P, b, 2), B)])));}
+require(matrank(Mod(Mat(apply(v -> v~, independence_rows))~, 2)) == 42, "generators are dependent");
+print("Verified 42 independent square classes spanning L(S,2).");
 
 sextic = 25*(3*x^3-4)^2-16*(3*x^5-4)*(3*x-4);
 reduced = polredabs(9^6*subst(sextic, x, y/9)/81, 1);

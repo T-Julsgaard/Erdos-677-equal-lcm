@@ -45,11 +45,11 @@ The repository began as a combined repository for several Erdős problems, so it
 
 ## Verification
 
-Run the checks from `src/verification` with Python 3.9 or later and python-flint 0.9.0, PARI/GP 2.17.4 or later, Magma 2.29 and Node.js. The paper's appendix explains what each command certifies.
+Run the checks from `src/verification` with Python 3.9 or later and python-flint 0.9.0, PARI/GP 2.17.4 or later and Node.js. The paper's appendix explains what each command certifies.
 
 ```
 cd src/verification
-magma curve_models/verify_677_small_length_curves.m
+gp -q curve_models/verify_677_small_length_curves.gp
 python -B length_six/verify_677_length_six.py
 gp -q genus_two_ranks/verify_677_genus2_ranks.gp genus_two_ranks/verify_677_genus2_collision_classes.gp
 gp -q genus_two_ranks/verify_677_genus2_ranks.gp genus_two_ranks/verify_677_genus2_collision_classes.gp ratio_three/verify_677_ratio_three_local.gp ratio_three/verify_677_ratio_three_dyadic.gp
@@ -68,7 +68,8 @@ python -B cusp_bounds/verify_677_ratio_six_lattice.py --workers 12 --matrix-out 
 gp -q tmp/ratio-six-lattice.gp cusp_bounds/verify_677_ratio_six_lattice.gp
 python -B cusp_bounds/verify_677_ratio_twelve_lattice.py --workers 12 --matrix-out tmp/ratio-twelve-lattice.gp
 gp -q tmp/ratio-twelve-lattice.gp cusp_bounds/verify_677_ratio_twelve_lattice.gp
-magma ratio_four_thirds/verify_677_cover_class_group.m
+gp -q ratio_four_thirds/verify_677_cover_twist_classes.gp
+gp -q ratio_four_thirds/verify_677_cover_class_group.gp
 python -B ratio_four_thirds/verify_677_cover_rank_lower.py
 gp -q ratio_four_thirds/verify_677_cover_local_descent.gp ratio_four_thirds/verify_677_cover_dyadic_halves.gp ratio_four_thirds/verify_677_cover_rank.gp ratio_four_thirds/verify_677_cover_chabauty.gp
 python -B length_seven_search/verify_677_all_edges.py --length 7 --cutoff 100 --decay 1 --workers 4
