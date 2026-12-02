@@ -162,6 +162,44 @@ def rounded_logs(model):
     return floors
 
 
+def check_david_inequalities():
+    """Check the arithmetic in the application of David's Theorem 2.1.
+
+    The bounds e < 2719/1000, e > 27/10 and pi < 22/7 replace e and pi.
+    """
+    e_upper, e_lower, pi_upper = Fraction(2719, 1000), Fraction(27, 10), Fraction(22, 7)
+    k, log_v = 5, 300
+    degree_bound = 3 * 128**10
+    # Im(tau) < log(|j| + 1193)/(2 pi) < 2, since |j| < 5000 and 12 < 4 pi.
+    assert 5000 + 1193 < e_lower**12
+    # (sqrt(3 pi) |u| / (|omega_1| sqrt(Im tau)))^2 < 1/16 with |u| <= omega/128,
+    # omega < 6 |omega_1| and Im(tau) >= sqrt(3)/2 > 3/4.
+    assert 3 * pi_upper * 36 / (128**2 * Fraction(3, 4)) < Fraction(1, 16)
+    # Condition (2): e h < 272 with h < 100; condition (3): canonical heights.
+    assert e_upper * 100 < 272 < log_v
+    assert (1000 * 2**20)**5 < e_lower**136 and Fraction(68, 128**2) < 1
+    # Condition (4) with E = e: the right side exceeds 4 e sqrt(300).
+    assert 16 * log_v > 1
+    # David's constant for k = 5 is below 1.2 * 10^150, compared in tenth powers.
+    exponent_tenths = 10 * (2*k*k + 9*k) + 123
+    assert (29 * 10**(6*k + 5))**10 * 4**(20*k*k) * (k + 1)**exponent_tenths < 12**10 * 10**1490
+    # D < 10^22, D^12 < 10^264, prod log V_i < 10^15 and log(D E) < 53.
+    assert degree_bound < 10**22 and log_v**k < 10**15
+    assert degree_bound * e_upper < e_lower**52
+    assert Fraction(12, 10) * 10**150 * 10**264 * 10**15 <= 10**439
+    # If M >= 10^250 then t = log M > 300, so log B <= t + log 5 and
+    # log B + 53 < 2 t, while log log B + 153 <= log(t + 2) + 153 < t.
+    assert 10**250 > e_upper**300 and 5 < e_lower**2 and 2 + 53 < 300
+    assert 302 < e_lower**6 and 6 + 153 < 300
+    # At M = 10^250, where t < 1000, M^2/500 exceeds 2 * 10^439 * t^7.
+    assert 10**250 < e_lower**1000
+    assert 10**500 > 500 * 2 * 10**439 * 1000**7
+    # Lemma: -log(L/128) > (M^2/200 - 11) log 2 >= M^2/500 once M >= 100.
+    log2_lower = Fraction(69, 100)
+    assert log2_lower * (Fraction(100**2, 200) - 11) >= Fraction(100**2, 500)
+    assert log2_lower / 200 > Fraction(1, 500)
+
+
 def check_separation(logs, multiplier):
     """A dual vector bounds the distance from the target to the whole lattice."""
     c = LATTICE_SCALE
@@ -178,6 +216,8 @@ def main():
     args = parser.parse_args()
     multipliers = {}
     if not args.lattices:
+        check_david_inequalities()
+        print("Checked the arithmetic of David's lower bound.", flush=True)
         multipliers = json.loads(Path(__file__).with_name("length_six_dual_vectors.json").read_text())
     for model in MODELS:
         a, b = model[:2]

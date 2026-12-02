@@ -565,37 +565,114 @@ in \([-\omega/2,\omega/2]\) for \(Q_\infty\) and the basis. Then
 for an integer \(m_0\) with \(|m_0|\leq4M+2\), where
 \(M=\max_i|m_i|\).
 
+We use David's lower bound in the following form. Here \(h\) is the
+absolute logarithmic Weil height on projective space, and for a point
+\(\gamma\) of an elliptic curve \(y^2=4x^3-g_2x-g_3\) the canonical
+height is \(\hh(\gamma)=\lim_{n\to\infty}n^{-2}h(n\gamma)\), where
+\(h(\gamma)\) is the height of \((1:x:y)\).
+
+\begin{theorem}[{David \cite[Th\'eor\`eme~2.1]{david}}]\label{thm:david}
+Let \(K\subset\C\) be a number field of degree \(D\), and for
+\(1\leq i\leq k\) let \(\mathcal E_i\colon y^2=4x^3-g_{2,i}x-g_{3,i}\) be
+elliptic curves over \(K\) with Weierstrass functions \(\wp_i\) and
+\(j\)-invariants \(j_i\). Choose period bases
+\((\omega_{1,i},\omega_{2,i})\) with
+\(\tau_i=\omega_{2,i}/\omega_{1,i}\) in the standard fundamental domain,
+and put \(h=\max_i\{1,h(1:g_{2,i}:g_{3,i}),h(j_i)\}\). Let
+\(u_1,\ldots,u_k\in\C\) be such that
+\(\gamma_i=(1:\wp_i(u_i):\wp_i'(u_i))\in\mathcal E_i(K)\), or \(u_i\) is
+a pole of \(\wp_i\) and \(\gamma_i=(0:0:1)\). Let
+\(\mathcal L(z)=\beta_0z_0+\cdots+\beta_kz_k\) have coefficients in
+\(K\), and put \(v=(1,u_1,\ldots,u_k)\). Suppose that
+\(B,E,V_1,\ldots,V_k\) are real numbers with
+\begin{align*}
+  &D\log B\geq\log V_1,\qquad V_1\geq\cdots\geq V_k, &&(1)\\
+  &\log B\geq\max\{eh,h(\beta_i):0\leq i\leq k\}, &&(2)\\
+  &\log V_i\geq\max\Bigl\{\hh(\gamma_i),h,
+     \frac{3\pi|u_i|^2}{|\omega_{1,i}|^2D\Im\tau_i}\Bigr\}, &&(3)\\
+  &e\leq E\leq\min_{1\leq i\leq k}
+     \frac{e\,(D\log V_i)^{1/2}|\omega_{1,i}|\sqrt{\Im\tau_i}}
+     {\sqrt{3\pi}\,|u_i|}. &&(4)
+\end{align*}
+If \(\mathcal L(v)\neq0\), then
+\[
+  \log|\mathcal L(v)|>-CD^{2k+2}\bigl(\log B+\log(DE)\bigr)
+  (\log E)^{-2k-1}\bigl(\log\log B+h+\log(DE)\bigr)^{k+1}
+  \prod_{i=1}^k\log V_i,
+\]
+where \(C=2.9\cdot10^{6k+6}\cdot4^{2k^2}(k+1)^{2k^2+9k+12.3}\).
+\end{theorem}
+
 \begin{proposition}\label{prop:david}
 Every solution of~\eqref{eq:prod6} with \(V>U\geq6\) has \(M<10^{250}\).
 \end{proposition}
 
 \begin{proof}
-Apply David's Theorem~2.1 \cite{david} to the model
-\(y'^2=4x'^3-g_2x'-g_3\), with five logarithms, each divided by \(128\).
-The corresponding algebraic points are preimages under multiplication
-by \(128\). They lie in a common field of degree
-\(D\leq 3\cdot128^{10}<10^{22}\) over \(\Q\), the cubic field of
-\(Q_\infty\) being the base. The coefficients of the linear form are
-\(1,-m_1,-m_2,-m_3,-m_0\) and the additive coefficient is zero. Take
-\(E=e\), \(\log V_i=300\) and \(\log B=\max(300,\log(4M+2))\).
+Put \(x'=x+a_2/3\) and \(y'=2y\). This gives the model
+\(y'^2=4x'^3-g_2x'-g_3\) with rational \(g_2,g_3\) and the same
+invariant differential. We apply Theorem~\ref{thm:david} with \(k=5\)
+and \(\mathcal E_i\) equal to this curve for every \(i\). The
+logarithms are
+\[
+  u_1=\lambda_\infty/128,\quad u_{i+1}=\lambda_i/128\ (i=1,2,3),\quad
+  u_5=\omega/128,
+\]
+and the coefficients are \(\beta_0=0\) and
+\((\beta_1,\ldots,\beta_5)=(1,-m_1,-m_2,-m_3,-m_0)\). Then
+\(\mathcal L(v)=L(P)/128\neq0\). The points \(\gamma_i\) are preimages
+under multiplication by \(128\) of \(Q_\infty\), of the basis points
+and of the origin. Over the cubic field of \(Q_\infty\), each has
+degree at most \(128^2\), the size of the fibre. So all of them lie in
+a field \(K\) of degree \(D\leq3\cdot128^{10}<10^{22}\). Take \(E=e\),
+\(\log V_i=300\) for every \(i\), and
+\(\log B=\max(300,\log(4M+2))\).
 
-The verifier checks \(|j|<5000\) and \(h(1,g_2,g_3)<100\). A reduced
-period basis has \(\Im\tau<2\) by David's estimate
-\(\Im\tau\leq\log(|j|+1193)/(2\pi)\) \cite[\S6.5]{david}. Each divided
-logarithm therefore satisfies the analytic conditions of the theorem.
-The duplication identities bound canonical heights by naive heights
-over any number field, with the factor \(d\) cancelling by the product
-formula. The basis points and \(Q_\infty\) have \(h_x<\log 1000\), so
-each undivided point has David's canonical height below \(68\). These
-estimates satisfy the four conditions of Theorem~2.1, whose constant
-for five terms is below \(10^{160}\). With \(\log(DE)<53\) it gives
+\emph{Heights.} The verifier checks \(|j|<5000\) and
+\(\max\{H(j),H(g_2)H(g_3)\}<10^{12}\), where \(H\) is the naive height
+of a rational number. Hence \(h<28<100\). The duplication identities
+bound canonical heights by naive heights over any number field. At each
+archimedean place they lose at most the coefficient sums, at each
+nonarchimedean place they lose the factor \(|d|_v\), and the product
+formula cancels \(d\). So \(h_\infty\leq h_x+(q/3)\log2\) for points
+over \(K\) as well. The basis points and \(Q_\infty\) have
+\(h_x<\log1000\). For \(Q_\infty\) this holds because its \(x\)-coordinate
+is integral and its conjugates have absolute value below \(1000\). The
+substitution \(x'=x+a_2/3\) and the cubic equation for \(y'^2\) give
+\(h(1:x':y')\leq\frac52h_x+O(1)\). In the limit, David's canonical
+height of each undivided point is at most
+\(\frac52(\log1000+20\log2)<68\). Dividing by \(128\) divides it by
+\(128^2\), and \(\gamma_5\) is a torsion point. So
+\(\hh(\gamma_i)<1\) for every \(i\).
+
+\emph{Periods.} The curve is defined over \(\R\) and has negative
+discriminant, so its real periods form \(\omega\Z\). By David's estimate
+\(\Im\tau\leq\log(|j|+1193)/(2\pi)\) \cite[\S6.5]{david} we have
+\(\sqrt3/2\leq\Im\tau<\log(6193)/(2\pi)<2\), and so \(|\tau|<3\). Some
+basis period \(\omega_j\) has nonzero real part. Then
+\(\omega_j+\overline{\omega_j}\) is a nonzero real period, so
+\(\omega\leq2|\omega_j|<6|\omega_1|\). Since every \(|u_i|\leq\omega/128\),
+\[
+  \frac{\sqrt{3\pi}\,|u_i|}{|\omega_1|\sqrt{\Im\tau}}
+  <\frac{6\sqrt{3\pi}}{128\,(3/4)^{1/2}}<\frac14.
+\]
+
+\emph{The conditions.} Condition~(1) holds since \(D\geq1\) and
+\(\log B\geq300\). Condition~(2) holds since \(eh<272\) and every
+\(|\beta_i|\leq4M+2\). In~(3), \(\hh(\gamma_i)<1\), \(h<100\), and the
+third term is below \(1/(16D)\). In~(4), the bound above makes the
+right-hand side greater than \(4e\sqrt{300}>e=E\).
+
+\emph{The bound.} For \(k=5\), \(C<1.2\cdot10^{150}<10^{160}\). Also
+\(\log E=1\), \(D^{12}<10^{264}\), \(\prod_i\log V_i=300^5<10^{15}\)
+and \(\log(DE)<53\). The theorem gives
 \[
   -\log|L(P)/128|<10^{439}(\log B+53)(\log\log B+153)^6.
 \]
 If \(M\geq10^{250}\), put \(t=\log M\). Then \(\log B+53<2t\) and
 \(\log\log B+153<t\). Comparing with Lemma~\ref{lem:Lcoef} gives
-\(M^2/500<2\cdot10^{439}t^7\), which fails at \(M=10^{250}\) and
-beyond, since \(e^{2t}/t^7\) increases for \(t>7/2\).
+\(M^2/500<2\cdot10^{439}t^7\). This fails at \(M=10^{250}\) and
+beyond, since \(e^{2t}/t^7\) increases for \(t>7/2\). The verifier
+checks the numerical inequalities of this proof in exact arithmetic.
 \end{proof}
 
 \subsection{Lattice reduction}
@@ -973,50 +1050,216 @@ with integers \(k_2,k_4\) bounded linearly in
 Doubling~\eqref{eq:reallog} expresses the first coordinate of
 \(2I\int_Q^P\omega\) as a linear form in abelian logarithms of
 \(J\), with integer coefficients \(2a_i,-2I,k_2,k_4\). The
-logarithms are those of the generators, of the cusp class over
-\(\Q(\alpha)\), and of the two periods, which exponentiate to the
-identity. The form is nonzero by Lemma~\ref{lem:cusp}. We apply
-Vogler's Theorem~1.6 \cite{vogler}, an explicit lower bound for such
-forms on the Jacobian of a curve of genus two. Its inputs are a
-projective embedding of \(J\) with explicit analytic growth, canonical
-heights of the fixed points, the degree of the field, and the heights
-of the coefficients.
+logarithms are \(g_i\) for the generators, \(g_S\) for the cusp class
+over \(\Q(\alpha)\), and the periods \(2p\) and \(2q\), whose points
+are the origin. With \(r\) generators there are \(k=r+3\) logarithms,
+so \(k=7,8,8,9,9\) for \(b/a=2,3/2,4,6,12\). The form is nonzero by
+Lemma~\ref{lem:cusp}. We use Vogler's theorem for Jacobians of genus
+two in the following form \cite[\S\S1.2--1.3 and Chapter~8]{vogler}.
 
-We use Flynn's embedding of \(J\) in \(\mathbb P^{15}\)
-\cite{flynn}. The verifier compares it with the Kummer coordinates
-and obtains Vogler's constant \(\hbar\) for the difference between
-naive and canonical heights. For the analytic growth, the
-Appell--Humbert theorem gives an entire lift of the Kummer coordinates
-whose logarithmic norm differs from \(\pi u^*\mathcal H^{-1}u\) by a
-bounded periodic function, where \(\mathcal H\) is the Hodge form above
-\cite{chai}. The duplication identities show that this lift commutes
-with doubling, and telescoping gives the bound on the periodic part.
-The Flynn coordinates are handled the same way. The cusp class has
-canonical height below \(64\), from \(2S=R+[\infty_--\infty_+]\) with
-\(R=[2Q-\infty_+-\infty_-]\) and the integral Kummer coordinates of
-\(R\). Taking \(\log B=2048+\log(1+\log X)\), the theorem combined with
-Lemma~\ref{lem:cusp} gives
+Let \(J\) be the Jacobian of \(y^2=f(x)\), with \(f\) of degree six
+over a number field \(K\subset\C\) of degree \(D\). Embed \(J\) in
+\(\mathbb P^{15}\) by Flynn's coordinates \(X_0,\ldots,X_{15}\)
+\cite{flynn}, for which \(X_0\) does not vanish at the origin. Let
+\(h\) be the logarithmic height on \(\mathbb P^{15}\), let
+\(\hh(\gamma)=\lim_n4^{-n}h(2^n\gamma)\), and let \(\hbar\) satisfy
+\(h\leq\hh+\hbar\) on \(J(\overline\Q)\). Let \(h(J)\) be the height
+of \((1:f_0:\cdots:f_6)\). Identify the tangent space at the origin
+with \(\C^2\) by the differentials \(dx/y\) and \(x\,dx/y\), and let
+\(\theta\colon\C^2\to\C^{16}\) be an entire lift of the exponential
+map in these coordinates. Suppose that for all \(R\geq0\) and all
+\(z\in\C^2\) with \(|z|\leq R\),
 \[
-  2\log X<\log(6I)+C^*(\log B)(\log\log B)^{2k+1},
+  H^-\leq\log\max_j|\theta_j(z)|\leq A^+R^2+B^+R+C^+,
 \]
-where \(k\) is the number of logarithms and \(C^*\) is listed in
-Table~\ref{tab:vogler}. Each inequality fails beyond the cutoff in
-the table, since \(t(\log t)^{2k+1}e^{-t}\) decreases there.
+with constants \(H^-,A^+,B^+,C^+\). Here \(|\cdot|\) is the Euclidean
+norm.
+
+\begin{theorem}[{Vogler \cite[Theorem~1.6]{vogler}}]\label{thm:vogler}
+In this setting let \(\gamma_1,\ldots,\gamma_k\in J(K)\) have
+logarithms \(u_1,\ldots,u_k\in\C^2\), and let \(\mathcal L\) be a
+linear form in \(2k+1\) variables with coefficients
+\(\beta_0,\ldots,\beta_{2k}\in K\). Put
+\(u=(u_0,u_1,\ldots,u_k)\) with \(u_0\in K\), and
+\(N_k=150(2k+3)!(2k+2)^{2k}\). Suppose that \(E\), \(V_1,\ldots,V_k\)
+and \(B\) satisfy
+\begin{align*}
+  &\log E\geq1,\\
+  &\log V_i\geq\max\bigl\{\hh(\gamma_i),(\log E)/D,
+     A^+|u_i|^2E^2/D\bigr\},\\
+  &D\log V_i\geq(2A^++B^+)|u_i|E/N_k,\qquad
+   D\log V_i\geq(A^++B^++C^+)/N_k^2,\\
+  &\log B\geq\max\{h(\beta_j):0\leq j\leq2k\},\\
+  &\log\log B\geq\max\bigl\{1,(\log E)/D,(\log\log V_i)/D,h(J),
+     \hbar/\bigl((2k+1)!\,2^{4k}\bigr)\bigr\}.
+\end{align*}
+If \(\mathcal L(u)\neq0\), then
+\[
+  \log|\mathcal L(u)|>-C_1D^{4k+2}(\log B)(\log\log B)^{2k+1}
+  (\log E)^{-(4k+1)}\prod_{i=1}^k(\log V_i)^2,
+\]
+where \(C_1<2.1\cdot10^{1102}\) for \(k=7\) and
+\(C_1<4.6\cdot10^{1448}\) for \(k=8\).
+\end{theorem}
+
+Vogler tabulates \(C_1\) only for \(k\leq8\). For \(k=9\) we evaluate
+his formulas \cite[Chapter~7]{vogler}. With \(d=2k+1\), they give
+\(C_1=C_2C_3\), where
+\(C_2=2C_{13}^{2d-1}/(mC_6)\), \(C_6=2/d\) and \(m=d!\,16^k\), since
+\(J\) has degree \(32\) in \(\mathbb P^{15}\). Further
+\(C_{13}=C_7C_{16}(2k+3)!(2k+2)^{2k}\), with
+\(C_7=28+16(2k+3)\log(2k+3)\) and
+\(C_{16}=4(4k^2+23k+27)+4(16k^2+34k+14)\log(2k+3)\). Finally,
+\(C_3<C_{11}+4k^3+63k^2+99k+43+(48k^3+150k^2+136k+34)\log(2k+3)\),
+with \(C_{11}=(k+1)(11/4+2(2k+3)\log(2k+3))C_{16}+1\). Using
+\(\log21<4\), they give \(C_2<2^{6145}\), \(C_3<2^{32}\) and
+\(C_1<2^{6177}\) at \(k=9\). At \(k\leq8\) the same formulas give
+values below the entries of Vogler's table, by less than \(20\%\).
+
+\subsection{The inputs of Vogler's theorem}
+
+We take \(K=\Q(\alpha)\), so \(D=5\), and \(E=e\). The curve has
+integral coefficients, so \(h(J)\) is the logarithm of the largest
+coefficient of \(f\), at most \(\log1296\). The tangent coordinates
+are the integrals of \(dt/z\) and \(t\,dt/z\) \cite[\S8.6]{vogler}, as
+in~\eqref{eq:reallog}. Table~\ref{tab:voglerin} lists the remaining
+inputs. We now explain how the verifier obtains them.
+
+\emph{Heights.} The verifier writes the squares of the sixteen Flynn
+coordinates as quartics in the Kummer coordinates \(k_1,\ldots,k_4\).
+The even Flynn coordinates span the quadratic monomials in the
+\(k_j\). For the odd ones it uses the two-point formulas and reduces
+modulo the Kummer quartic. Writing \(h_F\) for the height in the Flynn
+coordinates, the integer coefficient bounds give
+\[
+  2(\log2)h_K-f_F\log2\leq h_F\leq2(\log2)h_K+\tfrac{e_F}{2}\log2,
+\]
+with \(h_K\) in base two as before. Taking limits along doublings gives
+\(\hh_F=2(\log2)\hh_K\). With \(h_K-\hh\leq c^-\) from
+Table~\ref{tab:heights}, this gives
+\(h_F-\hh_F\leq(2c^-+e_F/2)\log2<\hbar\). The fixed points
+\(\gamma_i\) are the generators, the cusp class, and the origin for
+the two periods. The verifier bounds the primitive Kummer coordinates
+of the generators. It bounds those of the cusp class through
+\(2S=R+[\infty_--\infty_+]\) with \(R=[2Q-\infty_+-\infty_-]\), using
+the integral Kummer coordinates of \(R\) over \(\Q(\alpha)\) and the
+upper comparison \(\hh_K\leq h_K+c^+\), which holds over every number
+field. The resulting bound on \(\hh(\gamma_i)\) is in the table.
+
+\begin{lemma}\label{lem:growth}
+For each ratio there is an entire lift \(\theta\) of Flynn's
+coordinates satisfying the growth condition with \(H^-=0\),
+\(B^+=0\) and the constants \(A^+,C^+\) of Table~\ref{tab:voglerin}.
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal H=\frac i2\int_C\omega\wedge\overline\omega^{\,T}\) be
+the Hodge form of \(\omega=(dt/z,t\,dt/z)^T\), and let \(M_f\) be the
+sum of the absolute values of the coefficients of \(f\), so
+\(|f|\leq M_f\) on the unit disk. For \(\omega=(c_1+c_2t)\,dt/z\), the
+integral over the two sheets above \(|t|\leq1\) is at least
+\[
+  \frac2{M_f}\int_{|t|\leq1}|c_1+c_2t|^2\,dA
+  =\frac{2\pi}{M_f}\bigl(|c_1|^2+|c_2|^2/2\bigr).
+\]
+So \(\mathcal H\succ(3/M_f)\operatorname{Id}\). Put
+\(q(u)=\pi u^*\mathcal H^{-1}u\). Then \(2q(u)<(2\pi M_f/3)|u|^2\),
+and \(2\pi M_f/3\) is less than the value of \(A^+\) in the table.
+
+By the Appell--Humbert theorem, a base-point-free system of
+coordinates for a line bundle of class \(m\Theta\) has an entire lift
+\(U\) on \(\C^2\) for which \(\log\|U(u)\|_\infty-(m/2)q(u)\) is
+periodic for the lattice \cite[Theorems~4.1 and~5.3]{chai}. This
+function is bounded, because the lift has no common zero. Let \(K(u)\)
+be this lift for the Kummer coordinates, with \(m=2\) and
+\(K(0)=(0,0,0,1)\), and put \(v(u)=\log\|K(u)\|_\infty-q(u)\). The
+duplication forms \(\delta\) satisfy \(\delta(K(u))=\lambda(u)K(2u)\)
+with \(\lambda\) entire and nowhere zero. The Bézout identities give
+\(2^{-3c^-}\|K\|_\infty^4\leq\|\delta(K)\|_\infty\leq
+2^{3c^+}\|K\|_\infty^4\). Since \(q(2u)=4q(u)\) and \(v\) is bounded,
+\(\lambda\) is bounded, hence constant, and \(\delta(K(0))=K(0)\) gives
+\(\lambda=1\). Telescoping \(v(2u)-4v(u)\) gives
+\(-c^+\log2\leq v\leq c^-\log2\).
+
+Flynn's coordinates form a line bundle of class \(4\Theta\). The
+quadratic Kummer monomials are a base-point-free linear projection of
+it. Let \(X(u)\) be its lift with \(X_0(0)=1\). Its projection agrees
+with the vector of quadratic monomials in \(K(u)\), up to a factor that is entire, nowhere
+zero and bounded after taking logarithms, hence equal to \(1\). The
+coefficient bounds of the height comparison now give
+\[
+  2q(u)-(2c^++f_F)\log2\leq\log\|X(u)\|_\infty
+  \leq2q(u)+(2c^-+e_F/2)\log2.
+\]
+Put \(\theta=e^{2c^++f_F}X\). Then \(\log\|\theta\|_\infty\geq0\) and
+\(\log\|\theta(u)\|_\infty\leq A^+|u|^2+C^+\), with
+\(C^+=2c^++f_F+\hbar\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\(b/a\) & \(M_f\) & \((e_F,f_F)\) & \(\hbar\) & \(A^+\) & \(C^+\) &
+\(|u_i|\leq\) & \(\hh(\gamma_i)<\)\\
+\midrule
+\(2\) & \(209\) & \((27,8)\) & \(116\) & \(2^{11}\) & \(144\) & \(2^{10}\) & \(64\)\\
+\(3/2\) & \(609\) & \((35,9)\) & \(144\) & \(2^{12}\) & \(177\) & \(2^{12}\) & \(64\)\\
+\(4\) & \(481\) & \((33,9)\) & \(135\) & \(2^{12}\) & \(168\) & \(960\) & \(64\)\\
+\(6\) & \(825\) & \((37,9)\) & \(149\) & \(2^{12}\) & \(184\) & \(2^{11}\) & \(128\)\\
+\(12\) & \(2289\) & \((43,10)\) & \(170\) & \(2^{14}\) & \(210\) & \(2^{11}\) & \(128\)\\
+\bottomrule
+\end{tabular}
+\caption{Inputs to Vogler's theorem. Here \(M_f\) bounds \(|f|\) on the
+unit disk, \(e_F,f_F\) are the constants comparing the Flynn and
+Kummer heights, \(|u_i|\) is the Euclidean norm of a fixed logarithm,
+and \(B^+=H^-=0\).}\label{tab:voglerin}
+\end{table}
+
+\emph{The conditions.} Take \(\log V_i\) as in
+Table~\ref{tab:vogler}, the same for all \(i\). The verifier checks
+\[
+  D\log V_i>\max\{9A^+N^2,\,6A^+N,\,A^++C^+\}
+\]
+with \(N\) the bound on \(|u_i|\). Since \(E=e<3\) and \(B^+=0\),
+this gives the three conditions on \(V_i\) involving \(A^+\), even
+without the factors \(N_k\). Also \(\log V_i>128\) exceeds
+\(\hh(\gamma_i)\) and \(1/5\). For \(X\geq32\) take
+\[
+  \log B=2048+\log(1+\log X).
+\]
+By~\eqref{eq:abound}, Lemma~\ref{lem:index} and the bound on the inverse
+period matrix, every coefficient \(2a_i,-2I,k_2,k_4\) is less than
+\(2^{1470}\sqrt{3\log_2X+c_D}\). Since
+\(3\log_2X+c_D<64(1+\log X)\), this is less than \(B\). Finally,
+\(\log\log B\geq\log2048>7.6\). This exceeds \(1\), \(1/5\),
+\((\log\log V_i)/5<(38\log2)/5\), \(h(J)\leq\log1296\) and
+\(\hbar/((2k+1)!\,2^{4k})<1\).
+
+The theorem therefore applies with
+\(C^*=C_1\cdot5^{4k+2}(\log V_i)^{2k}\), bounded in
+Table~\ref{tab:vogler}. By Lemma~\ref{lem:cusp},
+\(|\mathcal L(u)|=2I|\int_Q^Pdt/z|\leq6I/X^2\), so
+\[
+  2\log X<\log(6I)+C^*(\log B)(\log\log B)^{2k+1}.
+\]
+Each inequality fails beyond the cutoff in the table, since
+\(t(\log t)^{2k+1}e^{-t}\) decreases there.
 
 \begin{table}[ht]
 \centering
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-\(b/a\) & \(k\) & \(\log V_i\) & \(C^*\) & Cutoff & \(|a_i|\) for \(X\geq32\)\\
+\(b/a\) & \(k\) & \(\log V_i\) & \(C_1\) & \(C^*\) & Cutoff & \(|a_i|\) for \(X\geq32\)\\
 \midrule
-\(2\) & \(7\) & \(2^{33}\) & \(2^{4200}\) & \(\log X<2^{4300}\) & \(<2^{2810}\)\\
-\(3/2\) & \(8\) & \(2^{38}\) & \(2^{5510}\) & \(\log X<2^{5620}\) & \(<2^{3816}\)\\
-\(4\) & \(8\) & \(2^{36}\) & \(2^{5500}\) & \(\log X<2^{5600}\) & \(<2^{3745}\)\\
-\(6\) & \(9\) & \(2^{36}\) & \(2^{6950}\) & \(\log X<2^{7050}\) & \(<2^{4769}\)\\
-\(12\) & \(9\) & \(2^{38}\) & \(2^{7000}\) & \(\log X<2^{7100}\) & \(<2^{4957}\)\\
+\(2\) & \(7\) & \(2^{33}\) & \(<2^{3665}\) & \(2^{4200}\) & \(\log X<2^{4300}\) & \(<2^{2810}\)\\
+\(3/2\) & \(8\) & \(2^{38}\) & \(<2^{4820}\) & \(2^{5510}\) & \(\log X<2^{5620}\) & \(<2^{3816}\)\\
+\(4\) & \(8\) & \(2^{36}\) & \(<2^{4820}\) & \(2^{5500}\) & \(\log X<2^{5600}\) & \(<2^{3745}\)\\
+\(6\) & \(9\) & \(2^{36}\) & \(<2^{6177}\) & \(2^{6950}\) & \(\log X<2^{7050}\) & \(<2^{4769}\)\\
+\(12\) & \(9\) & \(2^{38}\) & \(<2^{6177}\) & \(2^{7000}\) & \(\log X<2^{7100}\) & \(<2^{4957}\)\\
 \bottomrule
 \end{tabular}
-\caption{Inputs to Vogler's theorem and the resulting bounds.}\label{tab:vogler}
+\caption{The bounds from Vogler's theorem.}\label{tab:vogler}
 \end{table}
 
 \subsection{Lattice reduction}
