@@ -1,4 +1,5 @@
 \\ Load after verify_677_ratio_four_sieve.gp.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 ratio_four_control_coefficients(f) = {
     my([g,base,G]=ratio_four_enlarged_basis(f),r=Mod(y,subst(f,x,y)/9));

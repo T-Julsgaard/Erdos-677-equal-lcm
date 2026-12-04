@@ -2,7 +2,8 @@
 \\ length-five cover has L(S,2) of dimension 42 for the 33 primes over
 \\ 2, 3, 5, 7, 181. Run with PARI/GP 2.17.4 or later from src/verification:
 \\     gp -q ratio_four_thirds/verify_677_cover_class_group.gp
-\\ This replaces the earlier Magma script and runs for several minutes.
+\\ This replaces the earlier Magma script and runs for about 15 minutes.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 require(ok, message) = if(!ok, error(message));
 

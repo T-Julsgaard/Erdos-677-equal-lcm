@@ -1,4 +1,5 @@
 \\ Verify a centered-search lattice from the certified integer rows.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 centered_lattice_length_bits(rows, logs, scale_bits) = {
     my(scale=2^scale_bits, dimension=logs+2, A=rows~);
     if(denominator(A)!=1 || matsize(A)!=[dimension,dimension] || A[1..logs,1..logs]!=matid(logs)

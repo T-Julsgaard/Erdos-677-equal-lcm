@@ -1,4 +1,5 @@
 \\ Load after the genus-two rank and collision class verifiers.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 {my(A=x^5-2, B=5*(x^3-2), f=B^2-16*A*(x-2));
 my(p=11, X=7, Y=8, t=Y/X, z=2*subst(A,x,t)*X^2-subst(B,x,t));

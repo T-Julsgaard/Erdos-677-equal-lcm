@@ -1,5 +1,6 @@
 \\ Load after the matrix produced by verify_677_ratio_four_lattice.py.
 \\ The Python verifier encloses the logarithms and checks the centered search.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 read("verify_677_genus2_lattice.gp");
 {
 my(scale_bits=15104,coefficient_bits=3745,index_bits=938,search_bits=23479);

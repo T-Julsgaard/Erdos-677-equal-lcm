@@ -1,5 +1,6 @@
 \\ Load after verify_677_ratio_twelve_lifts.gp and verify_677_ratio_twelve_bad_primes.gp.
 \\ The power basis of the unramified quartic extension is integral at p.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_dyadic_arithmetic.gp");
 

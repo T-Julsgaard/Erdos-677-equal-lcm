@@ -1,5 +1,6 @@
 \\ Load after verify_677_ratio_three_local.gp. All local scalars carry a
 \\ center, an absolute precision, and a lower bound on their valuation.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_dyadic_arithmetic.gp");
 

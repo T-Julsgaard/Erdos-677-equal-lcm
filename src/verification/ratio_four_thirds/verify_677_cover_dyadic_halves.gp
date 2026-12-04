@@ -1,5 +1,6 @@
 \\ Run after verify_677_cover_local_descent.gp in the same PARI/GP session.
 \\ Certify the finite halving calculations for the two rational-coordinate disks.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 pr = dyadic_place;
 qs = dyadic_above;

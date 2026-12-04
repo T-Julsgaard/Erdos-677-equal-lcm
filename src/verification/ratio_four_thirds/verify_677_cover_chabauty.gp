@@ -1,5 +1,6 @@
 \\ Run after the local descent, dyadic halving, and rank verifiers.
 \\ Exclude all new rational cover coordinates congruent to 2 modulo 4.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 log_digits = 12;
 log_modulus = 2^log_digits;

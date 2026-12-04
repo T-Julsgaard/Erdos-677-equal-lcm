@@ -7,6 +7,7 @@
 \\ K(S,2) and keeps the classes that agree, at every prime of S, with the
 \\ class of g4(t) for some admissible p-adic t that makes f(t) a square.
 \\ The field K is totally complex, so there are no real conditions.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 require(ok, message) = if(!ok, error(message));
 

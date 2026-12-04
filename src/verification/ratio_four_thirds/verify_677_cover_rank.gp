@@ -1,5 +1,6 @@
 \\ Run after verify_677_cover_local_descent.gp.
 \\ Verify four independent points on the surviving length-five cover.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 from_cover_power_basis(v) = Mod(Polrev(v,y),K.pol);
 {require(K.pol == y^6-6*y^4-6*y^3+54*y^2-12*y+14,

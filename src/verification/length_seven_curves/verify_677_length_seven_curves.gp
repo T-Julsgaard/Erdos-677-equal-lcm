@@ -1,4 +1,5 @@
 \\ Certify good reduction of the septics and branch data of the trigonal quotients.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 x = 'x; z = 'z; u = 'u; t = 't;
 F = x * (x^2-1) * (x^2-4) * (x^2-9);
 R = polresultant(deriv(F), F-z, x);

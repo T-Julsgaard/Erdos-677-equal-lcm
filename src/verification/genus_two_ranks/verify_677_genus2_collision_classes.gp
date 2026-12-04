@@ -1,4 +1,5 @@
 \\ Load after verify_677_genus2_ranks.gp.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 defect_exponent(p, center) = {
     if(p == 2,

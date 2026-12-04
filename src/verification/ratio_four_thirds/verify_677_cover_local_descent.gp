@@ -1,5 +1,6 @@
 \\ Run with PARI/GP 2.17.4 or later.
 \\ The 42-dimensional ambient space is proved in verify_677_cover_class_group.gp.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 require(ok, message) = if(!ok, error(message));
 

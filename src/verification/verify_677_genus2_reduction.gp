@@ -1,4 +1,5 @@
 \\ Good-reduction sieve on integral-center lifts of the genus-two models.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 ff_sieve_key(D,one,d) = { vector(5,i,
     my(c=one*if(i<=3,polcoef(D[1],i-1),polcoef(D[2],i-4)));

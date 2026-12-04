@@ -1,4 +1,5 @@
 \\ Precision arithmetic in a number field at its unique prime above 2.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 dy_v(a) = if(a == 0,oo,idealval(dy_field,a,dy_place));
 

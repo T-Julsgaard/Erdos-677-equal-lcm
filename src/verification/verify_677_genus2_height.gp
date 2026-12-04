@@ -1,5 +1,6 @@
 \\ Exact height calculations for the Cassels–Flynn Kummer coordinates.
 \\ The specialized defining and duplication forms are supplied by each verifier.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 kummer_exponents(degree) = {
     my(exponents=List());

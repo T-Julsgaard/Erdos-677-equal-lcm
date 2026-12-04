@@ -1,6 +1,7 @@
 \\ Load after verify_677_ratio_four_local.gp.
 \\ The Kummer quartics specialize Flynn's tables to (f0,...,f6)=(144,64,0,-200,0,64,9).
 \\ https://people.maths.ox.ac.uk/flynn/genus2/kummer/
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_reduction.gp");
 

@@ -1,6 +1,7 @@
 \\ Load after the rank and collision-class verifiers.
 \\ Flynn's Kummer quartics specialized to the ratio-three-halves sextic.
 \\ https://people.maths.ox.ac.uk/flynn/genus2/kummer/
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_arithmetic.gp");
 read("verify_677_genus2_reduction.gp");

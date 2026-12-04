@@ -1,4 +1,5 @@
 \\ Load after verify_677_ratio_four_dyadic.gp.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_reduction.gp");
 

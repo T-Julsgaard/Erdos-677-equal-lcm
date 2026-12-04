@@ -1,4 +1,5 @@
 \\ Load after verify_677_ratio_twelve_sieve.gp.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 ratio_twelve_lift_representatives(conditions,modulus) = {
     my(rank=6,old_modulus=8,identity=vector(#conditions,i,1));

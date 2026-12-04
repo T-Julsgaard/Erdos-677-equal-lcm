@@ -1,4 +1,5 @@
 \\ Load after the genus-two rank and collision class verifiers.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 read("verify_677_genus2_arithmetic.gp");
 read("verify_677_genus2_reciprocal_3.gp");

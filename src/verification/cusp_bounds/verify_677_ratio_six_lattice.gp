@@ -1,4 +1,5 @@
 \\ Load after the matrix produced by verify_677_ratio_six_lattice.py.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 read("verify_677_genus2_lattice.gp");
 {
 my(scale_bits=21664,coefficient_bits=4769,index_bits=1238,search_bits=48000);

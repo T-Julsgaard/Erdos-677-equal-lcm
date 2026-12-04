@@ -1,5 +1,6 @@
 \\ Run after the local descent, dyadic halving, and pairing data scripts.
 \\ Evaluate Fisher's binary-quartic formula for the Cassels-Tate pairing.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 from_power_basis(coefficients) = Mod(Polrev(coefficients,y),K.pol);
 quartics = apply(g -> Polrev(apply(from_power_basis,g),x), pairing_quartic_coefficients);

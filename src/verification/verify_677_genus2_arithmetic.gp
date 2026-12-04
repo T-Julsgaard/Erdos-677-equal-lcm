@@ -1,4 +1,5 @@
 \\ Shared Cantor arithmetic and odd-prime halving for the genus-two certificates.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 jac_add(g,P,Q) = {
     my([U,V]=P,[S,T]=Q);

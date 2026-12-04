@@ -1,6 +1,7 @@
 \\ Run with PARI/GP 2.17.4 or later from src/verification:
 \\     gp -q curve_models/verify_677_small_length_curves.gp
 \\ This replaces the earlier Magma script. Every step is checked here.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 \\ Fix the variable priorities: s is the main variable in the function field
 \\ Q(tau)[s]/(s^2 - Delta(tau)).

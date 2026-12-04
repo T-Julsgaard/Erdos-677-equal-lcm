@@ -1,4 +1,5 @@
 \\ Modulo-four arithmetic in the reciprocal charts at 3.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 
 reciprocal_disks_3(f,prec) = {
     my(chart=81*x^6*subst(f,x,1/(3*x)));

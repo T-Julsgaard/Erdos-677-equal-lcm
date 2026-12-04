@@ -1,4 +1,5 @@
 \\ Check the residues and local evaluations for the length-seven trigonal projection.
+default(recover, 0); \\ A failed check stops gp with exit status 1.
 t='t; u='u; x='x;
 
 F=x*(x^2-1)*(x^2-4)*(x^2-9);
