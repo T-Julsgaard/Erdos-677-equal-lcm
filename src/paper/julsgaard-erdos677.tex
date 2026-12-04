@@ -151,7 +151,7 @@ ratios \(3\) and \(4/3\) we use a local obstruction and elliptic
 Chabauty instead, so these two cases need no lower bound for linear
 forms in logarithms. Our repository \repourl{} became public on
 28 November 2026 at 21:24~UTC with the length-six proof, and the
-completed length-five proof was added on 29 November at 20:19~UTC.
+completed length-five proof was added on 29 November at 20:57~UTC.
 These times are GitHub's records of the pushes. The earlier dates on
 individual commits were set locally and cannot be checked
 independently.
@@ -1136,11 +1136,21 @@ where \(C_1<2.1\cdot10^{1102}\) for \(k=7\) and
 \(C_1<4.6\cdot10^{1448}\) for \(k=8\).
 \end{theorem}
 
-Vogler tabulates \(C_1\) only for \(k\leq8\). For \(k=9\) we evaluate
-his formulas \cite[Chapter~7]{vogler}. With \(d=2k+1\), they give
-\(C_1=C_2C_3\), where
+Vogler's table gives numerical values of \(C_1\) for \(k\leq8\) and,
+for \(k\geq9\), the bound
+\[
+  C_1\leq(2k^2)^{16k^2+14k+3}\,2^{22k+8},
+\]
+which is about \(2^{10665}\) at \(k=9\). For \(k=9\) we use the smaller value
+given by his formulas \cite[Chapter~7]{vogler}. With \(d=2k+1\), they
+give \(C_1=C_2C_3\), where
 \(C_2=2C_{13}^{2d-1}/(mC_6)\), \(C_6=2/d\) and \(m=d!\,16^k\), since
-\(J\) has degree \(32\) in \(\mathbb P^{15}\). Further
+\(J\) has degree \(32\) in \(\mathbb P^{15}\). This \(C_2\) is the
+least value allowed by his inequality
+\[
+  2C_{13}^{2d-1}\leq mC_{17}^{d-1}C_6C_2
+\]
+of Chapter~4, since he takes \(C_{17}=1\). Further
 \(C_{13}=C_7C_{16}(2k+3)!(2k+2)^{2k}\), with
 \(C_7=28+16(2k+3)\log(2k+3)\) and
 \(C_{16}=4(4k^2+23k+27)+4(16k^2+34k+14)\log(2k+3)\). Finally,
@@ -2084,7 +2094,9 @@ ones. The PARI/GP helper files that the length-five scripts read, and
 the search modules \path{search_677.py} and
 \path{search_677_centered.py}, sit directly in
 \path{src/verification}. Each command stops with an
-error if any check fails. The lattice commands write a matrix to the
+error and a nonzero exit status if any check fails, and no later
+file then runs. The folder \path{src/verification/output} holds timed
+runs of the longest length-five steps. The lattice commands write a matrix to the
 untracked folder \path{tmp/}, which the following PARI/GP command
 reads.
 
@@ -2176,7 +2188,7 @@ solutions it finds.
 \end{quote}
 The first PARI/GP script proves Lemma~\ref{lem:covers}. The second
 certifies the class-group computations in the proof of
-Proposition~\ref{prop:rank43} and runs for several minutes. The Python script, which
+Proposition~\ref{prop:rank43} and runs for about \(15\) minutes. The Python script, which
 uses only the standard library, checks the finite-field computations
 at \(41\) and \(29\) showing that \(E(K)[2]=0\) and
 \(P\notin2E(K)\). The PARI/GP session determines the local

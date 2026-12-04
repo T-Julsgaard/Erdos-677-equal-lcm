@@ -45,7 +45,7 @@ The repository began as a combined repository for several Erdős problems, so it
 
 ## Verification
 
-Run the checks from `src/verification` with Python 3.9 or later and python-flint 0.9.0, PARI/GP 2.17.4 or later and Node.js. The paper's appendix explains what each command certifies.
+Run the checks from `src/verification` with Python 3.9 or later and python-flint 0.9.0, PARI/GP 2.17.4 or later and Node.js. The paper's appendix explains what each command certifies. Every GP script sets `default(recover, 0)`, so a failed check stops GP at once with exit status 1 and no later file prints its success line. The [output folder](src/verification/output) holds timed runs of the longest length-five steps.
 
 ```
 cd src/verification
